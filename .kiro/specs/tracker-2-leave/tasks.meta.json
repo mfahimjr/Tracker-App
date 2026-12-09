@@ -1,0 +1,1813 @@
+{
+  "pbtResults": {
+    "2.4 Write property test for the edit state machine": {
+      "status": "passed",
+      "lastRunTimestamp": 1796704997560
+    },
+    "2.3 Write property test for the cancel state machine": {
+      "status": "passed",
+      "lastRunTimestamp": 1796704996583
+    },
+    "2.2 Write property test for the decision state machine": {
+      "status": "passed",
+      "lastRunTimestamp": 1796704996375
+    },
+    "3.3 Write property test for own-overlap rejection with the AM/PM exception": {
+      "status": "passed",
+      "lastRunTimestamp": 1796704999568
+    },
+    "3.5 Write property test for submission invariants (status, applicant, history)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796705001588
+    },
+    "6.3 Write property test for list visibility and filters": {
+      "status": "passed",
+      "lastRunTimestamp": 1796705004075
+    },
+    "7.7 Write property test for Entitlement update validation": {
+      "status": "passed",
+      "lastRunTimestamp": 1796705012373
+    },
+    "9.2 Write property test for Staffing_Conflict and overlap groups": {
+      "status": "passed",
+      "lastRunTimestamp": 1796705012873
+    },
+    "12.5 Write property test for Restricted_Data visibility": {
+      "status": "passed",
+      "lastRunTimestamp": 1796705016408
+    },
+    "16.5 Write property test for notification recipients and idempotency": {
+      "status": "passed",
+      "lastRunTimestamp": 1796705017374
+    },
+    "18.3 Write a parity test comparing `LEAVE_TYPES`, `LEAVE_PERIODS`, `LEAVE_STATUSES`, `LEAVE_ACTIONS` against a fixed oracle array mirroring the Backend enum values": {
+      "status": "passed",
+      "lastRunTimestamp": 1796705018904
+    },
+    "24.4 Write property test for seeder determinism and structural invariants": {
+      "status": "passed",
+      "lastRunTimestamp": 1796705019496
+    },
+    "3.2 Write property test for submission date validity": {
+      "status": "passed",
+      "lastRunTimestamp": 1796704998030
+    },
+    "3.4 Write property test for Relief_Person validity": {
+      "status": "passed",
+      "lastRunTimestamp": 1796705000080
+    },
+    "4.2 Write property test for the Balance cap": {
+      "status": "passed",
+      "lastRunTimestamp": 1796705002553
+    },
+    "4.3 Write property test for Approval_History append-only shape across operation sequences": {
+      "status": "passed",
+      "lastRunTimestamp": 1796705003799
+    },
+    "7.6 Write property test for the Balance remaining formula": {
+      "status": "passed",
+      "lastRunTimestamp": 1796705010831
+    },
+    "9.3 Write property test for relief-person conflict detection": {
+      "status": "passed",
+      "lastRunTimestamp": 1796705014389
+    },
+    "10.7 Write property test for calendar/roster role-visible set and Medical masking": {
+      "status": "passed",
+      "lastRunTimestamp": 1796705015326
+    }
+  },
+  "executionHistory": {
+    "1. Backend schema and config additions": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632304718
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632326186
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632381911
+      }
+    ],
+    "2.1 Change `LeaveRequestController::assertStatus` to `abort(409, $message)` instead of throwing a `ValidationException`, and add `lockForUpdate()` to the leave fetch inside the `decide()` transaction": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632305003
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632387309
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632433907
+      }
+    ],
+    "2.2 Write property test for the decision state machine": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632305127
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632444834
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632784229
+      }
+    ],
+    "2.3 Write property test for the cancel state machine": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632305254
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632445011
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632546679
+      }
+    ],
+    "2.4 Write property test for the edit state machine": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632305445
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632445177
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632547139
+      }
+    ],
+    "3.1 Extend `StoreLeaveRequest::after()` to reject mismatched calendar years (2.14) and confirm existing AM/PM-single-day and relief-person-not-applicant checks remain; extend `LeaveRequestController::assertBookable` to also validate the Relief_Person is an active user via the FormRequest `exists` rule (already present) and surface the overlap message with the conflicting dates named (2.11)": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632305714
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632446442
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632547342
+      }
+    ],
+    "3.2 Write property test for submission date validity": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632305865
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632788713
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632885323
+      }
+    ],
+    "3.3 Write property test for own-overlap rejection with the AM/PM exception": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632306061
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632788872
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632886116
+      }
+    ],
+    "3.4 Write property test for Relief_Person validity": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632306226
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632789521
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632886915
+      }
+    ],
+    "3.5 Write property test for submission invariants (status, applicant, history)": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632306351
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632790271
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632887699
+      }
+    ],
+    "3.6 Write unit test for the Medical-without-attachment acceptance case": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632306504
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632790960
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632888534
+      }
+    ],
+    "4.1 Confirm `LeaveRequestController::assertBookable` already applies the Balance cap for capped types and no cap for Unpaid; add the error message naming the available Balance (2.12) if not already present": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632306711
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632889392
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632936184
+      }
+    ],
+    "4.2 Write property test for the Balance cap": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632306823
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632941429
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633026984
+      }
+    ],
+    "4.3 Write property test for Approval_History append-only shape across operation sequences": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632306959
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632942205
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633028873
+      }
+    ],
+    "4.4 Write unit test that no delete route exists for `leaves` and that `show` returns history in chronological order": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632307068
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632943050
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633025718
+      }
+    ],
+    "5. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632307171
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633038298
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633161004
+      }
+    ],
+    "6.1 Confirm `LeaveRequestController::index` filters by status/type/user_id/date-range, clamps `per_page` to a max of 100 defaulting to 25, returns 422 on invalid filter values, and eager-loads `user`, `relief`, `decider`": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632307316
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632944153
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633027936
+      }
+    ],
+    "6.2 Confirm `LeaveRequest::getActivitylogOptions()` excludes `reason`, `notes`, `attachment_name`, `attachment_path` from logged properties": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632307513
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632945010
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633026051
+      }
+    ],
+    "6.3 Write property test for list visibility and filters": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632307622
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633038496
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633161289
+      }
+    ],
+    "6.4 Write unit test asserting `index` issues a constant number of queries regardless of result count (no N+1)": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632307728
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633038952
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633162426
+      }
+    ],
+    "7.1 Create `App\\Http\\Requests\\StoreLeaveEntitlementRequest` validating `user_id`, `year`, `type` (not Unpaid), and `days` (multiple of 0.5, 0 to 365)": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632307843
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633169216
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633217505
+      }
+    ],
+    "7.2 Create `App\\Http\\Resources\\LeaveEntitlementResource`": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632307984
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633221680
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633271369
+      }
+    ],
+    "7.3 Create `App\\Http\\Controllers\\LeaveEntitlementController` with `index` (Manager-only, returns every active user's Entitlement per capped type for a year, filling Default_Entitlement where absent) and `update` (Manager-only, `updateOrCreate`, rejects below used+pending via `LeaveBalances::for`)": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632308131
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633275868
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633336115
+      }
+    ],
+    "7.4 Add `manageEntitlements` to `LeaveRequestPolicy` (or a new `LeaveEntitlementPolicy`) and register the Gate binding in `AppServiceProvider`": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632308272
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633340693
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633364352
+      }
+    ],
+    "7.5 Register `GET /v1/leave-entitlements` and `PUT /v1/leave-entitlements` routes under the `v1` group with `throttle:30,1` on the write route": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632308384
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633370576
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633411293
+      }
+    ],
+    "7.6 Write property test for the Balance remaining formula": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632308496
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633415606
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633504411
+      }
+    ],
+    "7.7 Write property test for Entitlement update validation": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632308622
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633416748
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633504776
+      }
+    ],
+    "7.8 Write feature test for `GET`/`PUT /v1/leave-entitlements` covering success, validation failure, unauthenticated, and forbidden (Staff) cases": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632308727
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633418011
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633506295
+      }
+    ],
+    "8. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632308930
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633512278
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633697713
+      }
+    ],
+    "9.1 Create `App\\Support\\LeaveConflicts` with `availability()`, `overlapGroups()`, `overlapsFor()`, and `reliefConflict()` as pure functions over passed-in collections, per the design's class signature": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632309043
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633418417
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633506791
+      }
+    ],
+    "9.2 Write property test for Staffing_Conflict and overlap groups": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632309164
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633513906
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633699438
+      }
+    ],
+    "9.3 Write property test for relief-person conflict detection": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632309283
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633514107
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633699742
+      }
+    ],
+    "10.1 Create `App\\Http\\Requests\\LeaveCalendarRequest` and `LeaveAvailabilityRequest` validating the date range (max 93 days, start not after end)": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632309402
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633704381
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633753849
+      }
+    ],
+    "10.2 Add `LeaveRequestController::calendar()` returning Approved Leave_Requests for all roles and additionally Pending ones for Managers, each with Applicant, Leave_Type, Leave_Period, start date, end date, and Medical masked to \"Away\" for non-Manager non-Applicant viewers": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632309537
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633760258
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633890665
+      }
+    ],
+    "10.3 Add `LeaveRequestController::availability()` (Manager-only) returning per-day active-staff/approved/pending counts, the Staffing_Conflict flag, and overlap groups via `LeaveConflicts`": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632309678
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633761603
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633891353
+      }
+    ],
+    "10.4 Extend `LeaveRequestController::show()` to include, for a Manager viewing a Pending Leave_Request, the overlapping Holding_Requests of other Applicants, any Staffing_Conflict days approval would cause, and a relief-person conflict flag, via `LeaveConflicts`": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632309785
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633761792
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633893055
+      }
+    ],
+    "10.5 Register `GET /v1/leaves/calendar` and `GET /v1/leaves/availability` routes": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632310019
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633898146
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633980711
+      }
+    ],
+    "10.6 Extend `CalendarController::index` leave-event block to omit Restricted_Data (already the case) and confirm it scopes to the requester's Role-visible Leave_Requests": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632310283
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633899606
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633982466
+      }
+    ],
+    "10.7 Write property test for calendar/roster role-visible set and Medical masking": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632310458
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633992482
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796634084250
+      }
+    ],
+    "10.8 Write feature test for `GET /v1/leaves/calendar` and `GET /v1/leaves/availability` covering success, validation failure (range > 93 days, inverted range), unauthenticated, and forbidden (Staff requesting availability)": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632310610
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633994029
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796634084978
+      },
+      {
+        "executionId": "7973708e-35c9-447e-aca8-873f0aa5230f",
+        "chatSessionId": "sess_b66cad3c-2a41-41ea-a5c7-43da0a0154e7",
+        "timestamp": 1796688771410
+      },
+      {
+        "executionId": "7973708e-35c9-447e-aca8-873f0aa5230f",
+        "chatSessionId": "sess_b66cad3c-2a41-41ea-a5c7-43da0a0154e7",
+        "timestamp": 1796688780550
+      },
+      {
+        "executionId": "7973708e-35c9-447e-aca8-873f0aa5230f",
+        "chatSessionId": "sess_b66cad3c-2a41-41ea-a5c7-43da0a0154e7",
+        "timestamp": 1796688976019
+      }
+    ],
+    "11. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632310755
+      },
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633994200
+      },
+      {
+        "executionId": "7973708e-35c9-447e-aca8-873f0aa5230f",
+        "chatSessionId": "sess_b66cad3c-2a41-41ea-a5c7-43da0a0154e7",
+        "timestamp": 1796688771226
+      },
+      {
+        "executionId": "7973708e-35c9-447e-aca8-873f0aa5230f",
+        "chatSessionId": "sess_b66cad3c-2a41-41ea-a5c7-43da0a0154e7",
+        "timestamp": 1796688771595
+      },
+      {
+        "executionId": "7973708e-35c9-447e-aca8-873f0aa5230f",
+        "chatSessionId": "sess_b66cad3c-2a41-41ea-a5c7-43da0a0154e7",
+        "timestamp": 1796688976496
+      },
+      {
+        "executionId": "7973708e-35c9-447e-aca8-873f0aa5230f",
+        "chatSessionId": "sess_b66cad3c-2a41-41ea-a5c7-43da0a0154e7",
+        "timestamp": 1796689127668
+      }
+    ],
+    "12.1 Add `LeaveRequestPolicy::canSeeDetails(User $user, LeaveRequest $leave)` (true iff Applicant or Manager) and use it in `LeaveRequestResource` to omit `reason`, `notes`, and `attachment_name` when false, and in `roster()` to mask Medical type to `\"Away\"`": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632310921
+      },
+      {
+        "executionId": "7973708e-35c9-447e-aca8-873f0aa5230f",
+        "chatSessionId": "sess_b66cad3c-2a41-41ea-a5c7-43da0a0154e7",
+        "timestamp": 1796689133402
+      },
+      {
+        "executionId": "7973708e-35c9-447e-aca8-873f0aa5230f",
+        "chatSessionId": "sess_b66cad3c-2a41-41ea-a5c7-43da0a0154e7",
+        "timestamp": 1796689351527
+      }
+    ],
+    "12.2 Add FormRequest file rules for Attachment upload (`mimes:pdf,jpg,png`, `max:5120`) in `StoreLeaveRequest`, store to the private `local` disk under `leave-attachments/{id}/{uuid}.{ext}`, set `attachment_path` and `attachment_name`, and delete the previous file when replaced on update": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632311050
+      },
+      {
+        "executionId": "7973708e-35c9-447e-aca8-873f0aa5230f",
+        "chatSessionId": "sess_b66cad3c-2a41-41ea-a5c7-43da0a0154e7",
+        "timestamp": 1796689134883
+      },
+      {
+        "executionId": "7973708e-35c9-447e-aca8-873f0aa5230f",
+        "chatSessionId": "sess_b66cad3c-2a41-41ea-a5c7-43da0a0154e7",
+        "timestamp": 1796689353376
+      }
+    ],
+    "12.3 Add `LeaveRequestController::attachment(LeaveRequest $leave)` streaming the file via `Storage::disk('local')->download()` with a sanitised filename, 404 when no attachment, 403 when the viewer cannot see details": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632311203
+      },
+      {
+        "executionId": "7973708e-35c9-447e-aca8-873f0aa5230f",
+        "chatSessionId": "sess_b66cad3c-2a41-41ea-a5c7-43da0a0154e7",
+        "timestamp": 1796689357534
+      },
+      {
+        "executionId": "7973708e-35c9-447e-aca8-873f0aa5230f",
+        "chatSessionId": "sess_b66cad3c-2a41-41ea-a5c7-43da0a0154e7",
+        "timestamp": 1796689464271
+      }
+    ],
+    "12.4 Register `GET /v1/leaves/{leave}/attachment` route": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632311359
+      },
+      {
+        "executionId": "7973708e-35c9-447e-aca8-873f0aa5230f",
+        "chatSessionId": "sess_b66cad3c-2a41-41ea-a5c7-43da0a0154e7",
+        "timestamp": 1796689467938
+      },
+      {
+        "executionId": "7973708e-35c9-447e-aca8-873f0aa5230f",
+        "chatSessionId": "sess_b66cad3c-2a41-41ea-a5c7-43da0a0154e7",
+        "timestamp": 1796689566732
+      }
+    ],
+    "12.5 Write property test for Restricted_Data visibility": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632311536
+      },
+      {
+        "executionId": "7973708e-35c9-447e-aca8-873f0aa5230f",
+        "chatSessionId": "sess_b66cad3c-2a41-41ea-a5c7-43da0a0154e7",
+        "timestamp": 1796689571129
+      },
+      {
+        "executionId": "7973708e-35c9-447e-aca8-873f0aa5230f",
+        "chatSessionId": "sess_b66cad3c-2a41-41ea-a5c7-43da0a0154e7",
+        "timestamp": 1796689730576
+      }
+    ],
+    "12.6 Write feature test for the attachment endpoint covering success, missing attachment (404), forbidden viewer (403), unauthenticated (401), and an oversized/wrong-type upload rejection (422)": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632311686
+      },
+      {
+        "executionId": "7973708e-35c9-447e-aca8-873f0aa5230f",
+        "chatSessionId": "sess_b66cad3c-2a41-41ea-a5c7-43da0a0154e7",
+        "timestamp": 1796689572819
+      },
+      {
+        "executionId": "7973708e-35c9-447e-aca8-873f0aa5230f",
+        "chatSessionId": "sess_b66cad3c-2a41-41ea-a5c7-43da0a0154e7",
+        "timestamp": 1796689732457
+      }
+    ],
+    "12.7 Write unit test confirming no Restricted_Data or Attachment content appears in a logged request/response (inspect the activity log and application log output of a submission)": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632311835
+      },
+      {
+        "executionId": "7973708e-35c9-447e-aca8-873f0aa5230f",
+        "chatSessionId": "sess_b66cad3c-2a41-41ea-a5c7-43da0a0154e7",
+        "timestamp": 1796689574355
+      },
+      {
+        "executionId": "7973708e-35c9-447e-aca8-873f0aa5230f",
+        "chatSessionId": "sess_b66cad3c-2a41-41ea-a5c7-43da0a0154e7",
+        "timestamp": 1796689732593
+      }
+    ],
+    "13.1 Rename `LeaveRequestController::clarify` to `requestClarification`, update the route to `POST /v1/leaves/{leave}/request-clarification`, and update `frontend/src/api/leaves.ts`'s `clarify()` call site and name to `requestClarification`": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632311968
+      },
+      {
+        "executionId": "7973708e-35c9-447e-aca8-873f0aa5230f",
+        "chatSessionId": "sess_b66cad3c-2a41-41ea-a5c7-43da0a0154e7",
+        "timestamp": 1796689574881
+      },
+      {
+        "executionId": "7973708e-35c9-447e-aca8-873f0aa5230f",
+        "chatSessionId": "sess_b66cad3c-2a41-41ea-a5c7-43da0a0154e7",
+        "timestamp": 1796689734674
+      }
+    ],
+    "13.2 Add `throttle:30,1` to all Leave_API write routes (`POST`, `PATCH`, `PUT`) in `routes/api.php`": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632312099
+      },
+      {
+        "executionId": "7973708e-35c9-447e-aca8-873f0aa5230f",
+        "chatSessionId": "sess_b66cad3c-2a41-41ea-a5c7-43da0a0154e7",
+        "timestamp": 1796689738999
+      },
+      {
+        "executionId": "c60d79c5-bf2c-4866-a7bd-41389f02a20a",
+        "chatSessionId": "sess_f2a4a8fd-f072-4278-aa62-f8e6858ae0a0",
+        "timestamp": 1796690704749
+      },
+      {
+        "executionId": "c60d79c5-bf2c-4866-a7bd-41389f02a20a",
+        "chatSessionId": "sess_f2a4a8fd-f072-4278-aa62-f8e6858ae0a0",
+        "timestamp": 1796690709329
+      },
+      {
+        "executionId": "c60d79c5-bf2c-4866-a7bd-41389f02a20a",
+        "chatSessionId": "sess_f2a4a8fd-f072-4278-aa62-f8e6858ae0a0",
+        "timestamp": 1796690811331
+      }
+    ],
+    "13.3 Write feature test asserting an unauthenticated request to every Leave_API route returns 401": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632312239
+      },
+      {
+        "executionId": "c60d79c5-bf2c-4866-a7bd-41389f02a20a",
+        "chatSessionId": "sess_f2a4a8fd-f072-4278-aa62-f8e6858ae0a0",
+        "timestamp": 1796690819821
+      },
+      {
+        "executionId": "c60d79c5-bf2c-4866-a7bd-41389f02a20a",
+        "chatSessionId": "sess_f2a4a8fd-f072-4278-aa62-f8e6858ae0a0",
+        "timestamp": 1796691014516
+      }
+    ],
+    "13.4 Write feature test asserting a Staff user requesting another user's Leave_Request, balances, availability, or Overlap data receives 403": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632312358
+      },
+      {
+        "executionId": "c60d79c5-bf2c-4866-a7bd-41389f02a20a",
+        "chatSessionId": "sess_f2a4a8fd-f072-4278-aa62-f8e6858ae0a0",
+        "timestamp": 1796690821820
+      },
+      {
+        "executionId": "c60d79c5-bf2c-4866-a7bd-41389f02a20a",
+        "chatSessionId": "sess_f2a4a8fd-f072-4278-aa62-f8e6858ae0a0",
+        "timestamp": 1796691015372
+      }
+    ],
+    "13.5 Write unit test asserting no registered route under `/api` contains the substring \"payroll\"": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632312473
+      },
+      {
+        "executionId": "c60d79c5-bf2c-4866-a7bd-41389f02a20a",
+        "chatSessionId": "sess_f2a4a8fd-f072-4278-aa62-f8e6858ae0a0",
+        "timestamp": 1796690821971
+      },
+      {
+        "executionId": "c60d79c5-bf2c-4866-a7bd-41389f02a20a",
+        "chatSessionId": "sess_f2a4a8fd-f072-4278-aa62-f8e6858ae0a0",
+        "timestamp": 1796691016219
+      }
+    ],
+    "14. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632312601
+      },
+      {
+        "executionId": "c60d79c5-bf2c-4866-a7bd-41389f02a20a",
+        "chatSessionId": "sess_f2a4a8fd-f072-4278-aa62-f8e6858ae0a0",
+        "timestamp": 1796691022611
+      },
+      {
+        "executionId": "c60d79c5-bf2c-4866-a7bd-41389f02a20a",
+        "chatSessionId": "sess_f2a4a8fd-f072-4278-aa62-f8e6858ae0a0",
+        "timestamp": 1796691235927
+      }
+    ],
+    "15.1 Add `LeaveRequestController::summary()` returning today's Roster, Approved leave starting within the next 14 days, the user's own Balance totals, and for Managers the count of Pending Leave_Requests plus the five oldest, all computed from the database": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632312726
+      },
+      {
+        "executionId": "c60d79c5-bf2c-4866-a7bd-41389f02a20a",
+        "chatSessionId": "sess_f2a4a8fd-f072-4278-aa62-f8e6858ae0a0",
+        "timestamp": 1796691244018
+      },
+      {
+        "executionId": "c60d79c5-bf2c-4866-a7bd-41389f02a20a",
+        "chatSessionId": "sess_f2a4a8fd-f072-4278-aa62-f8e6858ae0a0",
+        "timestamp": 1796691455754
+      }
+    ],
+    "15.2 Create `App\\Http\\Requests\\LeaveRosterRequest` validating the required `date` parameter and confirm `roster()` returns Leave_Period and Relief_Person per Applicant": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632312862
+      },
+      {
+        "executionId": "c60d79c5-bf2c-4866-a7bd-41389f02a20a",
+        "chatSessionId": "sess_f2a4a8fd-f072-4278-aa62-f8e6858ae0a0",
+        "timestamp": 1796691456491
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796691624968
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796691645937
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796691711425
+      }
+    ],
+    "15.3 Register `GET /v1/leaves/summary` route": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632312996
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796691716166
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796691802405
+      }
+    ],
+    "15.4 Write feature test for `GET /v1/leaves/summary` and `GET /v1/leaves/roster` covering success, missing/invalid date (422), and unauthenticated cases": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632313137
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796691808917
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796691959028
+      }
+    ],
+    "16.1 Create `App\\Events\\LeaveSubmitted` and `App\\Events\\LeaveDecided` value-object events": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632313275
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796691809363
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796691959658
+      }
+    ],
+    "16.2 Create `App\\Notifications\\LeaveNotification` (`ShouldQueue`, `via = ['database']`, `toArray` returns only `leave_id`, `action`, `history_id`)": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632313429
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796691969533
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796692094807
+      }
+    ],
+    "16.3 Create `App\\Listeners\\NotifyManagersOfSubmission` and `App\\Listeners\\NotifyApplicantOfDecision` (`ShouldQueue`), each checking for an existing notification with the same recipient, action, and `history_id` before queueing a new one": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632313546
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796692099771
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796692286426
+      }
+    ],
+    "16.4 Register the event-to-listener mapping in the application's event service provider/registration, and dispatch both events via `DB::afterCommit()` from `LeaveRequestController::store()` and `decide()`/`requestClarification()`/`cancel()`": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632313660
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796692292545
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796692606433
+      }
+    ],
+    "16.5 Write property test for notification recipients and idempotency": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632313775
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796692614541
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796692909583
+      }
+    ],
+    "16.6 Write unit test asserting no email channel is used and no Gmail interface is called by the listeners": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632313907
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796692614789
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796692911927
+      }
+    ],
+    "17. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632314026
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796692928688
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796693625411
+      }
+    ],
+    "18.1 Add `LEAVE_STATUSES` and `LEAVE_ACTIONS` to `frontend/src/lib/constants.ts` matching the Backend enum values and order": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632314151
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796693634657
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796694057924
+      }
+    ],
+    "18.2 Extend `frontend/src/api/leaves.ts`: rename `clarify` to `requestClarification` pointing at the new route, add `getAttachmentUrl`, `calendarApi`, `availabilityApi`, `summaryApi`, `entitlementsApi`, and extend `LeaveDto`/add `LeaveSummary`, `AvailabilityDay`, `CalendarLeaveEvent`, `Entitlement` types matching the new Resources": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632314260
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796693636657
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796694060181
+      }
+    ],
+    "18.3 Write a parity test comparing `LEAVE_TYPES`, `LEAVE_PERIODS`, `LEAVE_STATUSES`, `LEAVE_ACTIONS` against a fixed oracle array mirroring the Backend enum values": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632314421
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796694071042
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796694182335
+      }
+    ],
+    "19.1 Remove the `leaves` collection from `frontend/src/store/demo.ts` and the `LeaveRequest` interface and its usage from `frontend/src/store/types.ts`": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632314545
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796694073644
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796694183068
+      }
+    ],
+    "20. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632314648
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796694187431
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796694398886
+      }
+    ],
+    "21.1 Wire `LeavePage.tsx`'s Daily Leave tab to `leavesApi.roster`, `calendarApi`, `availabilityApi` (Managers), and `summaryApi` via TanStack Query, with skeleton placeholders while loading and an error-with-retry state on failure": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632314734
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796694407610
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796694760459
+      }
+    ],
+    "21.2 Wire the All Leave / My Leave tab to `leavesApi.list` (server pagination, status/type/period/search filters) and `leavesApi.balances`, rendering the columns and Balance figures from Requirement 14": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632314838
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796694762744
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796695541416
+      }
+    ],
+    "21.3 Persist the selected tab and date in the URL (e.g. via `useSearchParams`) so a reload restores them": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632315009
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796695543578
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796695687722
+      }
+    ],
+    "21.4 Write component tests for tab switching, skeleton/error states, and data persistence across reload": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632315090
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796695697315
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796696067704
+      }
+    ],
+    "22.1 Build the application form (create/edit) with all Requirement 2 fields, an Attachment file picker, a Relief_Person selector fed from active users, and field-level error messages mapped from `ApiError.errors`": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632315173
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796695697631
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796696068843
+      }
+    ],
+    "22.2 Add Edit/Cancel actions gated by `LeaveDto.can`, with a confirmation step before calling cancel": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632315262
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796696083293
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796696658421
+      }
+    ],
+    "22.3 Add the Manager decision panel (Approve, Reject, Request clarification) with a required note field for Reject/Request clarification, and Overlap/Staffing_Conflict warnings sourced from the extended `show` response": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632315367
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796696665543
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796697743864
+      }
+    ],
+    "22.4 Add `frontend/src/features/leave/HistoryPanel.tsx` showing the Approval_History side panel": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632315467
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796696083576
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796696658967
+      }
+    ],
+    "22.5 Wire all mutations (create, update, approve, reject, requestClarification, cancel) to invalidate the relevant query keys and show a toast via the existing feedback provider": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632315553
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796697757764
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796698235845
+      }
+    ],
+    "22.6 Write component tests for the application form's validation errors, the decision panel (including the note requirement and conflict warnings), Edit/Cancel visibility, and the cancel confirmation step": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632315639
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796698252400
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796698906065
+      }
+    ],
+    "23.1 Ensure the Daily Leave tab and any roster/calendar rendering show `\"Away\"` instead of the Leave_Type for Medical leave of other users, matching the API's masking": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632315718
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796698252695
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796698907001
+      }
+    ],
+    "23.2 Ensure every Leave_Status is rendered with a text label, not colour alone": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632315806
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796698253129
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796698908029
+      }
+    ],
+    "23.3 Add `frontend/src/features/leave/EntitlementsDialog.tsx` (Manager only) to view and change Entitlements via `entitlementsApi`": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632315985
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796698254174
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796698910207
+      }
+    ],
+    "23.4 Ensure tables in the Leave_Page render as stacked cards or horizontally scrollable regions below 768px without clipped content, and that the page works in both themes with keyboard operability and a visible focus indicator": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632316151
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796698923235
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796699276367
+      }
+    ],
+    "23.5 Write component tests for Medical masking to \"Away\", status text labels, and the Entitlements dialog (Manager-only visibility and submission)": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632316276
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796699284326
+      },
+      {
+        "executionId": "18cd83f8-5495-4792-b900-a2cb72ffb2ac",
+        "chatSessionId": "sess_90c04ce9-2e64-40ec-a38b-3326e9ff1598",
+        "timestamp": 1796699894532
+      },
+      {
+        "executionId": "a67181a4-6140-40fc-8bff-8c0054965f8d",
+        "chatSessionId": "sess_a791d40f-cc59-421e-9e35-5d6a3befccf8",
+        "timestamp": 1796700854747
+      },
+      {
+        "executionId": "a67181a4-6140-40fc-8bff-8c0054965f8d",
+        "chatSessionId": "sess_a791d40f-cc59-421e-9e35-5d6a3befccf8",
+        "timestamp": 1796701332534
+      }
+    ],
+    "24.1 Extend the existing leave-seeding logic (`OperationsSeeder::seedLeave`) to guarantee at least one date with a Staffing_Conflict and at least one Pending Leave_Request with an Overlap, while keeping each Applicant's own Holding_Requests non-overlapping and within Entitlement per capped type": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632316453
+      },
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796699284858
+      },
+      {
+        "executionId": "18cd83f8-5495-4792-b900-a2cb72ffb2ac",
+        "chatSessionId": "sess_90c04ce9-2e64-40ec-a38b-3326e9ff1598",
+        "timestamp": 1796699894758
+      },
+      {
+        "executionId": "18cd83f8-5495-4792-b900-a2cb72ffb2ac",
+        "chatSessionId": "sess_90c04ce9-2e64-40ec-a38b-3326e9ff1598",
+        "timestamp": 1796700773227
+      }
+    ],
+    "24.2 Confirm every seeded Leave_Request gets a consistent Approval_History (Submitted first, a final entry matching status for decided requests, decider/timestamp set only when decided) and uses only fictional reasons/attachment names": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632316612
+      },
+      {
+        "executionId": "a67181a4-6140-40fc-8bff-8c0054965f8d",
+        "chatSessionId": "sess_a791d40f-cc59-421e-9e35-5d6a3befccf8",
+        "timestamp": 1796701410022
+      },
+      {
+        "executionId": "a67181a4-6140-40fc-8bff-8c0054965f8d",
+        "chatSessionId": "sess_a791d40f-cc59-421e-9e35-5d6a3befccf8",
+        "timestamp": 1796702536997
+      }
+    ],
+    "24.3 Confirm the Seeder does not run demo leave seeding in the production environment": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632316737
+      },
+      {
+        "executionId": "a67181a4-6140-40fc-8bff-8c0054965f8d",
+        "chatSessionId": "sess_a791d40f-cc59-421e-9e35-5d6a3befccf8",
+        "timestamp": 1796701410262
+      },
+      {
+        "executionId": "a67181a4-6140-40fc-8bff-8c0054965f8d",
+        "chatSessionId": "sess_a791d40f-cc59-421e-9e35-5d6a3befccf8",
+        "timestamp": 1796702537344
+      }
+    ],
+    "24.4 Write property test for seeder determinism and structural invariants": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632316880
+      },
+      {
+        "executionId": "a67181a4-6140-40fc-8bff-8c0054965f8d",
+        "chatSessionId": "sess_a791d40f-cc59-421e-9e35-5d6a3befccf8",
+        "timestamp": 1796702574083
+      },
+      {
+        "executionId": "a67181a4-6140-40fc-8bff-8c0054965f8d",
+        "chatSessionId": "sess_a791d40f-cc59-421e-9e35-5d6a3befccf8",
+        "timestamp": 1796704252656
+      }
+    ],
+    "24.5 Write unit test asserting the Seeder creates 60 Leave_Requests with a mix of all four Leave_Types, all three Leave_Periods, and all four Leave_Statuses, including leave today and within the next 14 days": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632317026
+      },
+      {
+        "executionId": "a67181a4-6140-40fc-8bff-8c0054965f8d",
+        "chatSessionId": "sess_a791d40f-cc59-421e-9e35-5d6a3befccf8",
+        "timestamp": 1796702574802
+      },
+      {
+        "executionId": "a67181a4-6140-40fc-8bff-8c0054965f8d",
+        "chatSessionId": "sess_a791d40f-cc59-421e-9e35-5d6a3befccf8",
+        "timestamp": 1796704254083
+      }
+    ],
+    "25. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632317156
+      },
+      {
+        "executionId": "a67181a4-6140-40fc-8bff-8c0054965f8d",
+        "chatSessionId": "sess_a791d40f-cc59-421e-9e35-5d6a3befccf8",
+        "timestamp": 1796704268035
+      },
+      {
+        "executionId": "a67181a4-6140-40fc-8bff-8c0054965f8d",
+        "chatSessionId": "sess_a791d40f-cc59-421e-9e35-5d6a3befccf8",
+        "timestamp": 1796705082803
+      }
+    ],
+    "2. Fix status-transition error codes and add row locking": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632784382
+      }
+    ],
+    "3. Submission validation: dates, relief person, and history": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796632888671
+      }
+    ],
+    "4. Balance cap enforcement and Approval_History shape": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633029027
+      }
+    ],
+    "6. List, filter, and activity logging": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633162568
+      }
+    ],
+    "7. Entitlement endpoints": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633506480
+      }
+    ],
+    "9. Conflict detection support class": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796633699961
+      }
+    ],
+    "10. Calendar, availability, and pending-view conflict annotations": [
+      {
+        "executionId": "c9eed82b-aff1-4432-8091-ec4e486be3b8",
+        "chatSessionId": "sess_a6dfd019-02c4-42fb-b814-e4b6d805a419",
+        "timestamp": 1796634085138
+      }
+    ],
+    "12. Restricted data visibility, Medical masking, and attachments": [
+      {
+        "executionId": "7973708e-35c9-447e-aca8-873f0aa5230f",
+        "chatSessionId": "sess_b66cad3c-2a41-41ea-a5c7-43da0a0154e7",
+        "timestamp": 1796689732715
+      }
+    ],
+    "13. Rename clarify to request-clarification and finalise authorisation": [
+      {
+        "executionId": "c60d79c5-bf2c-4866-a7bd-41389f02a20a",
+        "chatSessionId": "sess_f2a4a8fd-f072-4278-aa62-f8e6858ae0a0",
+        "timestamp": 1796691016380
+      }
+    ],
+    "15. Leave summary endpoint": [
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796691959233
+      }
+    ],
+    "16. Notification events and listeners": [
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796692912059
+      }
+    ],
+    "18. Frontend constants and API client extensions": [
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796694182537
+      }
+    ],
+    "19. Remove demo leave data": [
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796694183308
+      }
+    ],
+    "21. Leave page data wiring": [
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796696067890
+      }
+    ],
+    "22. Leave page forms and actions": [
+      {
+        "executionId": "7cae9c75-0beb-4908-80a0-ec8bbeb93587",
+        "chatSessionId": "sess_afd0a4c9-3295-4ed2-95e7-d168c43a0cd4",
+        "timestamp": 1796698906329
+      }
+    ],
+    "23. Leave page Medical masking, status labels, entitlements form, and responsive layout": [
+      {
+        "executionId": "a67181a4-6140-40fc-8bff-8c0054965f8d",
+        "chatSessionId": "sess_a791d40f-cc59-421e-9e35-5d6a3befccf8",
+        "timestamp": 1796701332761
+      }
+    ],
+    "24. Backend seeder updates": [
+      {
+        "executionId": "a67181a4-6140-40fc-8bff-8c0054965f8d",
+        "chatSessionId": "sess_a791d40f-cc59-421e-9e35-5d6a3befccf8",
+        "timestamp": 1796704254994
+      }
+    ]
+  }
+}

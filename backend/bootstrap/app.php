@@ -13,8 +13,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // Cookie-based session auth for the first-party SPA (spec 7.2, Sanctum).
-        $middleware->statefulApi();
+        // Session auth comes from the `web` group in routes/api.php (spec 7.2). Do not also call
+        // statefulApi(): it runs cookie encryption and the session a second time for browser
+        // requests, the session cookie no longer decrypts, and users are logged out after one request.
 
         // The SPA has no login page to redirect to, so guests get a 401 instead of a redirect.
         $middleware->redirectGuestsTo(fn () => null);

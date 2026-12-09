@@ -14,7 +14,8 @@ class AuthController extends Controller
 {
     public function login(LoginRequest $request): UserResource
     {
-        $credentials = $request->validated();
+        // `remember` is a flag, not a column: keep it out of the credentials query.
+        $credentials = $request->safe()->only(['email', 'password']);
 
         // Inactive accounts are rejected with the same message as a wrong password.
         if (! Auth::attempt([...$credentials, 'is_active' => true], $request->boolean('remember'))) {

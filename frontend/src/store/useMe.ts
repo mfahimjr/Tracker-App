@@ -1,17 +1,19 @@
 import { useAuth } from '../auth/useAuth'
-import { useData } from './useData'
 
-// The signed-in person as the UI shows them. Name and contact details come from the profile
-// so edits on the Profile page take effect everywhere.
+// The signed-in person as the server returns them (phase 2 completion 28.4), so profile edits
+// show everywhere once the cached user is updated.
 export function useMe() {
   const { user } = useAuth()
-  const { data } = useData()
   const role = user?.role ?? 'Staff'
   return {
-    name: data.profile.name,
-    email: data.profile.email,
-    phone: data.profile.phone,
+    id: user?.id ?? 0,
+    name: user?.name ?? '',
+    email: user?.email ?? '',
+    phone: user?.phone ?? '',
+    photoUrl: user?.photo_url ?? null,
     role,
     isManager: role !== 'Staff',
+    abilities: user?.abilities,
+    preferences: user?.preferences,
   }
 }

@@ -33,7 +33,8 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            // Holds leave Attachments (spec 11.1, 11.10): never exposed through a URL, only streamed by the API.
+            'serve' => false,
             'throw' => false,
             'report' => false,
         ],

@@ -67,6 +67,13 @@ return [
 
     'timezone' => 'UTC',
 
+    // Master prompt section 19: server timestamps stay UTC; working days and
+    // attendance dates are counted in the Malaysian display timezone.
+    'display_timezone' => env('APP_DISPLAY_TIMEZONE', 'Asia/Kuala_Lumpur'),
+
+    // Base of the password reset and invitation links in email (spec 30.2).
+    'frontend_url' => rtrim((string) env('FRONTEND_URL', 'http://localhost:5173'), '/'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Locale Configuration

@@ -65,6 +65,14 @@ return [
             'replace_placeholders' => true,
         ],
 
+        // Simulated outbox: the log mailer writes demo email here (spec 30.3).
+        'mail' => [
+            'driver' => 'single',
+            'path' => storage_path('logs/mail.log'),
+            'level' => 'debug',
+            'replace_placeholders' => true,
+        ],
+
         'daily' => [
             'driver' => 'daily',
             'path' => storage_path('logs/laravel.log'),

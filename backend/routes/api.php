@@ -1,14 +1,195 @@
 <?php
 
+use App\Http\Controllers\AnnouncementController;
+use App\Http\Controllers\AppConfigController;
+use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Auth\DemoLoginController;
+use App\Http\Controllers\Auth\InvitationAcceptController;
+use App\Http\Controllers\Auth\PasswordResetController;
+use App\Http\Controllers\CalendarController;
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\CostingScenarioController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ExchangeRateController;
+use App\Http\Controllers\FinanceOverviewController;
+use App\Http\Controllers\InvitationController;
+use App\Http\Controllers\InvoiceController;
+use App\Http\Controllers\LeaveEntitlementController;
+use App\Http\Controllers\LeaveRequestController;
+use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\PaymentLinkController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\ProjectStageController;
+use App\Http\Controllers\ReminderController;
+use App\Http\Controllers\SearchController;
+use App\Http\Controllers\SubscriptionController;
+use App\Http\Controllers\TaskController;
+use App\Http\Controllers\TransactionController;
+use App\Http\Controllers\UserOptionController;
 use Illuminate\Support\Facades\Route;
 
 // Spec 7.5, Auth. Session cookies and CSRF, so these routes run the web middleware group.
 Route::middleware('web')->group(function () {
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
+    Route::get('/app-config', [AppConfigController::class, 'show']);
+
+    // Spec 22, 24, 31.3: guest endpoints. Each throttle has its own prefix, so its counter is separate.
+    Route::post('/forgot-password', [PasswordResetController::class, 'forgot'])->middleware('throttle:5,1,forgot');
+    Route::post('/reset-password', [PasswordResetController::class, 'reset'])->middleware('throttle:5,1,reset');
+    Route::get('/invitations/{token}', [InvitationAcceptController::class, 'show'])->middleware('throttle:10,1,invite-lookup');
+    Route::post('/invitations/{token}/accept', [InvitationAcceptController::class, 'accept'])->middleware('throttle:10,1,invite-accept');
+
+    // Spec 5.7, 5.8: registered in the local environment only.
+    if (app()->environment('local')) {
+        Route::post('/demo-login', DemoLoginController::class)->middleware('throttle:10,1');
+    }
 
     Route::middleware('auth:web')->group(function () {
         Route::post('/logout', [AuthController::class, 'logout']);
         Route::get('/me', [AuthController::class, 'me']);
+
+        // Spec 9.1: every /api/v1 route needs authentication.
+        Route::prefix('v1')->group(function () {
+            Route::apiResource('projects', ProjectController::class);
+            Route::patch('/projects/{project}/stages/{stage}', [ProjectStageController::class, 'update'])
+                ->whereNumber('stage')->where('stage', '[0-9]');
+            Route::get('/projects/{project}/tasks', [TaskController::class, 'index']);
+            Route::post('/projects/{project}/tasks', [TaskController::class, 'store']);
+            Route::patch('/tasks/{task}', [TaskController::class, 'update']);
+            Route::delete('/tasks/{task}', [TaskController::class, 'destroy']);
+            Route::get('/users', [UserOptionController::class, 'index']);
+            Route::get('/calendar', [CalendarController::class, 'index']);
+            Route::get('/dashboard/summary', [DashboardController::class, 'summary']);
+
+            // Master prompt section 9, Leave.
+            Route::get('/leaves/balances', [LeaveRequestController::class, 'balances']);
+            Route::get('/leaves/roster', [LeaveRequestController::class, 'roster']);
+            // Spec 9.1, 9.4: static paths must precede leaves/{leave}.
+            Route::get('/leaves/calendar', [LeaveRequestController::class, 'calendar']);
+            Route::get('/leaves/availability', [LeaveRequestController::class, 'availability']);
+            Route::get('/leaves/summary', [LeaveRequestController::class, 'summary']);
+            Route::apiResource('leaves', LeaveRequestController::class)->only(['index', 'show'])
+                ->parameters(['leaves' => 'leave']);
+            // Spec 11.3: private Attachment, streamed only after the controller's visibility check.
+            Route::get('/leaves/{leave}/attachment', [LeaveRequestController::class, 'attachment']);
+
+            // Spec 8.5, 8.6, 12.5: yearly Entitlements, Manager only (checked in the controller).
+            Route::get('/leave-entitlements', [LeaveEntitlementController::class, 'index']);
+
+            // Spec 12.6: Leave_API writes share one 30/min bucket per user. The "leave" prefix
+            // keeps it separate from other throttled routes, which would otherwise share the key.
+            Route::middleware('throttle:30,1,leave')->group(function () {
+                // Update also covers POST with _method=PUT (multipart Attachment uploads).
+                Route::apiResource('leaves', LeaveRequestController::class)->only(['store', 'update'])
+                    ->parameters(['leaves' => 'leave']);
+                Route::post('/leaves/{leave}/approve', [LeaveRequestController::class, 'approve']);
+                Route::post('/leaves/{leave}/reject', [LeaveRequestController::class, 'reject']);
+                Route::post('/leaves/{leave}/request-clarification', [LeaveRequestController::class, 'requestClarification']);
+                Route::post('/leaves/{leave}/cancel', [LeaveRequestController::class, 'cancel']);
+                Route::put('/leave-entitlements', [LeaveEntitlementController::class, 'update']);
+            });
+
+            // Master prompt section 10, e-Attendance.
+            Route::get('/attendance', [AttendanceController::class, 'index']);
+            Route::get('/attendance/summary', [AttendanceController::class, 'summary']);
+            Route::get('/attendance/export', [AttendanceController::class, 'export']);
+            Route::post('/attendance/clock-in', [AttendanceController::class, 'clockIn'])->middleware('throttle:20,1');
+            Route::post('/attendance/clock-out', [AttendanceController::class, 'clockOut'])->middleware('throttle:20,1');
+            Route::patch('/attendance/{record}/review', [AttendanceController::class, 'review']);
+            Route::get('/work-locations', [AttendanceController::class, 'locations']);
+
+            // Master prompt section 11, Relations.
+            Route::get('/contacts/export', [ContactController::class, 'export']);
+            Route::apiResource('contacts', ContactController::class);
+
+            // Master prompt section 7, Announcements.
+            Route::apiResource('announcements', AnnouncementController::class)->except('show');
+            Route::post('/announcements/{announcement}/approve', [AnnouncementController::class, 'approve']);
+            Route::post('/announcements/{announcement}/reject', [AnnouncementController::class, 'reject']);
+
+            // Master prompt section 19, Profile and Settings.
+            Route::get('/profile/preferences', [ProfileController::class, 'preferences']);
+            Route::get('/users/{user}/photo', [ProfileController::class, 'photo']);
+            Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->middleware('throttle:6,1,password');
+            Route::middleware('throttle:30,1,profile')->group(function () {
+                Route::patch('/profile', [ProfileController::class, 'update']);
+                Route::post('/profile/photo', [ProfileController::class, 'updatePhoto']);
+                Route::delete('/profile/photo', [ProfileController::class, 'destroyPhoto']);
+                Route::patch('/profile/preferences', [ProfileController::class, 'updatePreferences']);
+            });
+
+            // Master prompt section 18, Reminders.
+            Route::get('/reminders', [ReminderController::class, 'index']);
+            Route::get('/reminders/{reminder}', [ReminderController::class, 'show']);
+            Route::middleware('throttle:30,1,reminders')->group(function () {
+                Route::post('/reminders', [ReminderController::class, 'store']);
+                Route::patch('/reminders/{reminder}', [ReminderController::class, 'update']);
+                Route::delete('/reminders/{reminder}', [ReminderController::class, 'destroy']);
+            });
+
+            // Spec 15, Notification centre. Static paths precede {id}.
+            Route::get('/notifications', [NotificationController::class, 'index']);
+            Route::get('/notifications/unread-count', [NotificationController::class, 'unreadCount']);
+            Route::middleware('throttle:60,1,notifications')->group(function () {
+                Route::post('/notifications/read-all', [NotificationController::class, 'readAll']);
+                Route::post('/notifications/{id}/read', [NotificationController::class, 'read']);
+            });
+
+            // Spec 19, Search_API.
+            Route::get('/search', [SearchController::class, 'index'])->middleware('throttle:60,1,search');
+
+            // Master prompt sections 12 to 15, Finance. CEO and Admin only (FinancePolicy).
+            Route::get('/finance/overview', FinanceOverviewController::class);
+            Route::get('/invoices', [InvoiceController::class, 'index']);
+            Route::get('/invoices/{invoice}', [InvoiceController::class, 'show']);
+            Route::get('/transactions/export', [TransactionController::class, 'export']);
+            Route::get('/transactions', [TransactionController::class, 'index']);
+            Route::get('/subscriptions/summary', [SubscriptionController::class, 'summary']);
+            Route::get('/subscriptions', [SubscriptionController::class, 'index']);
+            Route::get('/subscriptions/{subscription}', [SubscriptionController::class, 'show']);
+            Route::get('/exchange-rates', [ExchangeRateController::class, 'index']);
+            Route::get('/reference/inflation', [ExchangeRateController::class, 'inflation']);
+            Route::get('/costing-scenarios', [CostingScenarioController::class, 'index']);
+            Route::middleware('throttle:60,1,finance')->group(function () {
+                Route::post('/invoices', [InvoiceController::class, 'store']);
+                Route::patch('/invoices/{invoice}', [InvoiceController::class, 'update']);
+                Route::delete('/invoices/{invoice}', [InvoiceController::class, 'destroy']);
+                Route::post('/invoices/{invoice}/send', [InvoiceController::class, 'send']);
+                Route::post('/invoices/{invoice}/cancel', [InvoiceController::class, 'cancel']);
+                Route::post('/invoices/{invoice}/payments', [InvoiceController::class, 'recordPayment']);
+                Route::delete('/invoices/{invoice}/payments/{payment}', [InvoiceController::class, 'destroyPayment']);
+                Route::post('/invoices/{invoice}/payment-link', [PaymentLinkController::class, 'store']);
+                Route::post('/payment-links/{link}/refresh', [PaymentLinkController::class, 'refresh']);
+                Route::post('/subscriptions', [SubscriptionController::class, 'store']);
+                Route::patch('/subscriptions/{subscription}', [SubscriptionController::class, 'update']);
+                Route::delete('/subscriptions/{subscription}', [SubscriptionController::class, 'destroy']);
+                Route::post('/subscriptions/{subscription}/renew', [SubscriptionController::class, 'renew']);
+                Route::post('/subscriptions/{subscription}/cancel', [SubscriptionController::class, 'cancel']);
+                Route::post('/exchange-rates/sync', [ExchangeRateController::class, 'sync']);
+                Route::post('/costing-scenarios/preview', [CostingScenarioController::class, 'preview']);
+                Route::post('/costing-scenarios', [CostingScenarioController::class, 'store']);
+                Route::put('/costing-scenarios/{scenario}', [CostingScenarioController::class, 'update']);
+                Route::delete('/costing-scenarios/{scenario}', [CostingScenarioController::class, 'destroy']);
+                Route::post('/transactions', [TransactionController::class, 'store']);
+                Route::patch('/transactions/{transaction}', [TransactionController::class, 'update']);
+                Route::delete('/transactions/{transaction}', [TransactionController::class, 'destroy']);
+            });
+
+            // Spec 23, Invitations (Managers only, checked by InvitationPolicy).
+            Route::get('/invitations', [InvitationController::class, 'index']);
+            Route::post('/invitations/{invitation}/revoke', [InvitationController::class, 'revoke']);
+            Route::middleware('throttle:10,1,invitations')->group(function () {
+                Route::post('/invitations', [InvitationController::class, 'store']);
+                Route::post('/invitations/{invitation}/resend', [InvitationController::class, 'resend']);
+            });
+        });
     });
 });
+
+// Billplz callback and the payment simulator: no session, so outside the web group (no CSRF).
+// The callback is trusted only through its X Signature; the simulator exists only in simulator mode.
+Route::post('/webhooks/billplz', [PaymentLinkController::class, 'callback'])->middleware('throttle:120,1,billplz');
+Route::get('/payment-simulator/{bill}', [PaymentLinkController::class, 'simulatorShow'])->middleware('throttle:30,1,simulator');
+Route::post('/payment-simulator/{bill}/pay', [PaymentLinkController::class, 'simulatorPay'])->middleware('throttle:10,1,simulator-pay');

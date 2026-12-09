@@ -1,0 +1,377 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Install test dev dependencies": [
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796627985239
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796627994358
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628078148
+      }
+    ],
+    "1.2 Create `src/test/renderWithProviders.tsx`": [
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796627985387
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628082448
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628153675
+      }
+    ],
+    "2.1 Create `src/hooks/useTabParam.ts`": [
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796627985597
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628083268
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628153013
+      }
+    ],
+    "2.2 Write unit tests in `src/hooks/useTabParam.test.tsx`": [
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796627985705
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628157853
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628262456
+      }
+    ],
+    "3.1 Create `src/components/TabSwitcher.tsx`": [
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796627985865
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628083791
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628154151
+      }
+    ],
+    "3.2 Write component tests in `src/components/TabSwitcher.test.tsx`": [
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796627985979
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628158485
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628264152
+      }
+    ],
+    "4.1 Edit `src/pages/RelationsPage.tsx`": [
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796627986079
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628268806
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628319538
+      }
+    ],
+    "4.2 Write component tests in `src/pages/RelationsPage.test.tsx`": [
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796627986206
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628326022
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628402136
+      }
+    ],
+    "5. Checkpoint - Shared component and Relations": [
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796627986312
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628408226
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628447490
+      }
+    ],
+    "6.1 Edit `src/pages/BillingPage.tsx`": [
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796627986413
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628453507
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628532783
+      }
+    ],
+    "6.2 Write component tests in `src/pages/BillingPage.test.tsx`": [
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796627986520
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628540310
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628651485
+      }
+    ],
+    "7.1 Edit `src/pages/LeavePage.tsx`": [
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796627986666
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628454360
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628531512
+      }
+    ],
+    "7.2 Write component tests in `src/pages/LeavePage.test.tsx`": [
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796627986801
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628541523
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628652969
+      }
+    ],
+    "8.1 Edit `src/layout/Sidebar.tsx`": [
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796627986913
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628455161
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628535253
+      }
+    ],
+    "8.2 Write component tests in `src/layout/Sidebar.test.tsx`": [
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796627987020
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628542660
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628650723
+      }
+    ],
+    "9.1 Edit `src/pages/DashboardPage.tsx`": [
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796627987129
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628456720
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628533903
+      },
+      {
+        "executionId": "ccdf62a8-8377-4c1e-acdd-f3caad4d5d9b",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796629823654
+      },
+      {
+        "executionId": "ccdf62a8-8377-4c1e-acdd-f3caad4d5d9b",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796629934222
+      }
+    ],
+    "9.2 Write component tests in `src/pages/DashboardPage.test.tsx`": [
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796627987247
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628543204
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628652670
+      }
+    ],
+    "10. Final checkpoint - Lint, test and build": [
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796627987361
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628656093
+      },
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628696148
+      }
+    ],
+    "1. Set up component test tooling": [
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628153826
+      }
+    ],
+    "2. Implement the `useTabParam` hook": [
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628263517
+      }
+    ],
+    "3. Implement the shared `TabSwitcher` and `TabPanel`": [
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628264517
+      }
+    ],
+    "4. Refactor Relations onto the shared component": [
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628403053
+      }
+    ],
+    "8. Move the Sidebar toggle into the header": [
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628651169
+      }
+    ],
+    "6. Add tabs to the Billing page": [
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628651625
+      }
+    ],
+    "9. Reorder the Dashboard": [
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628652784
+      }
+    ],
+    "7. Add tabs to the Leave page": [
+      {
+        "executionId": "33122dda-5114-4da8-877e-10d9d1b5c939",
+        "chatSessionId": "sess_9cb0b0bc-2c6c-409a-9bfb-8479b8822f01",
+        "timestamp": 1796628653089
+      }
+    ]
+  }
+}

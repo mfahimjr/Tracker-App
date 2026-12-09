@@ -1,0 +1,10 @@
+# Never commit environment files or database contents (spec 16.4)
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.sql
+
+# Stray local SQLite file from early setup; the app uses MySQL/MariaDB.
+backend/tracker
