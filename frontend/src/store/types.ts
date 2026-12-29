@@ -26,20 +26,3 @@ export interface Project {
   stages: number[]
   tasks: Task[]
 }
-
-export interface FileItem {
-  id: string
-  name: string
-  note: string
-}
-
-export interface FolderNode {
-  id: string
-  name: string
-  folders: FolderNode[]
-  files: FileItem[]
-}
-
-export interface AppData {
-  root: FolderNode
-}

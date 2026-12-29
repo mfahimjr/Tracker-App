@@ -10,7 +10,6 @@ import AttendancePage from './pages/AttendancePage'
 import RelationsPage from './pages/RelationsPage'
 import DirectoriesPage from './pages/DirectoriesPage'
 import ProfilePage from './pages/ProfilePage'
-import { DataProvider } from './store/DataProvider'
 import { useApplyAccountTheme } from './theme/useAccountTheme'
 
 // Pages added in phase 2 completion load as lazy routes (26.5).
@@ -66,9 +65,7 @@ export default function App() {
     <Routes>
       <Route
         element={
-          <DataProvider>
-            <AppShell />
-          </DataProvider>
+          <AppShell />
         }
       >
         <Route index element={<DashboardPage />} />

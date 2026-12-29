@@ -6,7 +6,6 @@ import { MemoryRouter } from 'react-router-dom'
 import type { Role, User } from '../api/auth'
 import { AuthContext, type AuthState } from '../auth/context'
 import { FeedbackProvider } from '../feedback/FeedbackProvider'
-import { DataProvider } from '../store/DataProvider'
 
 // Vitest globals are off, so testing-library cannot register its own cleanup.
 afterEach(cleanup)
@@ -14,8 +13,7 @@ afterEach(cleanup)
 export interface RenderOptions {
   // Router entries, e.g. ['/billing?tab=costing'] for ?tab= cases.
   initialEntries?: string[]
-  // Role of the signed-in user that DataProvider seeds the demo data from.
-  // Pages read the role through useMe, so tests pick Manager or Staff by mocking useMe.
+  // Role of the signed-in user. Pages read it through useMe.
   role?: Role
 }
 
@@ -68,9 +66,7 @@ export function renderWithProviders(ui: ReactElement, options: RenderOptions = {
       <MemoryRouter initialEntries={initialEntries}>
         <QueryClientProvider client={queryClient}>
           <AuthContext.Provider value={makeAuth(role)}>
-            <FeedbackProvider>
-              <DataProvider>{children}</DataProvider>
-            </FeedbackProvider>
+            <FeedbackProvider>{children}</FeedbackProvider>
           </AuthContext.Provider>
         </QueryClientProvider>
       </MemoryRouter>

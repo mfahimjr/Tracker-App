@@ -63,3 +63,19 @@ Check in light and dark, at 375 px and 1280 px.
 - [ ] Upload, replace and remove a photo on the contact slide-over. A 3 MB file, a PDF renamed to .jpg and a GIF are rejected with a message
 - [ ] A broken photo URL falls back to initials
 - [ ] Avatars also appear for project owners, team members and the leave roster
+
+### Directories
+- [ ] As CEO, the tree shows the seeded folders; Finance and Invoices show a lock. As Staff, only "Organisation (All Staff)" is listed and opening `?folder=<Finance id>` shows the top level
+- [ ] Reloading keeps the selected folder (`?folder=`); breadcrumb, Up and the side tree agree
+- [ ] New folder rejects a name that matches a sibling ignoring case; rename and move work, and moving a folder into itself is not offered
+- [ ] Deleting a non-empty folder names how many folders and files go with it; the folder appears once in Trash and Restore brings back its contents
+- [ ] Upload several files with the picker and by dragging files, and a folder, from the desktop onto the folder view. Each file shows progress, a bad file shows its error with Retry, and the others still upload
+- [ ] An HTML file renamed to `.pdf`, an empty file and a file over 25 MB are each rejected with a message
+- [ ] Uploading a file whose name exists offers "Upload as a new version"; Versions lists it, Download works for each, and Restore makes an old version current
+- [ ] Preview an image, a PDF, a `.txt` with `<b>` in it (shown as text) and a CSV. A `.docx` offers Download only. Arrow keys move between files, Escape closes
+- [ ] Edit adds tags (suggested as you type) and links a project; the file then shows in the project's Files tab
+- [ ] Search finds files by name, description and tag across folders, shows the folder path and opens the folder or the preview
+- [ ] Access: give Staff View on a folder, sign in as Staff and see it; remove it and it disappears. Staff cannot be given access to Finance
+- [ ] Staff see no Rename, Move, Access, Delete, Edit, Upload or Trash controls where they lack rights
+- [ ] Invoice page: attach files, view, download and detach. Detached files appear in Trash. Staff cannot reach `/api/v1/invoices/{id}/documents`
+

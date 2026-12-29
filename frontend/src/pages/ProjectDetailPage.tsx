@@ -114,7 +114,7 @@ export default function ProjectDetailPage() {
         {active === 'action-items' && <ActionItemsTab tasks={tasks} onOpen={setOpenTask} onEdit={setTaskDialog} />}
         {active === 'team' && <TeamTab project={project.data} tasks={tasks.data ?? []} canManageMembers={canManageMembers} />}
         {active === 'activity' && <ActivityTab projectId={Number(project.data.id)} />}
-        {active === 'files' && <FilesTab />}
+        {active === 'files' && <FilesTab projectId={Number(project.data.id)} />}
         {active === 'billing' && <BillingTab projectId={Number(project.data.id)} />}
       </TabPanel>
       {openTask && <ActionItemDrawer task={openTask} projectOwnerId={project.data.ownerId} onClose={() => setOpenTask(null)} />}

@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Enums\AccessLevel;
 use App\Models\Document;
 use App\Models\DocumentVersion;
+use App\Support\FileScanner;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -119,7 +120,7 @@ class DocumentUploadApiTest extends TestCase
         return [
             'html renamed pdf' => ['report.pdf', '<html><script>alert(1)</script></html>', 'The content does not match the file type.'],
             'php renamed png' => ['pic.png', '<?php echo 1;', 'The content does not match the file type.'],
-            'script renamed txt' => ['a.txt', "<!DOCTYPE html><html><body><script>1</script></body></html>", 'The content does not match the file type.'],
+            'script renamed txt' => ['a.txt', '<!DOCTYPE html><html><body><script>1</script></body></html>', 'The content does not match the file type.'],
             'exe' => ['setup.exe', 'MZ', 'This file type is not allowed.'],
             'svg' => ['logo.svg', '<svg xmlns="http://www.w3.org/2000/svg"><script>1</script></svg>', 'This file type is not allowed.'],
             'html' => ['page.html', '<html></html>', 'This file type is not allowed.'],
@@ -243,7 +244,7 @@ class DocumentUploadApiTest extends TestCase
     }
 }
 
-class ThreatScanner implements \App\Support\FileScanner
+class ThreatScanner implements FileScanner
 {
     public function scan(string $path, string $name): ?string
     {

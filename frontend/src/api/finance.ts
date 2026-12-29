@@ -49,6 +49,8 @@ export interface Invoice {
   items?: InvoiceItem[]
   payments?: InvoicePayment[]
   payment_links?: PaymentLink[]
+  // Directories files linked to the invoice (tracker-2-phase4-directories 11.4).
+  attachments_count?: number
 }
 
 export interface InvoiceInput {

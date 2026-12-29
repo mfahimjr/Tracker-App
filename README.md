@@ -79,6 +79,23 @@ Every finance integration starts in a mode that needs no account, and switches o
 
 For Billplz sandbox or live, set the callback URL on the bill to `APP_URL/api/webhooks/billplz`, which must be reachable from the internet (for local testing, use a tunnel). An invoice is marked paid only when a callback with a valid X Signature arrives, and each event is processed once; the browser redirect after checkout changes nothing.
 
+## Directories (Phase 4)
+
+Folders and files are stored by the API. Files live on a private disk and are only served through `/api/v1/documents/{id}/preview` and `/download` after a permission check. Settings are in `backend/config/directories.php`:
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `DIRECTORIES_DISK` | `local` | The private disk. Files go under `directories/{yyyy}/{mm}/` with random names. An S3-compatible disk needs no code change. |
+| `DIRECTORIES_MAX_SIZE_KB` | `25600` (25 MB) | Largest file accepted. |
+| `DIRECTORIES_MAX_BATCH` | `20` | Most files in one upload request. |
+| `DIRECTORIES_SCANNER` | `App\Support\NullScanner` | A class implementing `App\Support\FileScanner`, called before each file is stored. The default accepts everything; plug in a virus scanner here. |
+
+- Allowed types: PDF, PNG, JPEG, WebP, GIF, TXT, MD, CSV, DOCX, XLSX, PPTX and ZIP. The real content type is checked, not only the extension.
+- **PHP must allow the upload size too.** Set `upload_max_filesize` and `post_max_size` in the php.ini of the PHP that runs `php artisan serve` (`php --ini` shows which) to at least 25M and 30M. PHP's default of 2M rejects bigger files before Laravel sees them.
+- Access: CEO and Admin can manage every folder. Staff see only folders shared with them (by default, View on "Organisation (All Staff)"). Finance and the folders below it are Managers only.
+- Deleted folders and files stay in the Trash for 30 days; the scheduler runs `directories:purge` daily at 02:00 Malaysian time. `php artisan directories:verify` checks every stored file against its SHA-256.
+- `php artisan db:seed` (or `--class=DirectoryFolderSeeder` on an existing database) creates the folder tree. It adds no files.
+
 ## Frontend setup
 
 Run in `frontend/`:

@@ -28,7 +28,8 @@ function readCookie(name: string): string | null {
 }
 
 // Sanctum sets the XSRF-TOKEN cookie; Laravel checks it against the X-XSRF-TOKEN header.
-async function csrfToken(): Promise<string> {
+// Exported for api/directories.ts, whose uploads use XMLHttpRequest to report progress.
+export async function csrfToken(): Promise<string> {
   if (!readCookie('XSRF-TOKEN')) {
     await fetch('/sanctum/csrf-cookie', { credentials: 'include', headers: { Accept: 'application/json' } })
   }

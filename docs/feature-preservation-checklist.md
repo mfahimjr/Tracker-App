@@ -9,7 +9,7 @@ This checklist compares the original Tracker (git commit `7969c43`, the Phase 0 
 - **Improved**: the feature works as before and gained persistence, a new layout or new behaviour.
 - **Removed**: the feature no longer exists. Only Payroll features are Removed (Requirement 15.2).
 - Leave, e-Attendance, Relations and Announcements moved to the Laravel API and MySQL in the Phase 2 slice (December 2026).
-- Directories still keeps its demo data (`frontend/src/store/demo.ts`), and the Assistant's replies are mocked. They are Preserved, not Improved. Profile and reminders moved to the API in December 2026 (spec `tracker-2-phase2-completion`).
+- The Assistant's replies are mocked, so it is Preserved, not Improved. Directories moved to the API in December 2026 (spec `tracker-2-phase4-directories`) and the in-browser demo store is gone. Profile and reminders moved to the API in December 2026 (spec `tracker-2-phase2-completion`).
 
 ## Summary
 
@@ -23,7 +23,7 @@ This checklist compares the original Tracker (git commit `7969c43`, the Phase 0 
 | Payroll | 0 | 0 | 8 |
 | Relations | 1 | 5 | 0 |
 | Billing | 0 | 9 | 0 |
-| Directories | 9 | 0 | 0 |
+| Directories | 0 | 9 | 0 |
 | Profile | 0 | 9 | 0 |
 | Assistant | 3 | 0 | 0 |
 
@@ -153,7 +153,7 @@ New in this slice: debounced search, table and card views, detail slide-over wit
 | Feature | Source | Status | Tracker 2.0 notes |
 | --- | --- | --- | --- |
 | Outstanding billing and monthly subscription cost cards | `frontend/src/pages/BillingPage.tsx` | Improved | Overview tab from `GET /api/v1/finance/overview`: invoiced, collected, outstanding, overdue, expenses, net cash flow, monthly chart, revenue by project, expenses by category. Subscription cost stays on demo data |
-| Invoices: add, edit, delete with project, amount, status, file | `frontend/src/pages/BillingPage.tsx`, `frontend/src/pages/InvoicePage.tsx`, `InvoiceController` | Improved | Stored on the server with line items, tax, discount, terms, notes, payments and balance; printable. Only drafts are deleted, issued invoices are cancelled. The old file-name field is not carried over: uploading a signed copy arrives with Directories (Phase 4) |
+| Invoices: add, edit, delete with project, amount, status, file | `frontend/src/pages/BillingPage.tsx`, `frontend/src/pages/InvoicePage.tsx`, `InvoiceController` | Improved | Stored on the server with line items, tax, discount, terms, notes, payments and balance; printable. Only drafts are deleted, issued invoices are cancelled. The old file-name field is replaced by real attachments: files are uploaded to `Finance/Invoices/{number}` in Directories from the invoice page, Managers only, and kept when the invoice is cancelled |
 | Invoice statuses Pending, Paid, Overdue and unique invoice number | `app/Enums/InvoiceStatus.php`, `frontend/src/lib/constants.ts` | Improved | Draft, Sent, Partially paid, Paid, Cancelled, with Overdue derived from the due date. Numbers INV-00001 are assigned by the server |
 | Subscriptions: add, edit, delete with vendor, amount, cycle, next billing, status | `frontend/src/features/billing/SubscriptionsTab.tsx`, `SubscriptionController` | Improved | Stored on the server in their own currency with the MYR value at the BNM (or labelled demo) rate; owner, department, project, reminder; renewals post a Software expense; cancelled rather than deleted once renewed |
 | Monthly cost normalisation for Monthly, Quarterly, Yearly cycles | `app/Models/Subscription.php` | Improved | Computed on the server in MYR; yearly cost, upcoming renewals and spend by vendor and department |
@@ -166,15 +166,15 @@ New in this slice: debounced search, table and card views, detail slide-over wit
 
 | Feature | Source | Status | Tracker 2.0 notes |
 | --- | --- | --- | --- |
-| Folder tree navigation with breadcrumbs and Up | `frontend/src/pages/DirectoriesPage.tsx`, `frontend/src/features/directories/tree.ts` | Preserved | |
-| New folder with case-insensitive unique name | `frontend/src/pages/DirectoriesPage.tsx` | Preserved | |
-| Rename folder | `frontend/src/pages/DirectoriesPage.tsx` | Preserved | |
-| Delete folder with confirmation, stronger wording when not empty | `frontend/src/pages/DirectoriesPage.tsx` | Preserved | |
-| Upload file with description | `frontend/src/pages/DirectoriesPage.tsx`, `frontend/src/features/directories/fileContent.ts` | Preserved | |
-| View file (image, PDF, text preview) | `frontend/src/features/directories/FileViewer.tsx` | Preserved | |
-| Edit file name and description | `frontend/src/pages/DirectoriesPage.tsx` | Preserved | |
-| Delete file with confirmation | `frontend/src/pages/DirectoriesPage.tsx` | Preserved | |
-| Folder and file counts per folder | `frontend/src/pages/DirectoriesPage.tsx` | Preserved | |
+| Folder tree navigation with breadcrumbs and Up | `frontend/src/pages/DirectoriesPage.tsx`, `frontend/src/features/directories/FolderTree.tsx`, `path.ts` | Improved | Folders on the server, selected folder in `?folder=`, side tree, only folders the user may view |
+| New folder with case-insensitive unique name | `frontend/src/pages/DirectoriesPage.tsx`, `FolderController` | Improved | Checked by the server too; needs Edit on the parent |
+| Rename folder | `frontend/src/pages/DirectoriesPage.tsx`, `FolderController` | Improved | Needs Manage. Folders can also be moved |
+| Delete folder with confirmation, stronger wording when not empty | `frontend/src/pages/DirectoriesPage.tsx` | Improved | The confirmation names how many folders and files go with it; everything goes to a 30-day Trash |
+| Upload file with description | `frontend/src/features/directories/UploadZone.tsx`, `DocumentStore` | Improved | Many files at once, by picker or drag and drop, with per-file progress, Retry and new-version on a name clash. Type, real content, size and a scanner hook are checked on the server; files live on the private disk |
+| View file (image, PDF, text preview) | `frontend/src/features/directories/FileViewer.tsx`, `DocumentFileController` | Improved | Served from the API after a permission check, text as text only, PDF sandboxed; Next and Previous with the arrow keys |
+| Edit file name and description | `frontend/src/features/directories/EditDocumentDialog.tsx` | Improved | Adds tags with suggestions and a project link; versions with restore |
+| Delete file with confirmation | `frontend/src/pages/DirectoriesPage.tsx` | Improved | Goes to the Trash, restorable by Managers for 30 days |
+| Folder and file counts per folder | `frontend/src/features/directories/DocumentList.tsx` | Improved | Counts only what the user may see. List and grid layouts, sorting by name, type, size and date |
 
 ## Profile
 

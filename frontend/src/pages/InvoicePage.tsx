@@ -10,6 +10,7 @@ import { errorMessage } from '../hooks/useProjects'
 import { useFeedback } from '../feedback/useFeedback'
 import { InvoiceDialog } from '../features/billing/InvoiceDialog'
 import { InvoiceStatusBadge } from '../features/billing/InvoiceStatusBadge'
+import { InvoiceAttachments } from '../features/directories/InvoiceAttachments'
 import { ringgitToSen, senToRinggit } from '../features/billing/money'
 import { useDeleteInvoice, useInvoice, useInvoiceAction, useRecordPayment, useRemovePayment } from '../hooks/useFinance'
 import { PAYMENT_METHODS, type PaymentMethod } from '../lib/constants'
@@ -242,6 +243,8 @@ export default function InvoicePage() {
       </Card>
 
       <PaymentLinks invoice={inv} open={open} />
+
+      <InvoiceAttachments invoiceId={inv.id} number={inv.number} />
 
       {editing && <InvoiceDialog invoice={inv} onClose={() => setEditing(false)} />}
       {paying && (
