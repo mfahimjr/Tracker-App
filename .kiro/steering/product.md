@@ -7,10 +7,10 @@ Tracker 2.0 is an internal business management app for Pepper Labs Sdn Bhd. It c
 - Leave (approval workflow, balances, roster), e-Attendance (geofenced clock-in, manager review) and Relations (Staff, Partner and Client contacts)
 - Announcements, Reminders, a notification centre, Profile and Settings, password reset and invitation-only accounts
 - Finance (CEO and Admin only): invoices with payments and Billplz payment links, transactions, subscriptions with BNM exchange rates, a Costing Calculator with OpenDOSM reference figures, and the Billing overview
-- Directories (file tree and viewer) and an Assistant panel
+- Directories (file tree and viewer), an AI Assistant panel, AI document search and Meetings with AI summaries
 
 Payroll was removed and must not return. Roles: CEO, Admin, Staff (Spatie permissions); CEO and Admin are "Managers". Auth is cookie-session based (Laravel Sanctum SPA mode). Accounts are by invitation only; `php artisan tracker:create-ceo` creates the first CEO on a new database.
 
 Source of truth for requirements: `Tracker_2.0_Master_Prompt.docx` (code comments cite its sections, or the requirement numbers of a spec under `.kiro/specs/`). `docs/Tracker_2.0_Remaining_Work_*.docx` tracks progress. `Tracker.html` at the root is the original prototype.
 
-Status: Phases 1 to 3 of the master prompt are built, and Directories (Phase 4) runs on the server with versions, permissions, search, Trash and invoice attachments. The Assistant's replies are still mocked until `tracker-2-phase4-ai`. Integrations start in labelled demo or simulator modes (`BNM_MODE`, `DOSM_MODE`, `BILLPLZ_MODE`) and never switch to live without configuration.
+Status: Phases 1 to 3 of the master prompt are built, and Directories (Phase 4) runs on the server with versions, permissions, search, Trash and invoice attachments. AI features (`tracker-2-phase4-ai`) run in a labelled demo mode until `AI_MODE=live` and a key are set; live mode uses Claude. Integrations start in labelled demo or simulator modes (`BNM_MODE`, `DOSM_MODE`, `BILLPLZ_MODE`) and never switch to live without configuration.

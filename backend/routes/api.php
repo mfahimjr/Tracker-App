@@ -1,7 +1,12 @@
 <?php
 
+use App\Http\Controllers\AiNoticeController;
+use App\Http\Controllers\AiSearchController;
+use App\Http\Controllers\AiSettingController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\AppConfigController;
+use App\Http\Controllers\AssistantConversationController;
+use App\Http\Controllers\AssistantProposalController;
 use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\DemoLoginController;
@@ -25,6 +30,7 @@ use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\InvoiceDocumentController;
 use App\Http\Controllers\LeaveEntitlementController;
 use App\Http\Controllers\LeaveRequestController;
+use App\Http\Controllers\MeetingController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PaymentLinkController;
 use App\Http\Controllers\ProfileController;
@@ -255,7 +261,33 @@ Route::middleware('web')->group(function () {
                 Route::post('/trash/{type}/{id}/restore', [TrashController::class, 'restore'])->whereNumber('id');
                 Route::delete('/trash/{type}/{id}', [TrashController::class, 'destroy'])->whereNumber('id');
                 Route::delete('/invoices/{invoice}/documents/{document}', [InvoiceDocumentController::class, 'destroy']);
-            });            // Spec 23, Invitations (Managers only, checked by InvitationPolicy).
+            });
+
+            // tracker-2-phase4-ai. Settings are Managers only (checked in the controller). Everything else needs
+            // AI turned on and the privacy notice accepted; provider calls share the hourly limit (requirement 1.8).
+            Route::get('/ai/settings', [AiSettingController::class, 'show']);
+            Route::put('/ai/settings', [AiSettingController::class, 'update']);
+            Route::middleware('ai.enabled')->group(function () {
+                Route::get('/ai/notice', [AiNoticeController::class, 'show']);
+                Route::post('/ai/notice', [AiNoticeController::class, 'accept']);
+                Route::middleware(['ai.notice', 'throttle:'.config('ai.user_hourly_limit').',60,ai'])->group(function () {
+                    Route::post('/ai/documents/search', AiSearchController::class);
+                    Route::post('/assistant/conversations/{conversation}/messages', [AssistantConversationController::class, 'message']);
+                    Route::post('/meetings/{meeting}/summarise', [MeetingController::class, 'summarise']);
+                });
+                Route::middleware('ai.notice')->group(function () {
+                    Route::get('/assistant/conversations', [AssistantConversationController::class, 'index']);
+                    Route::post('/assistant/conversations', [AssistantConversationController::class, 'store']);
+                    Route::get('/assistant/conversations/{conversation}', [AssistantConversationController::class, 'show']);
+                    Route::delete('/assistant/conversations/{conversation}', [AssistantConversationController::class, 'destroy']);
+                    Route::post('/assistant/proposals/{proposal}/confirm', [AssistantProposalController::class, 'confirm'])->middleware('throttle:30,1,proposals');
+                    Route::post('/assistant/proposals/{proposal}/dismiss', [AssistantProposalController::class, 'dismiss']);
+                });
+            });
+            // Meetings are records and work with AI off; only summarising needs AI (above).
+            Route::apiResource('meetings', MeetingController::class);
+
+            // Spec 23, Invitations (Managers only, checked by InvitationPolicy).
             Route::get('/invitations', [InvitationController::class, 'index']);
             Route::post('/invitations/{invitation}/revoke', [InvitationController::class, 'revoke']);
             Route::middleware('throttle:10,1,invitations')->group(function () {

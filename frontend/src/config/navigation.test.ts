@@ -16,7 +16,7 @@ describe('navFor', () => {
 
   it('lists Calendar under Workspace and the System pages for every role', () => {
     const paths = (group: string) => navFor('Staff').find((g) => g.label === group)?.items.map((i) => i.path)
-    expect(paths('Workspace')).toEqual(['/', '/projects', '/calendar'])
+    expect(paths('Workspace')).toEqual(['/', '/projects', '/calendar', '/meetings'])
     expect(paths('System')).toEqual(['/notifications', '/settings', '/profile'])
   })
 

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Contact;
+use App\Models\Meeting;
 use App\Models\Project;
 use App\Models\Reminder;
 use App\Models\Task;
@@ -63,11 +64,20 @@ class SearchController extends Controller
                 'subtitle' => $r->remind_at->setTimezone(config('app.display_timezone'))->format('j M Y, g:i A'),
             ]);
 
+        // tracker-2-phase4-ai, requirement 8.3: meetings the user may read.
+        $meetings = $match(Meeting::query()->readableBy($user), ['meetings.title', 'meetings.location'])
+            ->orderBy('meetings.title')->orderBy('meetings.id')->limit(self::LIMIT)->get()
+            ->map(fn (Meeting $m) => [
+                'type' => 'meeting', 'id' => $m->id, 'title' => $m->title,
+                'subtitle' => $m->starts_at?->setTimezone(config('app.display_timezone'))->format('j M Y, g:i A') ?? '',
+            ]);
+
         return response()->json(['data' => [
             'projects' => $projects->values(),
             'tasks' => $tasks->values(),
             'contacts' => $contacts->values(),
             'reminders' => $reminders->values(),
+            'meetings' => $meetings->values(),
         ]]);
     }
 }

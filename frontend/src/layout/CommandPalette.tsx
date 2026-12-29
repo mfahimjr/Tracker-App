@@ -20,6 +20,7 @@ const GROUP_LABEL: Record<SearchResult['type'], string> = {
   task: 'Action items',
   contact: 'Contacts',
   reminder: 'Reminders',
+  meeting: 'Meetings',
 }
 
 // Phase 2 completion 20.2: the top bar button that opens the palette.
@@ -74,7 +75,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
       .map((i) => ({ key: `page-${i.path}`, group: 'Pages', title: i.label, path: i.path }))
     const results =
       search.data && term.length >= 2
-        ? [...search.data.projects, ...search.data.tasks, ...search.data.contacts, ...search.data.reminders].map((r) => ({
+        ? [...search.data.projects, ...search.data.tasks, ...search.data.contacts, ...search.data.reminders, ...(search.data.meetings ?? [])].map((r) => ({
             key: `${r.type}-${r.id}`,
             group: GROUP_LABEL[r.type],
             title: r.title,

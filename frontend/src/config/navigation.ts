@@ -6,6 +6,7 @@ import {
   FolderKanban,
   FolderOpen,
   LayoutDashboard,
+  MessagesSquare,
   Receipt,
   Settings,
   UserCircle,
@@ -35,6 +36,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { path: '/', label: 'Dashboard', icon: LayoutDashboard },
       { path: '/projects', label: 'Projects', icon: FolderKanban },
       { path: '/calendar', label: 'Calendar', icon: Calendar },
+      { path: '/meetings', label: 'Meetings', icon: MessagesSquare },
     ],
   },
   {

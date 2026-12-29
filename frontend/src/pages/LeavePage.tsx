@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { TabPanel, TabSwitcher, type TabDef } from '../components/TabSwitcher'
 import { Button, Card, EmptyState, ErrorState, Modal, Skeleton, Tag, TableScroll, td, th } from '../components/ui'
-import type { LeaveDto, LeaveInput } from '../api/leaves'
+import type { LeaveDto, LeaveInput, LeavePeriod, LeaveType } from '../api/leaves'
+import { LEAVE_PERIODS, LEAVE_TYPES } from '../lib/constants'
 import { addDays, fmtDate, isIsoDate, today } from '../lib/format'
 import { AvailabilityStrip } from '../features/leave/AvailabilityStrip'
 import { CancelLeaveDialog } from '../features/leave/CancelLeaveDialog'
@@ -31,6 +32,20 @@ import {
 } from '../hooks/useLeaves'
 
 const TAB_KEYS = ['daily', 'all', 'approvals'] as const
+
+// ?type=&from=&to=&period=&reason= from an Assistant leave draft (tracker-2-phase4-ai 7.1). Unknown values are ignored.
+function leaveDraft(params: URLSearchParams) {
+  const type = params.get('type')
+  const period = params.get('period')
+  const date = (v: string | null) => (v && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : undefined)
+  return {
+    ...(LEAVE_TYPES.includes(type as LeaveType) ? { type: type as LeaveType } : {}),
+    ...(LEAVE_PERIODS.includes(period as LeavePeriod) ? { period: period as LeavePeriod } : {}),
+    ...(date(params.get('from')) ? { from: date(params.get('from')) } : {}),
+    ...(date(params.get('to')) ? { to: date(params.get('to')) } : {}),
+    ...(params.get('reason') ? { reason: params.get('reason')!.slice(0, 2000) } : {}),
+  }
+}
 
 export default function LeavePage() {
   const me = useMe()
@@ -233,6 +248,7 @@ export default function LeavePage() {
           isManager={me.isManager}
           currentUser={user ? { id: user.id, name: user.name } : null}
           people={people.data ?? []}
+          draft={editing === 'new' ? leaveDraft(searchParams) : undefined}
           onSubmit={submit}
           onClose={() => setEditing(null)}
         />

@@ -63,6 +63,7 @@ class User extends Authenticatable
             'password' => 'hashed',
             'is_active' => 'boolean',
             'notification_settings' => 'array',
+            'ai_notice_accepted_at' => 'datetime',
         ];
     }
 }

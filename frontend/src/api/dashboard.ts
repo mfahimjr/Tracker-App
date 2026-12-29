@@ -12,7 +12,7 @@ export interface DashboardSummary {
 
 export interface CalendarEvent {
   id: string | number
-  type: 'project_start' | 'project_deadline' | 'task_due' | 'leave' | 'reminder' | 'invoice_due' | 'renewal'
+  type: 'project_start' | 'project_deadline' | 'task_due' | 'leave' | 'reminder' | 'invoice_due' | 'renewal' | 'meeting'
   title: string
   date: string
   // Absent on leave and reminder events.
@@ -28,6 +28,8 @@ export interface CalendarEvent {
   // Invoice due events, for CEO and Admin only.
   invoice_id?: number
   subscription_id?: number
+  // Meetings the viewer may read (tracker-2-phase4-ai 8.3), with time in Malaysian time.
+  meeting_id?: number
 }
 
 export const dashboardApi = {

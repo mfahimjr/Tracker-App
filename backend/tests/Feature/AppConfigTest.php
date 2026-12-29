@@ -37,7 +37,7 @@ class AppConfigTest extends TestCase
     {
         $this->getJson('/api/app-config')
             ->assertOk()
-            ->assertExactJson(['workspace' => 'Pepper Labs Demo Workspace', 'demo_logins' => false]);
+            ->assertExactJson(['workspace' => 'Pepper Labs Demo Workspace', 'demo_logins' => false, 'ai' => ['enabled' => true, 'mode' => 'demo']]);
     }
 
     public function test_app_config_enables_demo_logins_in_local(): void

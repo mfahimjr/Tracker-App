@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { LayoutGrid, List, Search, Trash2 } from 'lucide-react'
+import { LayoutGrid, List, Search, Sparkles, Trash2 } from 'lucide-react'
 import { directoriesApi, type DocumentDto, type FolderDto, type SortKey } from '../api/directories'
 import { FormDialog, type FieldDef, type FormValues } from '../components/FormDialog'
 import { Button, Card, EmptyState, ErrorState, Modal, Skeleton } from '../components/ui'
@@ -14,7 +14,9 @@ import {
   useUpdateFolder,
 } from '../hooks/useDirectories'
 import { useDebounced } from '../hooks/useDebounced'
+import { useAiStatus } from '../hooks/useAi'
 import { useMe } from '../store/useMe'
+import { AskDocuments } from '../features/directories/AskDocuments'
 import { DocumentList, type Layout, type ListActions } from '../features/directories/DocumentList'
 import { EditDocumentDialog } from '../features/directories/EditDocumentDialog'
 import { FileViewer } from '../features/directories/FileViewer'
@@ -52,6 +54,8 @@ export default function DirectoriesPage() {
   const current = folders.find((f) => f.id === selected) ?? null
   const inTrash = params.get('view') === 'trash' && isManager
 
+  const ai = useAiStatus()
+  const [asking, setAsking] = useState(false)
   const [search, setSearch] = useState(params.get('q') ?? '')
   const q = useDebounced(search.trim(), 300)
   const [searchPage, setSearchPage] = useState(1)
@@ -159,6 +163,26 @@ export default function DirectoriesPage() {
             <TrashView />
           ) : (
             <>
+              {ai.enabled && (
+                <div className="mb-3 flex gap-1" role="group" aria-label="Search mode">
+                  <Button variant={asking ? 'default' : 'primary'} aria-pressed={!asking} onClick={() => setAsking(false)}>Files</Button>
+                  <Button variant={asking ? 'primary' : 'default'} aria-pressed={asking} onClick={() => setAsking(true)}>
+                    <Sparkles className="mr-1 inline size-4" aria-hidden="true" />Ask documents
+                  </Button>
+                </div>
+              )}
+              {asking && ai.enabled ? (
+                <AskDocuments
+                  mode={ai.mode}
+                  folderId={selected}
+                  onOpenFolder={(id) => {
+                    setAsking(false)
+                    go({ folder: id })
+                  }}
+                  onOpenDocument={(list, index) => setViewer({ docs: list, index })}
+                />
+              ) : (
+              <>
               <div className="mb-3 flex flex-wrap items-center gap-2">
                 <label className="flex min-w-56 flex-1 items-center gap-2 rounded-lg border border-bd px-2.5 py-1.5">
                   <Search className="size-4 text-mu" aria-hidden="true" />
@@ -227,6 +251,8 @@ export default function DirectoriesPage() {
                     )
                   )}
                 </div>
+              )}
+              </>
               )}
             </>
           )}

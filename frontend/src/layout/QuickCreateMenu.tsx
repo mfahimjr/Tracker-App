@@ -14,15 +14,17 @@ import { useProjects } from '../hooks/useProjects'
 import { CONTACT_GROUPS } from '../lib/constants'
 import { useMe } from '../store/useMe'
 
-type Entry = 'project' | 'task' | 'leave' | 'contact' | 'reminder' | 'announcement'
+type Entry = 'project' | 'task' | 'leave' | 'contact' | 'reminder' | 'announcement' | 'meeting'
 
-const ENTRIES: { key: Entry; label: string; ability: keyof Abilities }[] = [
+// An entry without an ability is open to every active user (meetings, tracker-2-phase4-ai 8.9).
+const ENTRIES: { key: Entry; label: string; ability?: keyof Abilities }[] = [
   { key: 'project', label: 'Project', ability: 'create_project' },
   { key: 'task', label: 'Action item', ability: 'create_task' },
   { key: 'leave', label: 'Leave application', ability: 'apply_leave' },
   { key: 'contact', label: 'Contact', ability: 'create_contact' },
   { key: 'reminder', label: 'Reminder', ability: 'create_reminder' },
   { key: 'announcement', label: 'Announcement', ability: 'create_announcement' },
+  { key: 'meeting', label: 'Meeting' },
 ]
 
 // Phase 2 completion 21.3 to 21.8: only what the user may create, keyboard operable.
@@ -33,7 +35,7 @@ export function QuickCreateMenu() {
   const [form, setForm] = useState<Entry | null>(null)
   const rootRef = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
-  const entries = ENTRIES.filter((e) => me.abilities?.[e.ability])
+  const entries = ENTRIES.filter((e) => !e.ability || me.abilities?.[e.ability])
 
   useEffect(() => {
     if (!open) return
@@ -63,6 +65,8 @@ export function QuickCreateMenu() {
     setOpen(false)
     // Leave keeps its full form on the Leave page, which opens it from ?new=1.
     if (entry === 'leave') return navigate('/leave?new=1')
+    // Meetings keep their full form on the Meetings page too.
+    if (entry === 'meeting') return navigate('/meetings?new=1')
     setForm(entry)
   }
 

@@ -18,6 +18,8 @@ interface Props {
   // Throw the ApiError on failure; its 422 errors are shown beside the fields.
   onSubmit: (input: LeaveInput) => Promise<void>
   onClose: () => void
+  // A new application pre-filled from an Assistant draft (tracker-2-phase4-ai 7.1). Never submitted for the user.
+  draft?: Partial<Pick<Values, 'type' | 'from' | 'to' | 'period' | 'reason'>>
 }
 
 interface Values {
@@ -34,7 +36,7 @@ interface Values {
 const CONTROL =
   'mt-1 w-full rounded-lg border border-bd bg-card px-3 py-2 text-tx transition focus:border-ac focus:outline-2 focus:outline-offset-1 focus:outline-ac/40 disabled:opacity-60'
 
-function initialValues(leave: LeaveDto | undefined, currentUserId: number | undefined): Values {
+function initialValues(leave: LeaveDto | undefined, currentUserId: number | undefined, draft: Props['draft'] = {}): Values {
   if (leave) {
     return {
       user_id: String(leave.employee?.id ?? ''),
@@ -48,12 +50,12 @@ function initialValues(leave: LeaveDto | undefined, currentUserId: number | unde
     }
   }
   const day = today()
-  return { user_id: String(currentUserId ?? ''), type: LEAVE_TYPES[0], from: day, to: day, period: 'Full', reason: '', relief_user_id: '', notes: '' }
+  return { user_id: String(currentUserId ?? ''), type: LEAVE_TYPES[0], from: day, to: day, period: 'Full', reason: '', relief_user_id: '', notes: '', ...draft }
 }
 
 // Leave application form for create and edit (spec 14.12, Requirement 2).
-export function LeaveForm({ leave, isManager, currentUser, people, onSubmit, onClose }: Props) {
-  const [values, setValues] = useState<Values>(() => initialValues(leave, currentUser?.id))
+export function LeaveForm({ leave, isManager, currentUser, people, onSubmit, onClose, draft }: Props) {
+  const [values, setValues] = useState<Values>(() => initialValues(leave, currentUser?.id, draft))
   const [file, setFile] = useState<File | null>(null)
   const [fieldErrors, setFieldErrors] = useState<LeaveFieldErrors>({})
   const [general, setGeneral] = useState<string[]>([])

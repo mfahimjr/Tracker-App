@@ -10,6 +10,7 @@ use App\Models\Folder;
 use App\Models\Invitation;
 use App\Models\Invoice;
 use App\Models\LeaveRequest;
+use App\Models\Meeting;
 use App\Models\Project;
 use App\Models\ProjectView;
 use App\Models\Reminder;
@@ -25,11 +26,13 @@ use App\Policies\DirectoryPolicy;
 use App\Policies\FinancePolicy;
 use App\Policies\InvitationPolicy;
 use App\Policies\LeaveRequestPolicy;
+use App\Policies\MeetingPolicy;
 use App\Policies\ProjectPolicy;
 use App\Policies\ProjectViewPolicy;
 use App\Policies\ReminderPolicy;
 use App\Policies\TaskCommentPolicy;
 use App\Policies\TaskPolicy;
+use App\Support\Ai\AiManager;
 use App\Support\DirectoryAccess;
 use App\Support\FileScanner;
 use Illuminate\Auth\Notifications\ResetPassword;
@@ -52,6 +55,9 @@ class AppServiceProvider extends ServiceProvider
         // Directories: the access cache is tied to the request (see DirectoryAccess); the scanner is configurable.
         $this->app->singleton(DirectoryAccess::class);
         $this->app->bind(FileScanner::class, fn ($app) => $app->make((string) config('directories.scanner')));
+
+        // tracker-2-phase4-ai: one manager per request, so a test can swap in a scripted provider.
+        $this->app->singleton(AiManager::class);
     }
 
     /**
@@ -74,6 +80,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Invoice::class, FinancePolicy::class);
         Gate::policy(Transaction::class, FinancePolicy::class);
         Gate::policy(Subscription::class, FinancePolicy::class);
+        Gate::policy(Meeting::class, MeetingPolicy::class);
 
         // Reset links open the SPA page, built from FRONTEND_URL (spec 30.2).
         ResetPassword::createUrlUsing(fn (object $user, string $token) => config('app.frontend_url')

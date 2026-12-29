@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Middleware\EnsureAiEnabled;
+use App\Http\Middleware\EnsureAiNoticeAccepted;
 use App\Models\Document;
 use App\Models\DocumentVersion;
 use App\Models\Folder;
@@ -24,6 +26,12 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // The SPA has no login page to redirect to, so guests get a 401 instead of a redirect.
         $middleware->redirectGuestsTo(fn () => null);
+
+        // tracker-2-phase4-ai: the Manager switch and the privacy notice.
+        $middleware->alias([
+            'ai.enabled' => EnsureAiEnabled::class,
+            'ai.notice' => EnsureAiNoticeAccepted::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // Directories: a missing item and one the user may not see answer with the same body (spec 5.6).

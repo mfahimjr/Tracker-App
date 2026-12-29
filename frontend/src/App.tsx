@@ -19,6 +19,7 @@ const NotificationsPage = lazy(() => import('./pages/NotificationsPage'))
 const SettingsPage = lazy(() => import('./pages/SettingsPage'))
 const BillingPage = lazy(() => import('./pages/BillingPage'))
 const InvoicePage = lazy(() => import('./pages/InvoicePage'))
+const MeetingsPage = lazy(() => import('./pages/MeetingsPage'))
 const ForgotPasswordPage = lazy(() => import('./pages/guest/ForgotPasswordPage'))
 const ResetPasswordPage = lazy(() => import('./pages/guest/ResetPasswordPage'))
 const AcceptInvitationPage = lazy(() => import('./pages/guest/AcceptInvitationPage'))
@@ -72,6 +73,7 @@ export default function App() {
         <Route path="/projects" element={<ProjectsPage />} />
         <Route path="/projects/:id" element={<ProjectDetailPage />} />
         <Route path="/calendar" element={<CalendarPage />} />
+        <Route path="/meetings" element={<MeetingsPage />} />
         <Route path="/leave" element={<LeavePage />} />
         <Route path="/attendance" element={<AttendancePage />} />
         {/* Payroll was removed from the product; keep old links working. */}

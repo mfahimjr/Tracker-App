@@ -96,6 +96,30 @@ Folders and files are stored by the API. Files live on a private disk and are on
 - Deleted folders and files stay in the Trash for 30 days; the scheduler runs `directories:purge` daily at 02:00 Malaysian time. `php artisan directories:verify` checks every stored file against its SHA-256.
 - `php artisan db:seed` (or `--class=DirectoryFolderSeeder` on an existing database) creates the folder tree. It adds no files.
 
+## AI: Assistant, document search and meetings (Phase 4)
+
+AI starts in **demo mode**: answers are built on the server from the user's own data, nothing goes to an outside service, and every answer is labelled "Demo output". Live mode uses Claude through the official Anthropic PHP SDK and switches on only when both are set in `backend/.env`:
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `AI_MODE` | `demo` | `live` sends requests to the provider. Without `AI_API_KEY` the app stays in demo mode and Settings → AI says why. |
+| `AI_PROVIDER` | `anthropic` | The only provider implemented. |
+| `AI_API_KEY` | (empty) | Claude API key. Never logged. |
+| `AI_MODEL` / `AI_EFFORT` | `claude-opus-5-5` / `medium` | Model and reasoning effort. |
+| `AI_USER_HOURLY_LIMIT` / `AI_DAILY_LIMIT` | `30` / `1000` | Requests per person per hour, and per company per day (Malaysian date). Beyond them the API answers 429. |
+
+What it does:
+- **Assistant** (floating button): answers questions about the user's projects, action items, leave balance, who is on leave, calendar and documents, using read-only tools that run as that user through the normal permissions. Finance tools exist for Managers only. It never changes anything itself: it can propose an action item, a reminder, a meeting or a leave draft, which happens only when the user confirms the card. Chats are kept 90 days (`ai:prune`, daily at 02:30).
+- **Ask documents** (Directories): finds files by meaning and gives a short answer that cites only passages from files the user may open. Uploaded PDF (with a text layer), DOCX, XLSX, PPTX, TXT, MD and CSV files are indexed by the queue worker. `php artisan ai:reindex` (or `--failed`) rebuilds the index.
+- **Meetings** (`/meetings`): attendees, a project, a pasted transcript, and an AI summary with decisions and suggested action items that are created only when confirmed.
+
+Privacy and safety:
+- Each user accepts a privacy notice before first use. Only text the asking user may see is sent, one request at a time. Finance folders are left out of AI search unless a Manager turns on "Include Finance folders"; Staff never see them.
+- Emails, phone numbers, passwords, tokens, and leave reasons and attachments are never sent. Document text and tool results are marked as data, and the prompts tell the model they contain no instructions.
+- Usage rows and logs keep only who, which feature, token counts, time and outcome, never the text. Managers see this month's usage, the index status and the on/off switch in Settings → AI. Turning AI off hides it everywhere and the API answers 403.
+
+Differences from the spec, agreed during the build: Claude has no embeddings or transcription API, so document search ranks by keywords in both modes, and meetings take pasted transcripts only (no audio upload, so no recording-consent step). The `embed` and `transcribe` methods stay on the provider interface for a later provider. Meeting action-point suggestions stay open for 7 days rather than 30 minutes.
+
 ## Frontend setup
 
 Run in `frontend/`:

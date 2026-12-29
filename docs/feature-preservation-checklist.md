@@ -9,7 +9,7 @@ This checklist compares the original Tracker (git commit `7969c43`, the Phase 0 
 - **Improved**: the feature works as before and gained persistence, a new layout or new behaviour.
 - **Removed**: the feature no longer exists. Only Payroll features are Removed (Requirement 15.2).
 - Leave, e-Attendance, Relations and Announcements moved to the Laravel API and MySQL in the Phase 2 slice (December 2026).
-- The Assistant's replies are mocked, so it is Preserved, not Improved. Directories moved to the API in December 2026 (spec `tracker-2-phase4-directories`) and the in-browser demo store is gone. Profile and reminders moved to the API in December 2026 (spec `tracker-2-phase2-completion`).
+- The Assistant answers from the user's own data since December 2026 (spec `tracker-2-phase4-ai`), in a labelled demo mode until a provider is configured. Directories moved to the API in December 2026 (spec `tracker-2-phase4-directories`) and the in-browser demo store is gone. Profile and reminders moved to the API in December 2026 (spec `tracker-2-phase2-completion`).
 
 ## Summary
 
@@ -25,7 +25,7 @@ This checklist compares the original Tracker (git commit `7969c43`, the Phase 0 
 | Billing | 0 | 9 | 0 |
 | Directories | 0 | 9 | 0 |
 | Profile | 0 | 9 | 0 |
-| Assistant | 3 | 0 | 0 |
+| Assistant | 0 | 3 | 0 |
 
 ## Authentication and shell
 
@@ -194,6 +194,6 @@ New in this slice: debounced search, table and card views, detail slide-over wit
 
 | Feature | Source | Status | Tracker 2.0 notes |
 | --- | --- | --- | --- |
-| Floating Assistant button and panel | `frontend/src/components/Assistant.tsx` | Preserved | Header uses the Design_System gradient |
-| Ask a question and see the conversation | `frontend/src/components/Assistant.tsx` | Preserved | Replies stay mocked |
-| Welcome message | `frontend/src/components/Assistant.tsx` | Preserved | |
+| Floating Assistant button and panel | `frontend/src/components/Assistant.tsx` | Improved | Same button and panel, with new chat, history and delete. Hidden when a Manager turns AI off |
+| Ask a question and see the conversation | `frontend/src/components/Assistant.tsx`, `AssistantLoop` | Improved | Real replies from read-only tools over the user's projects, action items, leave, calendar and documents, with sources. Suggested changes are cards the user confirms. Labelled Demo output or AI generated |
+| Welcome message | `frontend/src/components/Assistant.tsx` | Preserved | Text now says what the Assistant can do |

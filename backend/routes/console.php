@@ -16,3 +16,5 @@ Schedule::command('notifications:deadlines')->hourly()->withoutOverlapping();
 Schedule::command('directories:purge')->dailyAt('02:00')->timezone(config('app.display_timezone'))->withoutOverlapping();
 // Phase 3: exchange rates once a day after BNM's noon session, Malaysian time.
 Schedule::command('rates:sync')->dailyAt('12:30')->timezone(config('app.display_timezone'))->withoutOverlapping();
+// tracker-2-phase4-ai, 5.5: Assistant conversations past 90 days and stale suggestions, 02:30 Malaysian time.
+Schedule::command('ai:prune')->dailyAt('02:30')->timezone(config('app.display_timezone'))->withoutOverlapping();

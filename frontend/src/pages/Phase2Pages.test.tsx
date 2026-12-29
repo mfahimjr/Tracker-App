@@ -166,7 +166,8 @@ describe('Settings page', () => {
     unmount()
 
     renderWithProviders(<SettingsPage />, { role: 'Admin', initialEntries: ['/settings?tab=security'] })
-    expect(screen.getAllByRole('tab')).toHaveLength(5)
+    // Invitations and AI (tracker-2-phase4-ai 9.4) are Managers only.
+    expect(screen.getAllByRole('tab')).toHaveLength(6)
     expect(screen.getByRole('tab', { name: 'Security' }).getAttribute('aria-selected')).toBe('true')
     expect(screen.getByLabelText('Current password')).toBeTruthy()
     expect(screen.getAllByRole('button', { name: 'Show password' }).length).toBe(3)
@@ -245,7 +246,7 @@ describe('Quick-create menu', () => {
   it('gives Managers the Project entry', async () => {
     renderWithProviders(<QuickCreateMenu />, { role: 'CEO' })
     await userEvent.click(screen.getByRole('button', { name: 'New' }))
-    expect(screen.getAllByRole('menuitem').map((i) => i.textContent)).toEqual(['Project', 'Action item', 'Leave application', 'Contact', 'Reminder', 'Announcement'])
+    expect(screen.getAllByRole('menuitem').map((i) => i.textContent)).toEqual(['Project', 'Action item', 'Leave application', 'Contact', 'Reminder', 'Announcement', 'Meeting'])
   })
 })
 
