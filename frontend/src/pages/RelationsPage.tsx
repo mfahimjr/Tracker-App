@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Archive, ArchiveRestore, Copy, Download, LayoutGrid, List, Mail, Search } from 'lucide-react'
+import { Avatar } from '../components/Avatar'
 import { TabPanel, TabSwitcher } from '../components/TabSwitcher'
 import { FormDialog, type FieldDef, type FormValues } from '../components/FormDialog'
 import { Badge, Button, Card, EmptyState, ErrorState, Skeleton, TableScroll, td, th } from '../components/ui'
+import { ApiError } from '../api/client'
 import { contactsApi, type ContactDto, type ContactGroup, type ContactInput } from '../api/contacts'
 import { CONTACT_GROUPS } from '../lib/constants'
 import { fmtDate, isoDay } from '../lib/format'
@@ -12,7 +14,7 @@ import { useDebounced } from '../hooks/useDebounced'
 import { useTabParam } from '../hooks/useTabParam'
 import { useUserOptions } from '../hooks/useUserOptions'
 import { useProjects } from '../hooks/useProjects'
-import { useArchiveContact, useContacts, useDeleteContact, useSaveContact } from '../hooks/useContacts'
+import { useArchiveContact, useContacts, useDeleteContact, useRemoveContactPhoto, useSaveContact, useUploadContactPhoto } from '../hooks/useContacts'
 
 const TABS = CONTACT_GROUPS.map((g) => ({ key: g, label: g }))
 
@@ -31,9 +33,6 @@ const toInput = (c: ContactDto): ContactInput => ({
   manager_id: c.manager?.id ?? null,
   project_ids: (c.projects ?? []).map((p) => p.id),
 })
-
-const initials = (name: string) =>
-  name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase()).join('')
 
 export default function RelationsPage() {
   const [urlParams] = useSearchParams()
@@ -54,6 +53,9 @@ export default function RelationsPage() {
   const save = useSaveContact()
   const archive = useArchiveContact()
   const remove = useDeleteContact()
+  const uploadPhoto = useUploadContactPhoto()
+  const removePhoto = useRemoveContactPhoto()
+  const [photoError, setPhotoError] = useState<string | null>(null)
 
   const rows = contacts.data?.data ?? []
   const open = rows.find((c) => c.id === openId) ?? null
@@ -220,9 +222,12 @@ export default function RelationsPage() {
                   {rows.map((c) => (
                     <tr key={c.id}>
                       <td className={td}>
-                        <button type="button" className="cursor-pointer text-left font-semibold hover:underline" onClick={() => setOpenId(c.id)}>
-                          {c.name}
-                        </button>
+                        <span className="flex items-center gap-2">
+                          <Avatar name={c.name} photoUrl={c.photo_url} />
+                          <button type="button" className="cursor-pointer text-left font-semibold hover:underline" onClick={() => setOpenId(c.id)}>
+                            {c.name}
+                          </button>
+                        </span>
                         {c.tags.length > 0 && <div className="mt-0.5 flex flex-wrap gap-1">{c.tags.map((t) => <Badge key={t}>{t}</Badge>)}</div>}
                       </td>
                       <td className={td}>{c.designation}</td>
@@ -249,9 +254,7 @@ export default function RelationsPage() {
                   onClick={() => setOpenId(c.id)}
                   className="flex cursor-pointer items-start gap-3 rounded-xl border border-bd bg-bg/60 p-3 text-left transition hover:border-ac"
                 >
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-grad-primary text-sm font-semibold text-white" aria-hidden="true">
-                    {initials(c.name)}
-                  </span>
+                  <Avatar name={c.name} photoUrl={c.photo_url} size="size-10 text-sm" />
                   <span className="min-w-0">
                     <span className="block font-semibold">{c.name}</span>
                     <span className="block truncate text-xs text-mu">{[c.designation, c.organisation].filter(Boolean).join(' · ')}</span>
@@ -274,12 +277,38 @@ export default function RelationsPage() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center gap-3">
-              <span className="grid size-12 place-items-center rounded-full bg-grad-primary font-semibold text-white" aria-hidden="true">{initials(open.name)}</span>
+              <Avatar name={open.name} photoUrl={open.photo_url} size="size-12 text-base" />
               <div>
                 <h2 className="text-lg font-semibold">{open.name}</h2>
                 <p className="text-sm text-mu">{[open.designation, open.organisation].filter(Boolean).join(' · ')}</p>
               </div>
             </div>
+            {/* Same rule as delete: Managers and the person who added the contact (spec 7.4). */}
+            {open.can_delete && (
+              <div className="mb-4 flex flex-wrap items-center gap-2">
+                <label className="inline-flex cursor-pointer items-center rounded-lg border border-bd px-3 py-1.5 text-sm hover:bg-acs">
+                  {open.photo_url ? 'Replace photo' : 'Upload photo'}
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    className="sr-only"
+                    aria-label="Contact photo"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0]
+                      e.target.value = ''
+                      if (!file) return
+                      setPhotoError(null)
+                      uploadPhoto.mutate(
+                        { id: open.id, file },
+                        { onError: (err) => setPhotoError(err instanceof ApiError && err.status === 422 ? (err.errors.photo?.[0] ?? err.message) : null) },
+                      )
+                    }}
+                  />
+                </label>
+                {open.photo_url && <Button onClick={() => removePhoto.mutate(open.id)}>Remove photo</Button>}
+                {photoError && <span role="alert" className="text-sm text-danger">{photoError}</span>}
+              </div>
+            )}
             <div className="mb-4 flex flex-wrap gap-2">
               {open.email && (
                 <>

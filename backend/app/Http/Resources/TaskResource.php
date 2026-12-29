@@ -22,6 +22,7 @@ class TaskResource extends JsonResource
             'id' => $this->id,
             'project_id' => $this->project_id,
             'text' => $this->text,
+            'description' => $this->description,
             'owner' => $this->owner ? ['id' => $this->owner->id, 'name' => $this->owner->name] : null,
             'due' => $this->due_date?->toDateString(),
             'priority' => $this->priority->value,

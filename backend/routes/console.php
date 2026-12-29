@@ -12,5 +12,7 @@ Artisan::command('inspire', function () {
 Schedule::command('reminders:dispatch')->everyMinute()->withoutOverlapping();
 Schedule::command('notifications:deadlines')->hourly()->withoutOverlapping();
 
+// tracker-2-phase4-directories, 10.4: trash older than the retention period, 02:00 Malaysian time.
+Schedule::command('directories:purge')->dailyAt('02:00')->timezone(config('app.display_timezone'))->withoutOverlapping();
 // Phase 3: exchange rates once a day after BNM's noon session, Malaysian time.
 Schedule::command('rates:sync')->dailyAt('12:30')->timezone(config('app.display_timezone'))->withoutOverlapping();

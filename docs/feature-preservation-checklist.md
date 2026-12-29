@@ -1,4 +1,4 @@
-﻿# Feature preservation checklist
+# Feature preservation checklist
 
 This checklist compares the original Tracker (git commit `7969c43`, the Phase 0 React app and the `Tracker.html` prototype) with Tracker 2.0 after the foundation slice. It covers spec `tracker-2-foundation`, Requirement 15.
 
@@ -16,12 +16,12 @@ This checklist compares the original Tracker (git commit `7969c43`, the Phase 0 
 | Module | Preserved | Improved | Removed |
 | --- | --- | --- | --- |
 | Authentication and shell | 0 | 8 | 0 |
-| Dashboard | 3 | 7 | 0 |
-| Projects | 4 | 9 | 0 |
+| Dashboard | 3 | 8 | 0 |
+| Projects | 4 | 14 | 0 |
 | Leave | 3 | 6 | 0 |
 | e-Attendance | 1 | 9 | 0 |
 | Payroll | 0 | 0 | 8 |
-| Relations | 1 | 4 | 0 |
+| Relations | 1 | 5 | 0 |
 | Billing | 0 | 9 | 0 |
 | Directories | 9 | 0 | 0 |
 | Profile | 0 | 9 | 0 |
@@ -54,6 +54,7 @@ This checklist compares the original Tracker (git commit `7969c43`, the Phase 0 
 | Upcoming deadlines list and Edit dates | `frontend/src/features/dashboard/CalendarPanel.tsx` | Preserved | Edits now persist through the API |
 | Project lifecycle matrix (projects by ten stages, colour and tooltip) | `frontend/src/pages/DashboardPage.tsx` | Improved | Adds a text label or icon beside colour. Reads live data |
 | Stage summary bars across all projects | `frontend/src/pages/DashboardPage.tsx` | Preserved | Same bars, now from live project data |
+| Analytics: projects completed per month, action items per week, projects per stage, open items per owner, on-time rate | `frontend/src/features/dashboard/AnalyticsSection.tsx` | Improved | New (spec `tracker-2-phase2-extras`, Requirement 6). Lazy loaded below the existing charts, with a range switch, a text summary and a data table for each chart. Every existing card, chart, matrix, announcement and calendar panel is kept |
 
 ## Projects
 
@@ -67,11 +68,16 @@ This checklist compares the original Tracker (git commit `7969c43`, the Phase 0 
 | Derived project completion (all stages Complete) | `frontend/src/features/projects/deadline.ts` | Preserved | Status stays derived, not stored |
 | "Now at" stage rule | `frontend/src/features/projects/deadline.ts` | Preserved | Unchanged |
 | Deadline indicator: days left, due today, days overdue, completed, no deadline | `frontend/src/features/projects/deadline.ts` | Improved | Adds text or icon in addition to colour for overdue and at-risk |
-| Open a project to see its action items with done count and progress bar | `frontend/src/pages/ProjectsPage.tsx` | Improved | Separate lifecycle progress and action item progress |
-| Add, edit, delete action item (text, owner, due date, done) | `frontend/src/pages/ProjectsPage.tsx` | Improved | Persisted. Adds priority, completion timestamp, owner must be an active user |
-| Tick action item done | `frontend/src/pages/ProjectsPage.tsx` | Improved | Persisted. Staff can only complete items assigned to them |
-| Action item status tags (Done, Overdue, Open) | `frontend/src/pages/ProjectsPage.tsx` | Improved | Shows days overdue |
+| Open a project to see its action items with done count and progress bar | `frontend/src/pages/ProjectDetailPage.tsx` | Improved | Separate lifecycle progress and action item progress |
+| Add, edit, delete action item (text, owner, due date, done) | `frontend/src/features/projects/detail/ActionItemsTab.tsx` | Improved | Persisted. Adds priority, completion timestamp, owner must be an active user |
+| Tick action item done | `frontend/src/features/projects/detail/ActionItemsTab.tsx` | Improved | Persisted. Staff can only complete items assigned to them |
+| Action item status tags (Done, Overdue, Open) | `frontend/src/features/projects/detail/ActionItemsTab.tsx` | Improved | Shows days overdue |
 | Calendar shortcut from a project, and project open from the calendar | `frontend/src/pages/ProjectsPage.tsx`, `frontend/src/pages/CalendarPage.tsx` | Improved | The shortcut opens the Calendar page filtered to that project |
+| Board and Timeline views next to the card list | `frontend/src/features/projects/views/` | Improved | New (`tracker-2-phase2-extras`, Requirement 1). The card list is kept as the List view with the same content and actions. The view lives in `?view=` and is remembered in local storage |
+| Filter bar bound to the URL and saved views | `frontend/src/features/projects/ProjectFilterBar.tsx`, `SavedViewsMenu.tsx` | Improved | New (Requirement 2). Filters by search, status, stage, owner, client and deadline range. Saved views belong to the user (`/api/v1/project-views`) |
+| Project detail page with Overview, Stages, Action items, Team, Activity, Files and Billing tabs | `frontend/src/pages/ProjectDetailPage.tsx` | Improved | New (Requirement 3). Route `/projects/:id`, tab in `?tab=`. Old `/projects?open=<id>` links redirect to it. Billing is shown to Managers only. A hidden project returns 404 |
+| Action item drawer: description, subtasks, comments, history | `frontend/src/features/projects/detail/ActionItemDrawer.tsx` | Improved | New (Requirement 5). Comments are plain text. Staff still complete only items assigned to them |
+| Project activity log and team members | `frontend/src/features/projects/detail/ActivityTab.tsx`, `TeamTab.tsx` | Improved | New (Requirements 3.6, 3.7, 4). Activity stores only allow-listed attributes, never secrets |
 
 New in this slice, not part of the original: search, status and stage filters, sorting, and role-based visibility of projects.
 
@@ -139,6 +145,7 @@ Served by `/api/v1/contacts` (`ContactController`, `ContactPolicy`).
 | Edit contact | `frontend/src/pages/RelationsPage.tsx` | Improved | Persisted |
 | Delete contact with confirmation | `frontend/src/pages/RelationsPage.tsx` | Improved | Limited to managers and the person who added the contact. Archive and restore added |
 
+| Contact photo or initials avatar | `frontend/src/components/Avatar.tsx`, `frontend/src/pages/RelationsPage.tsx` | Improved | New (Requirement 7). Upload, replace and remove a JPEG, PNG or WebP of up to 2 MB, re-encoded server side. A broken image falls back to initials. The Avatar is also used for project owners, team members and the leave roster |
 New in this slice: debounced search, table and card views, detail slide-over with copy email, copy phone and email actions, archived filter and CSV export.
 
 ## Billing

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Enums\LifecycleStage;
 use App\Enums\StageStatus;
+use App\Http\Requests\ProjectIndexRequest;
 use App\Http\Requests\StoreProjectRequest;
 use App\Http\Requests\UpdateProjectRequest;
 use App\Http\Resources\ProjectResource;
@@ -20,7 +21,7 @@ use Illuminate\Support\Facades\DB;
 class ProjectController extends Controller
 {
     /** Sort keys accepted by the list, mapped to columns. */
-    private const SORTS = [
+    public const SORTS = [
         'name' => 'projects.name',
         'client' => 'projects.client_name',
         'code' => 'projects.code',
@@ -29,20 +30,10 @@ class ProjectController extends Controller
         'created_at' => 'projects.created_at',
     ];
 
-    public function index(Request $request): AnonymousResourceCollection
+    public function index(ProjectIndexRequest $request): AnonymousResourceCollection
     {
         $this->authorize('viewAny', Project::class);
-
-        $data = $request->validate([
-            'search' => ['nullable', 'string', 'max:255'],
-            'status' => ['nullable', 'string', 'max:20'],
-            'stage' => ['nullable', 'integer', 'between:0,9'],
-            'owner' => ['nullable', 'integer'],
-            'sort' => ['nullable', 'string', 'in:'.implode(',', array_keys(self::SORTS))],
-            'direction' => ['nullable', 'in:asc,desc'],
-            'page' => ['nullable', 'integer', 'min:1'],
-            'per_page' => ['nullable', 'integer', 'min:1', 'max:100'],
-        ]);
+        $data = $request->validated();
 
         $query = Project::query()
             ->visibleTo($request->user())
@@ -59,8 +50,19 @@ class ProjectController extends Controller
         if (isset($data['stage'])) {
             $query->atStage(LifecycleStage::from((int) $data['stage']));
         }
-        if (isset($data['owner'])) {
-            $query->where('projects.owner_id', (int) $data['owner']);
+        $ownerId = $data['owner_id'] ?? $data['owner'] ?? null;
+        if ($ownerId !== null) {
+            $query->where('projects.owner_id', (int) $ownerId);
+        }
+
+        if (! empty($data['client'])) {
+            $query->clientLike($data['client']);
+        }
+        if (! empty($data['deadline_from'])) {
+            $query->whereDate('projects.deadline', '>=', $data['deadline_from']);
+        }
+        if (! empty($data['deadline_to'])) {
+            $query->whereDate('projects.deadline', '<=', $data['deadline_to']);
         }
 
         $direction = $data['direction'] ?? 'asc';
@@ -114,9 +116,10 @@ class ProjectController extends Controller
             ->setStatusCode(Response::HTTP_CREATED);
     }
 
-    public function show(Project $project): ProjectResource
+    public function show(Request $request, Project $project): ProjectResource
     {
-        $this->authorize('view', $project);
+        // tracker-2-phase2-extras 3.10: 404, not 403, so the existence of a hidden project is not leaked.
+        abort_unless($request->user()->can('view', $project), 404);
 
         return new ProjectResource($this->loadDetail($project));
     }

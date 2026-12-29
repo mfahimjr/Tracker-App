@@ -142,7 +142,8 @@ export const ratesApi = {
 }
 
 export const costingApi = {
-  list: async () => (await api.get<{ data: CostingScenario[] }>('/v1/costing-scenarios')).data,
+  list: async (projectId?: number) =>
+    (await api.get<{ data: CostingScenario[] }>(`/v1/costing-scenarios${projectId ? `?project_id=${projectId}` : ''}`)).data,
   create: async (input: CostingInput) => (await api.post<{ data: CostingScenario }>('/v1/costing-scenarios', input)).data,
   update: async (id: number, input: CostingInput) => (await api.put<{ data: CostingScenario }>(`/v1/costing-scenarios/${id}`, input)).data,
   remove: (id: number) => api.delete(`/v1/costing-scenarios/${id}`),

@@ -29,6 +29,7 @@ class TaskController extends Controller
 
         $task = $project->tasks()->create([
             'text' => $data['text'],
+            'description' => $data['description'] ?? null,
             'owner_id' => $data['owner_id'] ?? null,
             'due_date' => $data['due'] ?? null,
             'priority' => $data['priority'] ?? 'Medium',
@@ -42,12 +43,18 @@ class TaskController extends Controller
 
     public function update(UpdateTaskRequest $request, Task $task): TaskResource
     {
-        $this->authorize('update', $task);
-
         $data = $request->validated();
+
+        // A description-only edit is open to the project owner too (requirement 5.2).
+        if (array_keys($data) !== ['description']) {
+            $this->authorize('update', $task);
+        }
+        if (array_key_exists('description', $data)) {
+            $this->authorize('editDescription', $task);
+        }
         $attrs = [];
 
-        foreach (['text', 'owner_id', 'priority'] as $field) {
+        foreach (['text', 'owner_id', 'priority', 'description'] as $field) {
             if (array_key_exists($field, $data)) {
                 $attrs[$field] = $data[$field];
             }

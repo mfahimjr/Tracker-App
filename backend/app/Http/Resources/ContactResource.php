@@ -29,6 +29,9 @@ class ContactResource extends JsonResource
             'organisation' => $this->organisation,
             'website' => $this->website,
             'address' => $this->address,
+            'photo_url' => $this->photo_path
+                ? '/api/v1/contacts/'.$this->id.'/photo?v='.substr(md5($this->photo_path), 0, 8)
+                : null,
             'tags' => $this->tags ?? [],
             'notes' => $this->notes,
             'manager' => $this->manager ? ['id' => $this->manager->id, 'name' => $this->manager->name] : null,

@@ -30,5 +30,6 @@ class DatabaseSeeder extends Seeder
         $this->call(DemoAttachmentSeeder::class);
         $this->call(EngagementSeeder::class);
         $this->call(FinanceSeeder::class);
+        $this->call(DirectoryFolderSeeder::class);
     }
 }

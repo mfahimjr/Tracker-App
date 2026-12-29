@@ -22,6 +22,8 @@ vi.mock('../hooks/useContacts', () => ({
   useSaveContact: () => ({ mutateAsync: state.save }),
   useArchiveContact: () => ({ mutate: vi.fn() }),
   useDeleteContact: () => ({ mutate: vi.fn() }),
+  useUploadContactPhoto: () => ({ mutate: vi.fn() }),
+  useRemoveContactPhoto: () => ({ mutate: vi.fn() }),
 }))
 vi.mock('../hooks/useUserOptions', () => ({ useUserOptions: () => ({ data: [] }) }))
 vi.mock('../hooks/useProjects', () => ({ useProjects: () => ({ data: { projects: [] } }) }))
@@ -29,7 +31,7 @@ vi.mock('../hooks/useProjects', () => ({ useProjects: () => ({ data: { projects:
 function contact(overrides: Partial<ContactDto>): ContactDto {
   return {
     id: 1, group: 'Staff', name: 'Aina Rahman', designation: 'Project Lead', department: null, phone: '+60 00-000 0001',
-    email: 'aina@example.com', organisation: 'Pepper Labs', website: null, address: null, tags: [], notes: null,
+    email: 'aina@example.com', organisation: 'Pepper Labs', website: null, address: null, photo_url: null, tags: [], notes: null,
     manager: null, projects: [], last_interaction_at: null, archived: false, can_delete: true,
     ...overrides,
   }

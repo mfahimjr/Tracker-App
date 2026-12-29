@@ -16,6 +16,7 @@ export interface ContactDto {
   organisation: string | null
   website: string | null
   address: string | null
+  photo_url: string | null
   tags: string[]
   notes: string | null
   manager: { id: number; name: string } | null
@@ -57,5 +58,11 @@ export const contactsApi = {
   create: async (input: ContactInput) => (await api.post<One>('/v1/contacts', input)).data,
   update: async (id: number, input: ContactInput) => (await api.put<One>(`/v1/contacts/${id}`, input)).data,
   remove: (id: number) => api.delete(`/v1/contacts/${id}`),
+  uploadPhoto: async (id: number, file: File) => {
+    const form = new FormData()
+    form.append('photo', file)
+    return (await api.post<One>(`/v1/contacts/${id}/photo`, form)).data
+  },
+  removePhoto: async (id: number) => (await api.delete<One>(`/v1/contacts/${id}/photo`)).data,
   exportUrl: (params: ContactParams) => `/api/v1/contacts/export${queryString({ ...params, page: undefined })}`,
 }

@@ -3,7 +3,12 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use App\Models\Document;
+use App\Models\DocumentVersion;
+use App\Models\Folder;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -21,6 +26,13 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectGuestsTo(fn () => null);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // Directories: a missing item and one the user may not see answer with the same body (spec 5.6).
+        $exceptions->render(function (NotFoundHttpException $e) {
+            $previous = $e->getPrevious();
+            if ($previous instanceof ModelNotFoundException && in_array($previous->getModel(), [Folder::class, Document::class, DocumentVersion::class], true)) {
+                return response()->json(['message' => 'Not Found'], 404);
+            }
+        });
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );

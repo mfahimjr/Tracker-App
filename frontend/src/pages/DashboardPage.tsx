@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { lazy, Suspense, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Bar, BarChart, CartesianGrid, Cell, Legend as ChartLegend, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { AlertTriangle, CalendarClock, CheckCircle2, ClipboardList, FolderKanban, Minus, Pause, Play, Circle, type LucideIcon } from 'lucide-react'
@@ -14,6 +14,8 @@ import { subscriptionsApi } from '../api/financeExtras'
 import { useAttendanceSummary } from '../hooks/useAttendance'
 import { useFinanceOverview } from '../hooks/useFinance'
 
+// Analytics load after the first paint, below the existing charts (phase 2 extras 6.8).
+const AnalyticsSection = lazy(() => import('../features/dashboard/AnalyticsSection'))
 const STATUS_COLOR = ['var(--s0)', 'var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)']
 
 // Icon per stage status, so the matrix never relies on colour alone (spec 12.8).
@@ -218,6 +220,11 @@ export default function DashboardPage() {
         </>
       )}
 
+      {!summary.isError && (
+        <Suspense fallback={<Skeleton className="mb-4 h-72" />}>
+          <AnalyticsSection />
+        </Suspense>
+      )}
       {!summary.isError && deadlines.length > 0 && (
         <Card>
           <h3 className="mb-2 text-sm font-semibold">Upcoming deadlines</h3>

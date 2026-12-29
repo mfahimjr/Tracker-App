@@ -25,7 +25,7 @@ const blank = (section: CostingSection = 'labour'): Row => ({ section, descripti
 export function CostingTab() {
   const qc = useQueryClient()
   const { toast, confirm } = useFeedback()
-  const scenarios = useQuery({ queryKey: ['costing-scenarios'], queryFn: costingApi.list })
+  const scenarios = useQuery({ queryKey: ['costing-scenarios'], queryFn: () => costingApi.list() })
   const inflation = useQuery({ queryKey: ['reference', 'inflation'], queryFn: ratesApi.inflation, staleTime: 3_600_000 })
   const projects = useProjects({ per_page: 100, sort: 'name' })
 

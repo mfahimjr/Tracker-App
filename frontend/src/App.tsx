@@ -14,6 +14,7 @@ import { DataProvider } from './store/DataProvider'
 import { useApplyAccountTheme } from './theme/useAccountTheme'
 
 // Pages added in phase 2 completion load as lazy routes (26.5).
+const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage'))
 const CalendarPage = lazy(() => import('./pages/CalendarPage'))
 const NotificationsPage = lazy(() => import('./pages/NotificationsPage'))
 const SettingsPage = lazy(() => import('./pages/SettingsPage'))
@@ -72,6 +73,7 @@ export default function App() {
       >
         <Route index element={<DashboardPage />} />
         <Route path="/projects" element={<ProjectsPage />} />
+        <Route path="/projects/:id" element={<ProjectDetailPage />} />
         <Route path="/calendar" element={<CalendarPage />} />
         <Route path="/leave" element={<LeavePage />} />
         <Route path="/attendance" element={<AttendancePage />} />

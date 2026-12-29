@@ -6,7 +6,7 @@ import { Badge, Button, Card, EmptyState, ErrorState, Modal, Skeleton, TableScro
 import { relatedPath, type AppNotification } from '../api/notifications'
 import type { Reminder } from '../api/reminders'
 import { useFeedback } from '../feedback/useFeedback'
-import { Avatar } from '../features/profile/Avatar'
+import { Avatar } from '../components/Avatar'
 import { NotificationPreferences } from '../features/profile/NotificationPreferences'
 import { ReminderDialog } from '../features/profile/ReminderDialog'
 import { useProfileActions } from '../features/profile/useProfileActions'

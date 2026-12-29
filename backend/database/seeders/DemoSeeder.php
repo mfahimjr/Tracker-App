@@ -8,6 +8,8 @@ use App\Enums\TaskPriority;
 use App\Models\Project;
 use App\Models\ProjectStageStatus;
 use App\Models\Task;
+use App\Models\TaskComment;
+use App\Models\TaskSubtask;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Seeder;
@@ -88,6 +90,9 @@ class DemoSeeder extends Seeder
             return;
         }
 
+        // Idempotent, so it also runs on a database seeded before Directories existed.
+        $this->call(DirectoryFolderSeeder::class);
+
         // Seeding twice would duplicate data, so stop when the demo CEO already exists.
         $rng = new Randomizer(new Mt19937(self::SEED));
         $users = $this->buildUserPlan($rng);
@@ -120,6 +125,7 @@ class DemoSeeder extends Seeder
             foreach (self::PROFILES as $i => $profile) {
                 $this->seedProject($rng, $i, $profile, $leaders, $staff, $counts[$i], $today, $now);
             }
+            $this->seedPhase2Extras($today, $now);
         });
     }
 
@@ -276,6 +282,38 @@ class DemoSeeder extends Seeder
                 'priority' => $priorities[$rng->getInt(0, 2)],
                 'completed_at' => $completedAt,
             ]);
+        }
+    }
+
+    /**
+     * tracker-2-phase2-extras: synthetic subtasks and comments, and completion dates for completed
+     * projects spread over the last 12 months so the analytics charts have a trend. A separate
+     * random stream keeps everything seeded above unchanged. Contact photos stay empty on purpose.
+     */
+    private function seedPhase2Extras(CarbonImmutable $today, CarbonImmutable $now): void
+    {
+        $rng = new Randomizer(new Mt19937(self::SEED + 2));
+        $notes = ['Looks good to me.', 'Waiting on the client for this.', 'Done, please review.', 'Moved the due date after the call.', 'Need one more round of feedback.'];
+        $steps = ['Collect inputs', 'Draft the first version', 'Internal review', 'Send to client', 'Apply feedback'];
+
+        foreach (Project::with(['tasks', 'members', 'stageStatuses'])->orderBy('id')->get() as $project) {
+            $memberIds = $project->members->pluck('id')->all();
+            foreach ($project->tasks as $n => $task) {
+                if ($n % 3 === 0) {
+                    foreach (array_slice($rng->shuffleArray($steps), 0, $rng->getInt(2, 4)) as $position => $text) {
+                        TaskSubtask::create(['task_id' => $task->id, 'text' => $text, 'done' => $task->completed_at !== null && $rng->getInt(0, 9) < 8, 'position' => $position]);
+                    }
+                }
+                if ($n % 5 === 0 && $memberIds !== []) {
+                    for ($c = $rng->getInt(1, 3); $c > 0; $c--) {
+                        TaskComment::create(['task_id' => $task->id, 'user_id' => $memberIds[$rng->getInt(0, count($memberIds) - 1)], 'body' => $notes[$rng->getInt(0, count($notes) - 1)]]);
+                    }
+                }
+            }
+            if ($project->stageStatuses->isNotEmpty() && $project->stageStatuses->every(fn ($r) => $r->status === StageStatus::Complete)) {
+                $done = $today->subDays($rng->getInt(5, 355))->setTime(12, 0);
+                ProjectStageStatus::where('project_id', $project->id)->toBase()->update(['updated_at' => min($done, $now)]);
+            }
         }
     }
 }

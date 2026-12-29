@@ -25,6 +25,7 @@ class StoreTaskRequest extends FormRequest
             'due' => ['nullable', 'date'],
             'priority' => ['sometimes', Rule::enum(TaskPriority::class)],
             'done' => ['sometimes', 'boolean'],
+            'description' => ['sometimes', 'nullable', 'string', 'max:5000'],
         ];
     }
 }

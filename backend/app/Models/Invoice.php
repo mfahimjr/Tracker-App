@@ -82,6 +82,12 @@ class Invoice extends Model
         return $this->hasMany(PaymentLink::class)->orderByDesc('id');
     }
 
+    /** Attached files (tracker-2-phase4-directories, requirement 11). Trashed documents are excluded. */
+    public function documents(): HasMany
+    {
+        return $this->hasMany(Document::class);
+    }
+
     public function contact(): BelongsTo
     {
         return $this->belongsTo(Contact::class);

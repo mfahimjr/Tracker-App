@@ -10,6 +10,7 @@ use App\Models\Project;
 use App\Models\Reminder;
 use App\Models\Subscription;
 use App\Models\Task;
+use App\Models\TaskComment;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Notifications\DatabaseNotification;
@@ -36,7 +37,7 @@ class NotificationPresenter
     {
         $ids = [];
         foreach ($notifications as $n) {
-            foreach (['leave_id', 'reminder_id', 'task_id', 'project_id', 'announcement_id', 'attendance_id', 'invoice_id', 'subscription_id'] as $key) {
+            foreach (['leave_id', 'reminder_id', 'task_id', 'comment_id', 'project_id', 'announcement_id', 'attendance_id', 'invoice_id', 'subscription_id'] as $key) {
                 if (isset($n->data[$key])) {
                     $ids[$key][] = (int) $n->data[$key];
                 }
@@ -47,6 +48,7 @@ class NotificationPresenter
             'leave_id' => LeaveRequest::query()->with('user:id,name')->findMany($ids['leave_id'] ?? [])->keyBy('id'),
             'reminder_id' => Reminder::query()->with('creator:id,name')->findMany($ids['reminder_id'] ?? [])->keyBy('id'),
             'task_id' => Task::query()->with('project:id,name')->findMany($ids['task_id'] ?? [])->keyBy('id'),
+            'comment_id' => TaskComment::query()->with('user:id,name')->findMany($ids['comment_id'] ?? [])->keyBy('id'),
             'project_id' => Project::query()->findMany($ids['project_id'] ?? [])->keyBy('id'),
             'announcement_id' => Announcement::query()->findMany($ids['announcement_id'] ?? [])->keyBy('id'),
             'attendance_id' => AttendanceRecord::query()->with('user:id,name')->findMany($ids['attendance_id'] ?? [])->keyBy('id'),
@@ -86,6 +88,7 @@ class NotificationPresenter
             'leave' => $this->leave($this->find('leave_id', $data), (string) ($data['action'] ?? '')),
             'reminder' => $this->reminder($this->find('reminder_id', $data)),
             'task_due', 'task_overdue' => $this->task($this->find('task_id', $data), $n->type === 'task_overdue'),
+            'task_comment' => $this->taskComment($this->find('task_id', $data), $this->find('comment_id', $data)),
             'project_deadline', 'project_overdue' => $this->project($this->find('project_id', $data), $n->type === 'project_overdue'),
             'announcement_submitted', 'announcement_decided' => $this->announcement($this->find('announcement_id', $data), $n->type, (string) ($data['decision'] ?? '')),
             'attendance_flagged' => $this->attendance($this->find('attendance_id', $data)),
@@ -141,6 +144,21 @@ class NotificationPresenter
         return [
             $overdue ? 'Action item overdue' : 'Action item due today',
             $task->text.' · '.$task->project->name,
+            ['type' => 'task', 'id' => $task->id, 'project_id' => $task->project_id],
+        ];
+    }
+
+    /** A new comment: who wrote it, on which action item and project. The comment text is not repeated. */
+    private function taskComment(?Task $task, ?TaskComment $comment): ?array
+    {
+        if ($task === null || ! $this->viewer->can('viewDetails', $task)) {
+            return null;
+        }
+        $author = $comment?->user?->name;
+
+        return [
+            $author ? $author.' commented on an action item' : 'New comment on an action item',
+            $task->text.' - '.$task->project->name,
             ['type' => 'task', 'id' => $task->id, 'project_id' => $task->project_id],
         ];
     }

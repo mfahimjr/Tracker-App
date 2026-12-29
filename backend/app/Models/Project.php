@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\LifecycleStage;
 use App\Enums\StageStatus;
+use App\Models\Concerns\LogsProjectActivity;
 use App\Support\DashboardCache;
 use Database\Factories\ProjectFactory;
 use Illuminate\Database\Eloquent\Builder;
@@ -19,12 +20,25 @@ use Spatie\Activitylog\Support\LogOptions;
 class Project extends Model
 {
     /** @use HasFactory<ProjectFactory> */
-    use HasFactory, LogsActivity;
+    use HasFactory, LogsActivity, LogsProjectActivity;
+
+    /** Attribute allow-list for the activity log (requirement 4.2). */
+    public const LOGGED_ATTRIBUTES = ['name', 'client_name', 'owner_id', 'start_date', 'deadline'];
 
     // Created, updated and deleted are logged with the authenticated user as causer (spec 9.8).
     public function getActivitylogOptions(): LogOptions
     {
-        return LogOptions::defaults()->logFillable()->logOnlyDirty();
+        return LogOptions::defaults()->logOnly(self::LOGGED_ATTRIBUTES)->logOnlyDirty();
+    }
+
+    public function getLogNameToUse(): ?string
+    {
+        return $this->projectLogName();
+    }
+
+    protected function projectIdForLog(): int
+    {
+        return (int) $this->getKey();
     }
 
     protected $fillable = [
@@ -153,6 +167,14 @@ class Project extends Model
             $q->whereRaw("LOWER(projects.name) LIKE ? ESCAPE '!'", [$like])
                 ->orWhereRaw("LOWER(projects.client_name) LIKE ? ESCAPE '!'", [$like]);
         });
+    }
+
+    /** Case-insensitive contains match on the client name; % and _ are literal. */
+    public function scopeClientLike(Builder $query, string $client): Builder
+    {
+        $like = '%'.str_replace(['!', '%', '_'], ['!!', '!%', '!_'], mb_strtolower(trim($client))).'%';
+
+        return $query->whereRaw("LOWER(projects.client_name) LIKE ? ESCAPE '!'", [$like]);
     }
 
     /**

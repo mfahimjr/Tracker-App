@@ -43,7 +43,7 @@ class ProjectAuthorizationTest extends TestCase
         $project = Project::factory()->create();
         $task = Task::factory()->create(['project_id' => $project->id]);
 
-        $this->actingAs($staff)->getJson("/api/v1/projects/{$project->id}")->assertForbidden();
+        $this->actingAs($staff)->getJson("/api/v1/projects/{$project->id}")->assertNotFound(); // phase2-extras 3.10: hidden projects are 404
         $this->actingAs($staff)->getJson("/api/v1/projects/{$project->id}/tasks")->assertForbidden();
         $this->actingAs($staff)->postJson("/api/v1/projects/{$project->id}/tasks", ['text' => 'x'])->assertForbidden();
         $this->actingAs($staff)->patchJson("/api/v1/projects/{$project->id}", ['name' => 'New'])->assertForbidden();

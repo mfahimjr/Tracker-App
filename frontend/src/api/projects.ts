@@ -36,6 +36,9 @@ export interface ProjectParams {
   status?: string
   stage?: number
   owner?: number
+  client?: string
+  deadline_from?: string
+  deadline_to?: string
   sort?: string
   direction?: 'asc' | 'desc'
   page?: number
@@ -119,6 +122,9 @@ export function parseParams(input: string | URLSearchParams): ProjectParams {
   const search = text('search')
   const status = text('status')
   const sort = text('sort')
+  const client = text('client')
+  const deadlineFrom = text('deadline_from')
+  const deadlineTo = text('deadline_to')
   const direction = q.get('direction')
   const stage = num(q.get('stage'))
   const owner = num(q.get('owner'))
@@ -128,6 +134,9 @@ export function parseParams(input: string | URLSearchParams): ProjectParams {
   if (status) out.status = status
   if (stage !== undefined) out.stage = stage
   if (owner !== undefined) out.owner = owner
+  if (client) out.client = client
+  if (deadlineFrom) out.deadline_from = deadlineFrom
+  if (deadlineTo) out.deadline_to = deadlineTo
   if (sort) out.sort = sort
   if (direction === 'asc' || direction === 'desc') out.direction = direction
   if (page !== undefined) out.page = page

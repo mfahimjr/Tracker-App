@@ -131,6 +131,7 @@ interface Page<T> {
 export interface InvoiceParams {
   search?: string
   status?: InvoiceStatus | 'Overdue' | ''
+  project_id?: number
   page?: number
   per_page?: number
 }

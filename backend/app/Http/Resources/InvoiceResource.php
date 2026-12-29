@@ -39,6 +39,8 @@ class InvoiceResource extends JsonResource
             'total_sen' => $this->total_sen,
             'paid_sen' => $this->paid_sen,
             'balance_sen' => $this->balanceSen(),
+            // Requirement 11.4. Loaded with withCount or loadCount where lists are built; a plain count otherwise.
+            'attachments_count' => (int) ($this->resource->documents_count ?? $this->resource->documents()->count()),
             'terms' => $this->terms,
             'notes' => $this->notes,
             'sent_at' => $this->sent_at?->utc()->format('Y-m-d\TH:i:s\Z'),

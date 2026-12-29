@@ -6,6 +6,7 @@ export interface TaskDto {
   id: number
   project_id: number
   text: string
+  description: string | null
   owner: { id: number; name: string } | null
   due: string | null
   priority: TaskPriority
@@ -15,6 +16,7 @@ export interface TaskDto {
 
 export interface TaskInput {
   text: string
+  description?: string | null
   owner_id?: number | null
   due?: string | null
   priority?: TaskPriority

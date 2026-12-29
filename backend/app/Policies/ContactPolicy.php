@@ -34,6 +34,12 @@ class ContactPolicy
         return true;
     }
 
+    /** Upload or remove the photo: Managers and the person who added the contact (requirement 7.4). */
+    public function managePhoto(User $user, Contact $contact): bool
+    {
+        return $this->isManager($user) || $contact->created_by === $user->id;
+    }
+
     public function delete(User $user, Contact $contact): bool
     {
         return $this->isManager($user) || $contact->created_by === $user->id;

@@ -16,5 +16,5 @@ export function eventPath(e: CalendarEvent): string {
   if (e.type === 'invoice_due') return `/billing/invoices/${e.invoice_id}`
   if (e.type === 'renewal') return '/billing?tab=subscriptions'
   if (e.type === 'leave') return e.can_open ? `/leave?leave=${e.leave_id}` : `/leave?tab=daily&date=${e.date}`
-  return `/projects?open=${e.project_id}`
+  return `/projects/${e.project_id}`
 }

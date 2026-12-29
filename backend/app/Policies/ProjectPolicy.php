@@ -44,6 +44,12 @@ class ProjectPolicy
         return $this->isManager($user);
     }
 
+    /** The project owner and Managers add or remove members (tracker-2-phase2-extras, 3.6). */
+    public function manageMembers(User $user, Project $project): bool
+    {
+        return $this->isManager($user) || $project->owner_id === $user->id;
+    }
+
     public function updateStage(User $user, Project $project): bool
     {
         return $this->isManager($user);

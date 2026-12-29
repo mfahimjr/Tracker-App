@@ -165,7 +165,7 @@ export default function InvoicePage() {
           </div>
           <div>
             <p className="text-xs text-mu">Project</p>
-            <p>{inv.project ? <Link to={`/projects?open=${inv.project.id}`} className="text-ac hover:underline">{inv.project.name}</Link> : '-'}</p>
+            <p>{inv.project ? <Link to={`/projects/${inv.project.id}`} className="text-ac hover:underline">{inv.project.name}</Link> : '-'}</p>
           </div>
         </div>
 

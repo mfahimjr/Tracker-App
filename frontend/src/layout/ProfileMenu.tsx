@@ -2,7 +2,7 @@ import { ChevronDown, LogOut, Settings, UserCircle } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
-import { Avatar } from '../features/profile/Avatar'
+import { Avatar } from '../components/Avatar'
 import { useMe } from '../store/useMe'
 
 // Req 4.7, 4.8 and phase 2 completion 26.3: photo or initials, name, Role, Profile, Settings and sign out.

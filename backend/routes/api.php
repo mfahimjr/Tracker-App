@@ -9,24 +9,39 @@ use App\Http\Controllers\Auth\InvitationAcceptController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\ContactPhotoController;
 use App\Http\Controllers\CostingScenarioController;
+use App\Http\Controllers\DashboardAnalyticsController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DocumentController;
+use App\Http\Controllers\DocumentFileController;
+use App\Http\Controllers\DocumentVersionController;
 use App\Http\Controllers\ExchangeRateController;
 use App\Http\Controllers\FinanceOverviewController;
+use App\Http\Controllers\FolderController;
+use App\Http\Controllers\FolderGrantController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\InvoiceController;
+use App\Http\Controllers\InvoiceDocumentController;
 use App\Http\Controllers\LeaveEntitlementController;
 use App\Http\Controllers\LeaveRequestController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PaymentLinkController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ProjectActivityController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\ProjectDocumentController;
+use App\Http\Controllers\ProjectMemberController;
 use App\Http\Controllers\ProjectStageController;
+use App\Http\Controllers\ProjectViewController;
 use App\Http\Controllers\ReminderController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SubscriptionController;
+use App\Http\Controllers\TaskCommentController;
 use App\Http\Controllers\TaskController;
+use App\Http\Controllers\TaskSubtaskController;
 use App\Http\Controllers\TransactionController;
+use App\Http\Controllers\TrashController;
 use App\Http\Controllers\UserOptionController;
 use Illuminate\Support\Facades\Route;
 
@@ -55,13 +70,35 @@ Route::middleware('web')->group(function () {
             Route::apiResource('projects', ProjectController::class);
             Route::patch('/projects/{project}/stages/{stage}', [ProjectStageController::class, 'update'])
                 ->whereNumber('stage')->where('stage', '[0-9]');
+            Route::get('/projects/{project}/activity', [ProjectActivityController::class, 'index']);
+            Route::middleware('throttle:60,1,project-members')->group(function () {
+                Route::post('/projects/{project}/members', [ProjectMemberController::class, 'store']);
+                Route::delete('/projects/{project}/members/{user}', [ProjectMemberController::class, 'destroy']);
+            });
             Route::get('/projects/{project}/tasks', [TaskController::class, 'index']);
             Route::post('/projects/{project}/tasks', [TaskController::class, 'store']);
+            Route::get('/tasks/{task}/subtasks', [TaskSubtaskController::class, 'index']);
+            Route::get('/tasks/{task}/comments', [TaskCommentController::class, 'index']);
+            Route::middleware('throttle:60,1,task-details')->scopeBindings()->group(function () {
+                Route::post('/tasks/{task}/subtasks', [TaskSubtaskController::class, 'store']);
+                Route::patch('/tasks/{task}/subtasks/{subtask}', [TaskSubtaskController::class, 'update']);
+                Route::delete('/tasks/{task}/subtasks/{subtask}', [TaskSubtaskController::class, 'destroy']);
+                Route::post('/tasks/{task}/comments', [TaskCommentController::class, 'store']);
+                Route::patch('/tasks/{task}/comments/{comment}', [TaskCommentController::class, 'update']);
+                Route::delete('/tasks/{task}/comments/{comment}', [TaskCommentController::class, 'destroy']);
+            });
             Route::patch('/tasks/{task}', [TaskController::class, 'update']);
             Route::delete('/tasks/{task}', [TaskController::class, 'destroy']);
+            Route::get('/project-views', [ProjectViewController::class, 'index']);
+            Route::middleware('throttle:60,1,project-views')->group(function () {
+                Route::post('/project-views', [ProjectViewController::class, 'store']);
+                Route::patch('/project-views/{view}', [ProjectViewController::class, 'update']);
+                Route::delete('/project-views/{view}', [ProjectViewController::class, 'destroy']);
+            });
             Route::get('/users', [UserOptionController::class, 'index']);
             Route::get('/calendar', [CalendarController::class, 'index']);
             Route::get('/dashboard/summary', [DashboardController::class, 'summary']);
+            Route::get('/dashboard/analytics', [DashboardAnalyticsController::class, 'show']);
 
             // Master prompt section 9, Leave.
             Route::get('/leaves/balances', [LeaveRequestController::class, 'balances']);
@@ -103,6 +140,11 @@ Route::middleware('web')->group(function () {
             // Master prompt section 11, Relations.
             Route::get('/contacts/export', [ContactController::class, 'export']);
             Route::apiResource('contacts', ContactController::class);
+            Route::get('/contacts/{contact}/photo', [ContactPhotoController::class, 'show']);
+            Route::middleware('throttle:30,1,contact-photo')->group(function () {
+                Route::post('/contacts/{contact}/photo', [ContactPhotoController::class, 'store']);
+                Route::delete('/contacts/{contact}/photo', [ContactPhotoController::class, 'destroy']);
+            });
 
             // Master prompt section 7, Announcements.
             Route::apiResource('announcements', AnnouncementController::class)->except('show');
@@ -177,7 +219,43 @@ Route::middleware('web')->group(function () {
                 Route::delete('/transactions/{transaction}', [TransactionController::class, 'destroy']);
             });
 
-            // Spec 23, Invitations (Managers only, checked by InvitationPolicy).
+            // tracker-2-phase4-directories. Access is decided per request by DirectoryPolicy (404 when hidden).
+            Route::get('/directories/tree', [FolderController::class, 'tree']);
+            Route::get('/folders/{folder}/documents', [DocumentController::class, 'forFolder']);
+            Route::get('/folders/{folder}/grants', [FolderGrantController::class, 'index']);
+            Route::get('/documents', [DocumentController::class, 'index']);
+            // Static path before documents/{document}.
+            Route::get('/documents/tags', [DocumentController::class, 'tags']);
+            Route::get('/documents/{document}', [DocumentController::class, 'show'])->whereNumber('document');
+            Route::get('/documents/{document}/versions', [DocumentVersionController::class, 'index']);
+            Route::get('/trash', [TrashController::class, 'index']);
+            Route::get('/invoices/{invoice}/documents', [InvoiceDocumentController::class, 'index']);
+            Route::get('/projects/{project}/documents', [ProjectDocumentController::class, 'index']);
+            // Requirement 9.4: downloads and previews share one 120 per minute bucket per user.
+            Route::middleware('throttle:120,1,directory-download')->scopeBindings()->group(function () {
+                Route::get('/documents/{document}/preview', [DocumentFileController::class, 'preview']);
+                Route::get('/documents/{document}/download', [DocumentFileController::class, 'download']);
+                Route::get('/documents/{document}/versions/{version}/download', [DocumentFileController::class, 'downloadVersion']);
+            });
+            // Requirement 3.8: 60 upload requests per minute per user.
+            Route::middleware('throttle:60,1,directory-upload')->group(function () {
+                Route::post('/folders/{folder}/documents', [DocumentController::class, 'store']);
+                Route::post('/documents/{document}/versions', [DocumentVersionController::class, 'store']);
+                Route::post('/invoices/{invoice}/documents', [InvoiceDocumentController::class, 'store']);
+            });
+            Route::middleware('throttle:60,1,directories')->scopeBindings()->group(function () {
+                Route::post('/folders', [FolderController::class, 'store']);
+                Route::patch('/folders/{folder}', [FolderController::class, 'update']);
+                Route::delete('/folders/{folder}', [FolderController::class, 'destroy']);
+                Route::put('/folders/{folder}/grants', [FolderGrantController::class, 'update']);
+                Route::delete('/folders/{folder}/grants', [FolderGrantController::class, 'destroy']);
+                Route::patch('/documents/{document}', [DocumentController::class, 'update']);
+                Route::delete('/documents/{document}', [DocumentController::class, 'destroy']);
+                Route::post('/documents/{document}/versions/{version}/restore', [DocumentVersionController::class, 'restore']);
+                Route::post('/trash/{type}/{id}/restore', [TrashController::class, 'restore'])->whereNumber('id');
+                Route::delete('/trash/{type}/{id}', [TrashController::class, 'destroy'])->whereNumber('id');
+                Route::delete('/invoices/{invoice}/documents/{document}', [InvoiceDocumentController::class, 'destroy']);
+            });            // Spec 23, Invitations (Managers only, checked by InvitationPolicy).
             Route::get('/invitations', [InvitationController::class, 'index']);
             Route::post('/invitations/{invitation}/revoke', [InvitationController::class, 'revoke']);
             Route::middleware('throttle:10,1,invitations')->group(function () {

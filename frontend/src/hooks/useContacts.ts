@@ -19,3 +19,12 @@ export const useArchiveContact = () =>
 
 export const useDeleteContact = () =>
   useApiMutation((id: number) => contactsApi.remove(id), { invalidate: ['contacts'], success: 'Contact deleted' })
+export const useUploadContactPhoto = () =>
+  useApiMutation(({ id, file }: { id: number; file: File }) => contactsApi.uploadPhoto(id, file), {
+    invalidate: ['contacts'],
+    success: 'Photo saved',
+    form: true,
+  })
+
+export const useRemoveContactPhoto = () =>
+  useApiMutation((id: number) => contactsApi.removePhoto(id), { invalidate: ['contacts'], success: 'Photo removed' })

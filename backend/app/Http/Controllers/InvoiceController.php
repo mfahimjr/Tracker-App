@@ -10,6 +10,8 @@ use App\Http\Resources\InvoiceResource;
 use App\Mail\InvoiceMail;
 use App\Models\Invoice;
 use App\Models\InvoicePayment;
+use App\Support\DirectoryTrash;
+use App\Support\InvoiceFolders;
 use App\Support\InvoicePayments;
 use App\Support\InvoiceTotals;
 use Illuminate\Database\Eloquent\Builder;
@@ -40,7 +42,7 @@ class InvoiceController extends Controller
             'per_page' => ['nullable', 'integer', 'min:1', 'max:100'],
         ]);
 
-        $query = Invoice::query()->with('project:id,name')
+        $query = Invoice::query()->with('project:id,name')->withCount('documents')
             ->when(($data['status'] ?? null) === 'Overdue', fn (Builder $q) => $q->overdue())
             ->when(isset($data['status']) && $data['status'] !== 'Overdue', fn (Builder $q) => $q->where('status', $data['status']))
             ->when($data['project_id'] ?? null, fn (Builder $q, $id) => $q->where('project_id', $id))
@@ -100,10 +102,14 @@ class InvoiceController extends Controller
     }
 
     /** Only drafts are deleted; an issued invoice is cancelled so its number stays accounted for. */
-    public function destroy(Invoice $invoice): Response
+    public function destroy(Request $request, Invoice $invoice, InvoiceFolders $folders, DirectoryTrash $trash): Response
     {
         $this->authorize('delete', $invoice);
         abort_if($invoice->status !== InvoiceStatus::Draft, Response::HTTP_CONFLICT, 'Only drafts can be deleted. Cancel an issued invoice instead.');
+        // Requirement 11.6: the attachments and their folder go to the Trash with the draft.
+        if ($folder = $folders->find($invoice)) {
+            $trash->trashFolder($folder, $request->user());
+        }
         $invoice->delete();
 
         return response()->noContent();
@@ -189,6 +195,6 @@ class InvoiceController extends Controller
 
     private function loadDetail(Invoice $invoice): Invoice
     {
-        return $invoice->load(['items', 'payments', 'project:id,name', 'creator:id,name', 'paymentLinks']);
+        return $invoice->load(['items', 'payments', 'project:id,name', 'creator:id,name', 'paymentLinks'])->loadCount('documents');
     }
 }

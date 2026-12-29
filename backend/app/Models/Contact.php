@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\ContactGroup;
+use App\Support\ImageStore;
 use Database\Factories\ContactFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -20,6 +21,15 @@ class Contact extends Model
     public function getActivitylogOptions(): LogOptions
     {
         return LogOptions::defaults()->logOnly(['group', 'name', 'organisation', 'archived_at'])->logOnlyDirty();
+    }
+
+    /** The storage path is never returned to the client (requirement 7.1). */
+    protected $hidden = ['photo_path'];
+
+    protected static function booted(): void
+    {
+        // Requirement 7.6: the photo file goes with the contact.
+        static::deleted(fn (Contact $contact) => app(ImageStore::class)->delete($contact->photo_path));
     }
 
     protected $fillable = [

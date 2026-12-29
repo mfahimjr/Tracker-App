@@ -50,9 +50,9 @@ export function relatedPath(related: RelatedRecord): string {
     case 'reminder':
       return `/profile?reminder=${related.id}`
     case 'task':
-      return `/projects?open=${related.project_id}`
+      return `/projects/${related.project_id}?tab=action-items&task=${related.id}`
     case 'project':
-      return `/projects?open=${related.id}`
+      return `/projects/${related.id}`
     case 'announcement':
       return `/?announcements=${related.status ?? 'Pending'}`
     case 'attendance':

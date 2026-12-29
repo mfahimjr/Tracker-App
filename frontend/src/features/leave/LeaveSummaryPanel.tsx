@@ -1,5 +1,6 @@
 import type { UseQueryResult } from '@tanstack/react-query'
 import type { LeaveSummary, RosterRow } from '../../api/leaves'
+import { Avatar } from '../../components/Avatar'
 import { Button, ErrorState, Skeleton, Tag } from '../../components/ui'
 import { PERIOD_LABEL, TYPE_COLOR, dateRange } from './meta'
 import { StatusBadge } from './StatusBadge'
@@ -55,6 +56,7 @@ function SummaryList({ title, rows, empty, dates = false }: { title: string; row
         <ul className="flex flex-col">
           {rows.map((r) => (
             <li key={r.id} className="flex flex-wrap items-center gap-x-2 gap-y-0.5 border-b border-bd py-1.5 text-sm">
+              <Avatar name={r.employee.name} size="size-6 text-[10px]" />
               <b>{r.employee.name}</b>
               {/* The API already sends "Away" for masked Medical leave (spec 11.8). */}
               <Tag color={TYPE_COLOR[r.type]}>{r.type}</Tag>

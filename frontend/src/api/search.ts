@@ -23,9 +23,9 @@ export const searchApi = {
 export function resultPath(r: SearchResult): string {
   switch (r.type) {
     case 'project':
-      return `/projects?open=${r.id}`
+      return `/projects/${r.id}`
     case 'task':
-      return `/projects?open=${r.project_id}`
+      return `/projects/${r.project_id}?tab=action-items&task=${r.id}`
     case 'contact':
       return `/relations?contact=${r.id}`
     case 'reminder':

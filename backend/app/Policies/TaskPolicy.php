@@ -29,6 +29,28 @@ class TaskPolicy
         return $this->isManager($user) || $task->owner_id === $user->id;
     }
 
+    /** Reading or writing subtasks and comments: Managers, the item owner and anyone who may see the project (5.6). */
+    public function viewDetails(User $user, Task $task): bool
+    {
+        return $this->isManager($user) || $task->owner_id === $user->id || $user->can('view', $task->project);
+    }
+
+    public function comment(User $user, Task $task): bool
+    {
+        return $this->viewDetails($user, $task);
+    }
+
+    public function manageSubtasks(User $user, Task $task): bool
+    {
+        return $this->viewDetails($user, $task);
+    }
+
+    /** The description is editable by the item owner, the project owner and Managers (5.2). */
+    public function editDescription(User $user, Task $task): bool
+    {
+        return $this->isManager($user) || $task->owner_id === $user->id || $task->project->owner_id === $user->id;
+    }
+
     public function delete(User $user, Task $task): bool
     {
         return $this->isManager($user);
