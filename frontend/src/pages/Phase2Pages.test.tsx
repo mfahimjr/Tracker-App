@@ -124,7 +124,8 @@ describe('Notifications page', () => {
       </Routes>,
       { role: 'Admin', initialEntries: ['/notifications'] },
     )
-    expect(screen.getByLabelText('Category').querySelectorAll('option').length).toBe(8)
+    // All, plus one per category including weather and flood alerts.
+    expect(screen.getByLabelText('Category').querySelectorAll('option').length).toBe(9)
     await userEvent.click(screen.getByText('Reminder from Aina'))
     expect(state.markRead).toHaveBeenCalledWith('n1')
     expect(await screen.findByText('Profile opened')).toBeTruthy()
@@ -162,12 +163,12 @@ describe('Profile page on live data', () => {
 describe('Settings page', () => {
   it('shows Invitations to Managers only and keeps the tab in the URL', async () => {
     const { unmount } = renderWithProviders(<SettingsPage />, { role: 'Staff' })
-    expect(screen.getAllByRole('tab').map((t) => t.textContent)).toEqual(['Personal information', 'Appearance', 'Security', 'Notification preferences'])
+    expect(screen.getAllByRole('tab').map((t) => t.textContent)).toEqual(['Personal information', 'Appearance', 'Security', 'Notification preferences', 'Email (Gmail)'])
     unmount()
 
     renderWithProviders(<SettingsPage />, { role: 'Admin', initialEntries: ['/settings?tab=security'] })
     // Invitations and AI (tracker-2-phase4-ai 9.4) are Managers only.
-    expect(screen.getAllByRole('tab')).toHaveLength(6)
+    expect(screen.getAllByRole('tab')).toHaveLength(7)
     expect(screen.getByRole('tab', { name: 'Security' }).getAttribute('aria-selected')).toBe('true')
     expect(screen.getByLabelText('Current password')).toBeTruthy()
     expect(screen.getAllByRole('button', { name: 'Show password' }).length).toBe(3)

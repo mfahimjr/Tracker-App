@@ -10,6 +10,7 @@ import { Badge, Button, Card, EmptyState, ErrorState, Skeleton, TableScroll, td,
 import { useFeedback } from '../feedback/useFeedback'
 import { Avatar } from '../components/Avatar'
 import { AiSettingsPanel } from '../features/assistant/AiSettingsPanel'
+import { GmailConnectCard } from '../features/gmail/GmailConnectCard'
 import { NotificationPreferences } from '../features/profile/NotificationPreferences'
 import { useProfileActions } from '../features/profile/useProfileActions'
 import { errorMessage } from '../hooks/useProjects'
@@ -18,7 +19,7 @@ import { fmtDisplayDateTime } from '../lib/displayTime'
 import { ThemeSwitcher } from '../layout/ThemeSwitcher'
 import { useMe } from '../store/useMe'
 
-const TAB_KEYS = ['personal', 'appearance', 'security', 'notifications', 'invitations', 'ai'] as const
+const TAB_KEYS = ['personal', 'appearance', 'security', 'notifications', 'email', 'invitations', 'ai'] as const
 type TabKey = (typeof TAB_KEYS)[number]
 
 const INPUT = 'mt-1 w-full rounded-lg border border-bd bg-card px-3 py-2 text-tx transition focus:border-ac focus:outline-2 focus:outline-offset-1 focus:outline-ac/40'
@@ -32,6 +33,8 @@ export default function SettingsPage() {
     { key: 'appearance' as const, label: 'Appearance' },
     { key: 'security' as const, label: 'Security' },
     { key: 'notifications' as const, label: 'Notification preferences' },
+    // tracker-2-phase4-integrations 6.8.
+    { key: 'email' as const, label: 'Email (Gmail)' },
     ...(canInvite ? [{ key: 'invitations' as const, label: 'Invitations' }] : []),
     // tracker-2-phase4-ai 9.4: Managers only.
     ...(me.isManager ? [{ key: 'ai' as const, label: 'AI' }] : []),
@@ -56,6 +59,7 @@ export default function SettingsPage() {
           )}
           {tab === 'security' && <SecurityTab />}
           {tab === 'notifications' && <NotificationPreferences />}
+          {tab === 'email' && <GmailConnectCard />}
           {tab === 'invitations' && canInvite && <InvitationsTab />}
           {tab === 'ai' && me.isManager && <AiSettingsPanel />}
         </Card>

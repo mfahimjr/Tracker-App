@@ -24,7 +24,7 @@ class Phase2EnumParityTest extends TestCase
         return [
             'Theme' => [Theme::class, ['light', 'dark', 'system']],
             'LeadTime' => [LeadTime::class, [0, 60, 1440]],
-            'NotificationCategory' => [NotificationCategory::class, ['leave', 'reminders', 'action_items', 'project_deadlines', 'announcements', 'attendance', 'billing']],
+            'NotificationCategory' => [NotificationCategory::class, ['leave', 'reminders', 'action_items', 'project_deadlines', 'announcements', 'attendance', 'billing', 'alerts']],
             'InvitationStatus' => [InvitationStatus::class, ['Pending', 'Expired', 'Accepted', 'Revoked']],
         ];
     }

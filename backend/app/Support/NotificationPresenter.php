@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\Alert;
 use App\Models\Announcement;
 use App\Models\AttendanceRecord;
 use App\Models\Invoice;
@@ -37,7 +38,7 @@ class NotificationPresenter
     {
         $ids = [];
         foreach ($notifications as $n) {
-            foreach (['leave_id', 'reminder_id', 'task_id', 'comment_id', 'project_id', 'announcement_id', 'attendance_id', 'invoice_id', 'subscription_id'] as $key) {
+            foreach (['leave_id', 'reminder_id', 'task_id', 'comment_id', 'project_id', 'announcement_id', 'attendance_id', 'invoice_id', 'subscription_id', 'alert_id'] as $key) {
                 if (isset($n->data[$key])) {
                     $ids[$key][] = (int) $n->data[$key];
                 }
@@ -54,6 +55,7 @@ class NotificationPresenter
             'attendance_id' => AttendanceRecord::query()->with('user:id,name')->findMany($ids['attendance_id'] ?? [])->keyBy('id'),
             'invoice_id' => Invoice::query()->findMany($ids['invoice_id'] ?? [])->keyBy('id'),
             'subscription_id' => Subscription::query()->findMany($ids['subscription_id'] ?? [])->keyBy('id'),
+            'alert_id' => Alert::query()->findMany($ids['alert_id'] ?? [])->keyBy('id'),
         ];
     }
 
@@ -93,6 +95,8 @@ class NotificationPresenter
             'announcement_submitted', 'announcement_decided' => $this->announcement($this->find('announcement_id', $data), $n->type, (string) ($data['decision'] ?? '')),
             'attendance_flagged' => $this->attendance($this->find('attendance_id', $data)),
             'invoice_overdue' => $this->invoice($this->find('invoice_id', $data)),
+            'alert' => $this->alert($this->find('alert_id', $data)),
+            'gmail_reconnect' => ['Reconnect Gmail', 'Tracker can no longer send email as you. Reconnect Gmail in Settings.', ['type' => 'settings', 'tab' => 'email']],
             'subscription_renewal' => $this->subscription($this->find('subscription_id', $data), (string) ($data['billing_date'] ?? '')),
             default => null,
         };
@@ -204,6 +208,21 @@ class NotificationPresenter
             'Clock-in needs review',
             $record->user->name.' · '.$record->verification->value.' · '.$when,
             ['type' => 'attendance', 'id' => $record->id],
+        ];
+    }
+
+    /** tracker-2-phase4-integrations 4.4: built from the stored alert; gone or expired reads as unavailable. */
+    private function alert(?Alert $alert): array
+    {
+        if ($alert === null || ! $alert->isActive()) {
+            return ['Weather or flood alert', 'Alert no longer available', null];
+        }
+        $label = ['danger' => 'Danger', 'warning' => 'Warning', 'watch' => 'Watch', 'info' => 'Notice'][$alert->severity] ?? 'Alert';
+
+        return [
+            ($alert->demo ? 'Demo ' : '').$label.': '.$alert->title,
+            implode(', ', (array) $alert->areas).($alert->demo ? ' · Demo data' : ''),
+            ['type' => 'alert', 'id' => $alert->id],
         ];
     }
 

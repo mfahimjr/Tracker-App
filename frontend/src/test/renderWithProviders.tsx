@@ -30,7 +30,7 @@ function makeUser(role: Role): User {
       theme: 'system',
       lead_time: 60,
       channels: { in_app: true, email: true },
-      categories: { leave: true, reminders: true, action_items: true, project_deadlines: true, announcements: true, attendance: true, billing: true },
+      categories: { leave: true, reminders: true, action_items: true, project_deadlines: true, announcements: true, attendance: true, billing: true, alerts: true },
     },
     abilities: {
       create_project: manager,

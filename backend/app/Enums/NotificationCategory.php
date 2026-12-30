@@ -12,4 +12,6 @@ enum NotificationCategory: string
     case Announcements = 'announcements';
     case Attendance = 'attendance';
     case Billing = 'billing';
+    // tracker-2-phase4-integrations: weather and flood alerts for the user's areas.
+    case Alerts = 'alerts';
 }

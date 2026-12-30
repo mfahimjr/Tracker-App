@@ -19,6 +19,7 @@ class AttendanceRecord extends Model
         'user_id', 'place', 'work_location_id', 'site_name', 'clock_in_at', 'clock_out_at',
         'latitude', 'longitude', 'accuracy_m', 'distance_m', 'map_link', 'verification',
         'review_note', 'reviewed_by', 'reviewed_at',
+        'address', 'state', 'district', 'geocoded_at', 'geocode_source',
     ];
 
     protected function casts(): array
@@ -29,6 +30,7 @@ class AttendanceRecord extends Model
             'clock_in_at' => 'datetime',
             'clock_out_at' => 'datetime',
             'reviewed_at' => 'datetime',
+            'geocoded_at' => 'datetime',
             'latitude' => 'float',
             'longitude' => 'float',
             'accuracy_m' => 'integer',

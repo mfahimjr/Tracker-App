@@ -25,7 +25,7 @@ class ProfileController extends Controller
         $user = $request->user();
         $oldEmail = $user->email;
 
-        $user->fill($request->safe()->only(['name', 'email', 'phone']))->save();
+        $user->fill($request->safe()->only(['name', 'email', 'phone', 'state']))->save();
 
         if ($user->wasChanged('email')) {
             activity()->causedBy($user)->performedOn($user)

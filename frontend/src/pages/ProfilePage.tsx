@@ -1,3 +1,6 @@
+import { GmailComposeDialog } from '../features/gmail/GmailComposeDialog'
+import { AlertAreaCard } from '../features/alerts/AlertAreaCard'
+import { useGmailStatus } from '../hooks/useIntegrations'
 import { useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
@@ -38,6 +41,8 @@ export default function ProfilePage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const [editing, setEditing] = useState<ProfileField[] | null>(null)
   const [reminderDialog, setReminderDialog] = useState<{ item?: Reminder } | null>(null)
+  const gmail = useGmailStatus()
+  const [compose, setCompose] = useState<{ initial: { to?: string; subject?: string; body?: string }; related?: { related_type: 'reminder'; related_id: number } } | null>(null)
   const [page, setPage] = useState(1)
   const fileInput = useRef<HTMLInputElement>(null)
 
@@ -64,6 +69,11 @@ export default function ProfilePage() {
   function sendGmail(r: Reminder) {
     const when = fmtDisplayDateTime(r.remind_at)
     const body = `Hi ${r.recipient.name},\n\nReminder: ${r.text}\nDue: ${when} (Malaysia time)\n\nFrom ${me.name}`
+    // tracker-2-phase4-integrations 7.6: with Gmail connected, compose here; otherwise the browser compose window.
+    if (gmail.data?.connected) {
+      setCompose({ initial: { to: r.recipient_email, subject: `Reminder: ${r.text}`, body }, related: { related_type: 'reminder', related_id: r.id } })
+      return
+    }
     window.open(gmailLink(r.recipient_email, `Reminder: ${r.text}`, body), '_blank', 'noopener')
   }
 
@@ -147,7 +157,7 @@ export default function ProfilePage() {
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-sm font-semibold">Reminders</h3>
           <div className="flex gap-2">
-            <Button onClick={() => window.open(gmailLink('', '', ''), '_blank', 'noopener')}>Compose Gmail</Button>
+            <Button onClick={() => (gmail.data?.connected ? setCompose({ initial: {} }) : window.open(gmailLink('', '', ''), '_blank', 'noopener'))}>Compose Gmail</Button>
             <Button variant="primary" onClick={() => setReminderDialog({})}>Set reminder</Button>
           </div>
         </div>
@@ -245,6 +255,8 @@ export default function ProfilePage() {
           <div className="mt-4 flex justify-end"><Button onClick={closeLinked}>Close</Button></div>
         </Modal>
       ))}
+      <AlertAreaCard />
+      {compose && <GmailComposeDialog initial={compose.initial} related={compose.related} simulated={Boolean(gmail.data?.simulated)} onClose={() => setCompose(null)} />}
     </>
   )
 }

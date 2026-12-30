@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { screen, waitFor } from '@testing-library/react'
+import { fireEvent, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderWithProviders } from '../test/renderWithProviders'
 import type { AttendanceDto } from '../api/attendance'
@@ -12,6 +12,7 @@ const state = vi.hoisted(() => ({
   rows: [] as unknown[],
   clockIn: vi.fn(),
   clockOut: vi.fn(),
+  retryGeocode: vi.fn(),
 }))
 
 vi.mock('../store/useMe', () => ({
@@ -25,6 +26,7 @@ vi.mock('../hooks/useAttendance', () => ({
   useClockIn: () => ({ mutate: state.clockIn, isPending: false }),
   useClockOut: () => ({ mutate: state.clockOut, isPending: false }),
   useReviewAttendance: () => ({ mutateAsync: vi.fn() }),
+  useRetryGeocode: () => ({ mutate: state.retryGeocode, isPending: false }),
 }))
 
 function record(overrides: Partial<AttendanceDto> = {}): AttendanceDto {
@@ -105,5 +107,18 @@ describe('AttendancePage', () => {
     me.isManager = true
     renderWithProviders(<AttendancePage />)
     expect(screen.getByRole('button', { name: 'Review' })).toBeTruthy()
+  })
+
+  it('shows the address and lets managers look it up again when it is missing', async () => {
+    state.rows = [record({ id: 9, latitude: 3.15, longitude: 101.7, address: null, clock_out_at: '2030-03-04T09:00:00Z', duration_seconds: 28800 })]
+    const { unmount } = renderWithProviders(<AttendancePage />)
+    expect(screen.getByText('not available')).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Look up again' })).toBeNull()
+    unmount()
+
+    me.isManager = true
+    renderWithProviders(<AttendancePage />)
+    fireEvent.click(screen.getByRole('button', { name: 'Look up again' }))
+    expect(state.retryGeocode).toHaveBeenCalledWith(9)
   })
 })

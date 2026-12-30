@@ -36,10 +36,13 @@ use App\Support\Ai\AiManager;
 use App\Support\DirectoryAccess;
 use App\Support\FileScanner;
 use Illuminate\Auth\Notifications\ResetPassword;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Foundation\DevCommands;
+use Illuminate\Http\Request;
 use Illuminate\Notifications\Channels\DatabaseChannel;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -65,6 +68,13 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // tracker-2-phase4-integrations: Nominatim allows about one request a second; Gmail sends per user.
+        RateLimiter::for('geocoding', fn () => Limit::perSecond(1));
+        RateLimiter::for('gmail-send', fn (Request $request) => [
+            Limit::perMinute((int) config('services.gmail.minute_limit'))->by('gmail-m:'.$request->user()?->id),
+            Limit::perDay((int) config('services.gmail.daily_limit'))->by('gmail-d:'.$request->user()?->id),
+        ]);
+
         Gate::policy(Project::class, ProjectPolicy::class);
         Gate::policy(Task::class, TaskPolicy::class);
         Gate::policy(TaskComment::class, TaskCommentPolicy::class);

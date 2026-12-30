@@ -120,6 +120,36 @@ Privacy and safety:
 
 Differences from the spec, agreed during the build: Claude has no embeddings or transcription API, so document search ranks by keywords in both modes, and meetings take pasted transcripts only (no audio upload, so no recording-consent step). The `embed` and `transcribe` methods stay on the provider interface for a later provider. Meeting action-point suggestions stay open for 7 days rather than 30 minutes.
 
+## Integrations: geocoding, weather and flood alerts, Gmail (Phase 4)
+
+Each starts in a labelled demo or simulator mode that needs no account and makes no network call, and switches to live only when every required setting is present. `GET /api/v1/integrations/status` (Managers) gives each mode, why it is not live, and the last success and failure; the Phase 5 integrations page will show it. No key, token or secret is ever returned or logged.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `GEOCODING_MODE` | `demo` | `live` turns clock-in coordinates into addresses. Demo uses a small table of Malaysian places and labels results "Demo address". |
+| `GEOCODING_PROVIDER` | `nominatim` | `nominatim` (OpenStreetMap) needs `GEOCODING_CONTACT_EMAIL`; `google` needs `GEOCODING_KEY`. |
+| `WEATHER_MODE` | `demo` | `live` reads MET Malaysia warnings from `https://api.data.gov.my/weather/warning` (no token, 4 requests per minute, CC BY 4.0). Fetched every 30 minutes. |
+| `FLOOD_MODE`, `FLOOD_BASE_URL` | `demo` | data.gov.my has no flood endpoint and no licensed public JPS feed is known, so live needs `FLOOD_BASE_URL` pointing at a JSON list with `id`, `title`, `body`, `severity` (`info`, `watch`, `warning`, `danger`), `states`, `issued_at`, `expires_at` and `url`. Fetched every 15 minutes. |
+| `GMAIL_MODE` | `simulator` | `live` lets each user connect their own Gmail. Needs `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `GOOGLE_REDIRECT_URI`. |
+| `GMAIL_DAILY_LIMIT` / `GMAIL_MINUTE_LIMIT` | `50` / `10` | Sends per user per day and per minute. |
+
+Geocoding:
+- Lookups run in the queue after clock-in, so clock-in is never slowed or blocked; failures retry 3 times with backoff. Only coordinates or an address string are sent, never names. Results are cached for 30 days by coordinates rounded to 4 decimal places.
+- Nominatim's usage policy asks for an identifying User-Agent with a contact email and at most 1 request per second; both are applied. For heavier use, run your own Nominatim or use Google.
+- Google Maps links are read for `@lat,lng` and `?q=lat,lng` coordinates. Shortened `maps.app.goo.gl` links are never resolved.
+- The address is informational: location verification never depends on it. `php artisan attendance:geocode-missing` (nightly at 03:00) fills in the last 30 days.
+
+Alerts:
+- MET warnings have no area field, so affected states are read from the English and Malay warning text. Severity follows the MET wording: third category or red is danger, second category or orange is a warning, first category, yellow or advisory is a watch.
+- A user's areas are their Profile state, their work location today and their last clock-in. New warning or danger alerts notify those users once in-app (category "Weather and flood alerts", which they can turn off); danger alerts also go to Managers when a work location is in the state. Alerts never send email and never block clock-in.
+- `php artisan alerts:fetch [weather|flood|all]` fetches now. A failed fetch keeps the last good alerts.
+
+Gmail:
+- The flow is OAuth 2.0 with PKCE, a `state` bound to the session for 10 minutes, and only the `gmail.send` scope plus `openid email` to read the address. Tracker never reads the inbox. Tokens are encrypted at rest. Disconnecting revokes the grant with Google and deletes the tokens even if Google does not answer.
+- Sends are queued (the job payload is encrypted). Only recipients, subject, status and the Google message id are recorded, never the body. A revoked grant marks the connection "needs reconnecting" and tells the user once.
+- Gmail is only for messages a user sends from reminders and contacts. Password resets, invitations, leave and notifications keep using the configured mailer.
+- Setting up live mode is a deployment step: create a Google Cloud project, enable the Gmail API, configure the OAuth consent screen (the `gmail.send` scope is sensitive, so Google's verification is needed beyond test users), and add `GOOGLE_REDIRECT_URI` (for example `http://localhost:8000/api/v1/gmail/callback`) as an authorised redirect URI.
+
 ## Frontend setup
 
 Run in `frontend/`:

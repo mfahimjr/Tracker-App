@@ -30,6 +30,7 @@ class UserResource extends JsonResource
             'name' => $this->name,
             'email' => $this->email,
             'phone' => $this->phone,
+            'state' => $this->state,
             'role' => $this->getRoleNames()->first(),
             'photo_url' => self::photoUrl($this->resource),
             'preferences' => Preferences::for($this->resource),

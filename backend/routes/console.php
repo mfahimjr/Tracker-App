@@ -18,3 +18,8 @@ Schedule::command('directories:purge')->dailyAt('02:00')->timezone(config('app.d
 Schedule::command('rates:sync')->dailyAt('12:30')->timezone(config('app.display_timezone'))->withoutOverlapping();
 // tracker-2-phase4-ai, 5.5: Assistant conversations past 90 days and stale suggestions, 02:30 Malaysian time.
 Schedule::command('ai:prune')->dailyAt('02:30')->timezone(config('app.display_timezone'))->withoutOverlapping();
+// tracker-2-phase4-integrations 2.6: clock-ins without an address from the last 30 days, nightly.
+Schedule::command('attendance:geocode-missing')->dailyAt('03:00')->timezone(config('app.display_timezone'))->withoutOverlapping();
+// tracker-2-phase4-integrations 3.2: weather warnings every 30 minutes, flood notices every 15.
+Schedule::command('alerts:fetch weather')->everyThirtyMinutes()->withoutOverlapping();
+Schedule::command('alerts:fetch flood')->everyFifteenMinutes()->withoutOverlapping();

@@ -30,6 +30,11 @@ export interface AttendanceDto {
   map_link: string | null
   verification: Verification
   review: { by: string | null; at: string; note: string | null } | null
+  // tracker-2-phase4-integrations 2.4: informational address; state and district are sent to Managers only.
+  address?: string | null
+  geocode_source?: string | null
+  state?: string | null
+  district?: string | null
 }
 
 export interface AttendanceSummary {
@@ -53,6 +58,9 @@ export interface WorkLocationDto {
   longitude: number
   radius_m: number
   is_office: boolean
+  // Used to match weather and flood alerts (tracker-2-phase4-integrations 4.1).
+  state?: string | null
+  district?: string | null
 }
 
 export interface AttendanceParams {
@@ -82,6 +90,8 @@ export const attendanceApi = {
   clockIn: async (input: ClockInInput) => (await api.post<One>('/v1/attendance/clock-in', input)).data,
   clockOut: async () => (await api.post<One>('/v1/attendance/clock-out')).data,
   review: async (id: number, note: string) => (await api.patch<One>(`/v1/attendance/${id}/review`, { note })).data,
+  // Managers: queue the address lookup again (tracker-2-phase4-integrations 2.6). Answers 202 with the record.
+  geocode: async (id: number) => (await api.post<One>(`/v1/attendance/${id}/geocode`)).data,
   locations: async () => (await api.get<{ data: WorkLocationDto[] }>('/v1/work-locations')).data,
   // Plain link: the browser sends the session cookie and saves the file.
   exportUrl: (params: AttendanceParams) => {

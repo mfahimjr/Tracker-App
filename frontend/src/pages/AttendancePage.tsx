@@ -8,7 +8,9 @@ import { GOOGLE_MAPS_RE, PLACES, PLACE_LABEL, type PlaceKey } from '../lib/const
 import { DISPLAY_TZ, addDays, fmtDate, fmtDuration, fmtIsoTime, isoDay, today } from '../lib/format'
 import { useMe } from '../store/useMe'
 import { useFeedback } from '../feedback/useFeedback'
-import { useAttendance, useAttendanceSummary, useClockIn, useClockOut, useReviewAttendance, useWorkLocations } from '../hooks/useAttendance'
+import { AlertBanner } from '../features/alerts/AlertBanner'
+import { WorkLocationsPanel } from '../features/attendance/WorkLocationsPanel'
+import { useAttendance, useAttendanceSummary, useClockIn, useClockOut, useRetryGeocode, useReviewAttendance, useWorkLocations } from '../hooks/useAttendance'
 
 const PLACE_COLOR: Record<PlaceKey, string> = { WFO: 'var(--ac)', WFH: 'var(--s0)', OnSite: 'var(--s1)' }
 
@@ -69,12 +71,16 @@ export default function AttendancePage() {
   const clockIn = useClockIn()
   const clockOut = useClockOut()
   const review = useReviewAttendance()
+  const retryGeocode = useRetryGeocode()
 
   const active = summary.data?.active ?? null
   const team = summary.data?.team ?? null
   const rows = history.data?.data ?? []
   const meta = history.data?.meta
   const shown = rows.find((r) => r.id === selectedId) ?? active ?? rows[0]
+  // tracker-2-phase4-integrations 5.2: the state of the chosen site, or of the nearest office by default.
+  const chosen = (locations.data ?? []).find((l) => String(l.id) === siteId)
+    ?? (place === 'WFO' ? (locations.data ?? []).find((l) => l.is_office && l.state) : undefined)
   const sites = (locations.data ?? []).filter((l) => (place === 'WFO' ? l.is_office : place === 'OnSite' ? !l.is_office : false))
   // today_seconds is as of the fetch; an open shift keeps counting from then.
   const todayMs = (summary.data?.today_seconds ?? 0) * 1000 + (active ? Math.max(0, now - summary.dataUpdatedAt) : 0)
@@ -159,6 +165,7 @@ export default function AttendancePage() {
               </>
             ) : (
               <div className="flex flex-col gap-2">
+                <AlertBanner state={chosen?.state} />
                 <label className="text-xs font-medium text-mu" htmlFor="place">Working place</label>
                 <select
                   id="place"
@@ -255,6 +262,7 @@ export default function AttendancePage() {
                         <td className={td}>
                           <Tag color={PLACE_COLOR[a.place]}>{PLACE_LABEL[a.place]}</Tag>
                           {a.site && <div className="mt-0.5 text-xs text-mu">{a.site}</div>}
+                          {a.address && <div className="mt-0.5 max-w-56 truncate text-xs text-mu" title={a.address}>{a.address}</div>}
                         </td>
                         <td className={td}>{fmtIsoTime(a.clock_in_at)}</td>
                         <td className={td}>{a.clock_out_at ? fmtIsoTime(a.clock_out_at) : <Tag color="var(--s0)">Active</Tag>}</td>
@@ -298,6 +306,16 @@ export default function AttendancePage() {
                 <dd>{shown.latitude !== null ? `${shown.latitude.toFixed(5)}, ${shown.longitude?.toFixed(5)}` : 'not captured'}</dd>
                 <dt className="text-mu">GPS accuracy</dt><dd>{shown.accuracy_m !== null ? `±${shown.accuracy_m} m` : '-'}</dd>
                 {shown.site && (<><dt className="text-mu">Site</dt><dd>{shown.site}</dd></>)}
+                {/* tracker-2-phase4-integrations 2.4: informational; the verification never depends on it. */}
+                <dt className="text-mu">Address</dt>
+                <dd>
+                  {shown.address ?? 'not available'}
+                  {shown.geocode_source === 'demo' && <span className="ml-1 text-mu">(demo address)</span>}
+                  {me.isManager && shown.state && <span className="block text-mu">{shown.district ? `${shown.district}, ` : ''}{shown.state}</span>}
+                  {me.isManager && !shown.address && (shown.latitude !== null || shown.map_link) && (
+                    <Button variant="ghost" disabled={retryGeocode.isPending} onClick={() => retryGeocode.mutate(shown.id)}>Look up again</Button>
+                  )}
+                </dd>
                 {shown.distance_m !== null && (
                   <>
                     <dt className="text-mu">Distance</dt>
@@ -324,6 +342,8 @@ export default function AttendancePage() {
           )}
         </Card>
       </div>
+
+      {me.isManager && <WorkLocationsPanel />}
 
       {reviewing && (
         <FormDialog

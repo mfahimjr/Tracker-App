@@ -3,6 +3,7 @@
 use App\Http\Controllers\AiNoticeController;
 use App\Http\Controllers\AiSearchController;
 use App\Http\Controllers\AiSettingController;
+use App\Http\Controllers\AlertController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\AppConfigController;
 use App\Http\Controllers\AssistantConversationController;
@@ -25,6 +26,8 @@ use App\Http\Controllers\ExchangeRateController;
 use App\Http\Controllers\FinanceOverviewController;
 use App\Http\Controllers\FolderController;
 use App\Http\Controllers\FolderGrantController;
+use App\Http\Controllers\GmailController;
+use App\Http\Controllers\IntegrationStatusController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\InvoiceDocumentController;
@@ -49,6 +52,7 @@ use App\Http\Controllers\TaskSubtaskController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\TrashController;
 use App\Http\Controllers\UserOptionController;
+use App\Http\Controllers\WorkLocationController;
 use Illuminate\Support\Facades\Route;
 
 // Spec 7.5, Auth. Session cookies and CSRF, so these routes run the web middleware group.
@@ -141,6 +145,26 @@ Route::middleware('web')->group(function () {
             Route::post('/attendance/clock-in', [AttendanceController::class, 'clockIn'])->middleware('throttle:20,1');
             Route::post('/attendance/clock-out', [AttendanceController::class, 'clockOut'])->middleware('throttle:20,1');
             Route::patch('/attendance/{record}/review', [AttendanceController::class, 'review']);
+            Route::post('/attendance/{record}/geocode', [AttendanceController::class, 'geocode'])->middleware('throttle:20,1,geocode-retry');
+            // tracker-2-phase4-integrations 2.7, 4.1: Managers edit work locations (checked in the controller).
+            Route::post('/work-locations', [WorkLocationController::class, 'store']);
+            Route::patch('/work-locations/{workLocation}', [WorkLocationController::class, 'update']);
+            Route::post('/work-locations/suggest', [WorkLocationController::class, 'suggest'])->middleware('throttle:10,1,geocode-suggest');
+
+            // tracker-2-phase4-integrations 5.3, 5.4 and 8.2. Refresh and status are Managers only (checked in the controllers).
+            Route::get('/alerts', [AlertController::class, 'index']);
+            Route::post('/alerts/refresh', [AlertController::class, 'refresh'])->middleware('throttle:1,1,alerts-refresh');
+            Route::get('/alerts/{alert}', [AlertController::class, 'show'])->whereNumber('alert');
+            Route::get('/integrations/status', IntegrationStatusController::class);
+
+            // tracker-2-phase4-integrations 6 and 7. The callback is reached by Google's redirect, with the
+            // session cookie, and checks the state bound to that session.
+            Route::get('/gmail/status', [GmailController::class, 'status']);
+            Route::post('/gmail/connect', [GmailController::class, 'connect'])->middleware('throttle:10,1,gmail-connect');
+            Route::get('/gmail/callback', [GmailController::class, 'callback'])->middleware('throttle:10,1,gmail-callback');
+            Route::delete('/gmail/connection', [GmailController::class, 'disconnect']);
+            Route::post('/gmail/send', [GmailController::class, 'send'])->middleware('throttle:gmail-send');
+            Route::get('/gmail/messages', [GmailController::class, 'messages']);
             Route::get('/work-locations', [AttendanceController::class, 'locations']);
 
             // Master prompt section 11, Relations.

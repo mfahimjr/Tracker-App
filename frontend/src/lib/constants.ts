@@ -64,6 +64,7 @@ export const NOTIFICATION_CATEGORIES = [
   { value: 'announcements', label: 'Announcements', managersOnly: false },
   { value: 'attendance', label: 'Attendance', managersOnly: true },
   { value: 'billing', label: 'Billing', managersOnly: true },
+  { value: 'alerts', label: 'Weather and flood alerts', managersOnly: false },
 ] as const
 export type NotificationCategory = (typeof NOTIFICATION_CATEGORIES)[number]['value']
 
@@ -83,3 +84,9 @@ export const COSTING_SECTIONS = [
   { value: 'misc', label: 'Miscellaneous' },
 ] as const
 export type CostingSection = (typeof COSTING_SECTIONS)[number]['value']
+
+// Mirror App\Support\MalaysianStates::ALL (tracker-2-phase4-integrations 4.1).
+export const MALAYSIAN_STATES = [
+  'Johor', 'Kedah', 'Kelantan', 'Melaka', 'Negeri Sembilan', 'Pahang', 'Perak', 'Perlis', 'Pulau Pinang',
+  'Sabah', 'Sarawak', 'Selangor', 'Terengganu', 'W.P. Kuala Lumpur', 'W.P. Labuan', 'W.P. Putrajaya',
+] as const

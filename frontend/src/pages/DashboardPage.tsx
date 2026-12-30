@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Bar, BarChart, CartesianGrid, Cell, Legend as ChartLegend, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { AlertTriangle, CalendarClock, CheckCircle2, ClipboardList, FolderKanban, Minus, Pause, Play, Circle, type LucideIcon } from 'lucide-react'
 import { Card, EmptyState, ErrorState, Legend, Skeleton, TableScroll, td, th } from '../components/ui'
+import { AlertsCard } from '../features/alerts/AlertsCard'
 import { AnnouncementsPanel } from '../features/dashboard/AnnouncementsPanel'
 import { CalendarPanel } from '../features/dashboard/CalendarPanel'
 import { STAGES, STAGE_STATUSES } from '../config/lifecycle'
@@ -100,6 +101,7 @@ export default function DashboardPage() {
       </div>
 
       <AnnouncementsPanel />
+      <AlertsCard />
 
       <div className="mb-4 grid gap-3.5 md:grid-cols-3">
         {isManager && (

@@ -8,7 +8,7 @@ import { fromDisplayLocal, toDisplayLocal } from './displayTime'
 const BACKEND_ENUMS = {
   Theme: ['light', 'dark', 'system'],
   LeadTime: [0, 60, 1440],
-  NotificationCategory: ['leave', 'reminders', 'action_items', 'project_deadlines', 'announcements', 'attendance', 'billing'],
+  NotificationCategory: ['leave', 'reminders', 'action_items', 'project_deadlines', 'announcements', 'attendance', 'billing', 'alerts'],
   InvitationStatus: ['Pending', 'Expired', 'Accepted', 'Revoked'],
 }
 

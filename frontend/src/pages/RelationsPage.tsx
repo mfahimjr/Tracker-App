@@ -14,6 +14,8 @@ import { useDebounced } from '../hooks/useDebounced'
 import { useTabParam } from '../hooks/useTabParam'
 import { useUserOptions } from '../hooks/useUserOptions'
 import { useProjects } from '../hooks/useProjects'
+import { GmailComposeDialog } from '../features/gmail/GmailComposeDialog'
+import { useGmailStatus } from '../hooks/useIntegrations'
 import { useArchiveContact, useContacts, useDeleteContact, useRemoveContactPhoto, useSaveContact, useUploadContactPhoto } from '../hooks/useContacts'
 
 const TABS = CONTACT_GROUPS.map((g) => ({ key: g, label: g }))
@@ -35,6 +37,8 @@ const toInput = (c: ContactDto): ContactInput => ({
 })
 
 export default function RelationsPage() {
+  const gmail = useGmailStatus()
+  const [composeTo, setComposeTo] = useState<{ id: number; email: string } | null>(null)
   const [urlParams] = useSearchParams()
   const { confirm, toast } = useFeedback()
   const [group, setGroup] = useTabParam(CONTACT_GROUPS, 'Staff')
@@ -316,6 +320,8 @@ export default function RelationsPage() {
                     <Mail className="size-4" aria-hidden="true" /> Email
                   </a>
                   <Button onClick={() => void copy(open.email!, 'Email')}><Copy className="mr-1 inline size-4" aria-hidden="true" />Copy email</Button>
+                  {/* tracker-2-phase4-integrations 7.7 */}
+                  {gmail.data?.connected && <Button onClick={() => setComposeTo({ id: open.id, email: open.email! })}>Send via Gmail</Button>}
                 </>
               )}
               {open.phone && <Button onClick={() => void copy(open.phone!, 'Phone')}><Copy className="mr-1 inline size-4" aria-hidden="true" />Copy phone</Button>}
@@ -355,6 +361,9 @@ export default function RelationsPage() {
           onSubmit={submit}
           onClose={() => setEditing(null)}
         />
+      )}
+      {composeTo && (
+        <GmailComposeDialog initial={{ to: composeTo.email }} related={{ related_type: 'contact', related_id: composeTo.id }} simulated={Boolean(gmail.data?.simulated)} onClose={() => setComposeTo(null)} />
       )}
     </>
   )

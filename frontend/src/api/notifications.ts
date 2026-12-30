@@ -2,10 +2,12 @@ import { api, queryString } from './client'
 import type { NotificationCategory } from '../lib/constants'
 
 export interface RelatedRecord {
-  type: 'leave' | 'reminder' | 'task' | 'project' | 'announcement' | 'attendance' | 'invoice' | 'subscription'
-  id: number
+  type: 'leave' | 'reminder' | 'task' | 'project' | 'announcement' | 'attendance' | 'invoice' | 'subscription' | 'alert' | 'settings'
+  // Absent on settings links.
+  id?: number
   project_id?: number
   status?: string
+  tab?: string
 }
 
 export interface AppNotification {
@@ -61,5 +63,9 @@ export function relatedPath(related: RelatedRecord): string {
       return `/billing/invoices/${related.id}`
     case 'subscription':
       return '/billing?tab=subscriptions'
+    case 'alert':
+      return `/?alert=${related.id}`
+    case 'settings':
+      return `/settings?tab=${related.tab ?? 'personal'}`
   }
 }

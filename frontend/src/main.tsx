@@ -6,6 +6,7 @@ import { AuthProvider } from './auth/AuthContext'
 import { FeedbackProvider } from './feedback/FeedbackProvider'
 import { ThemeProvider } from './theme/ThemeProvider'
 import App from './App'
+import { ErrorBoundary } from './components/ErrorBoundary'
 import '@fontsource-variable/inter'
 import './index.css'
 
@@ -20,7 +21,9 @@ createRoot(document.getElementById('root')!).render(
         <AuthProvider>
           <FeedbackProvider>
             <BrowserRouter>
-              <App />
+              <ErrorBoundary title="Tracker could not start">
+                <App />
+              </ErrorBoundary>
             </BrowserRouter>
           </FeedbackProvider>
         </AuthProvider>

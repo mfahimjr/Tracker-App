@@ -93,3 +93,16 @@ Check in light and dark, at 375 px and 1280 px.
 - [ ] Meetings: create with attendees and a project; attendees see it on the Calendar and in Ctrl+K search, others do not; paste a transcript, Summarise, watch the progress, edit the summary; suggested action items are created only when confirmed, in the meeting's project
 - [ ] Settings → AI (Managers): turning AI off hides the Assistant, Ask documents and Summarise for everyone, and the API answers 403; the index and monthly usage figures show
 - [ ] The 31st AI request in an hour gets "too many requests"
+
+### Integrations: geocoding, alerts and Gmail
+- [ ] Clock in from home with location allowed: the history and Location panel show an address labelled "demo address"; Managers also see the state and district. Clock-in is never slower or blocked when the geocoder is down
+- [ ] On site with a Google Maps link containing `@lat,lng`: an address appears. A `maps.app.goo.gl` short link gets no address (never resolved)
+- [ ] Managers: "Look up again" on a record without an address; Work locations → Add/Edit with state, district and "Suggest coordinates" (only applied after "Use this" and Save)
+- [ ] Dashboard → Alerts shows "Demo data", severity as text and icon, source, issue time and "Last updated"; "Set your state in Profile" when no area is known; Profile → Alert area saves the state
+- [ ] Attendance shows a warning or danger banner for the chosen office's state, with Details, and Clock in still works
+- [ ] A new warning or danger alert creates one notification per affected user (turn "Weather and flood alerts" off in preferences to stop them); the notification opens the alert; expired alerts read "Alert no longer available"
+- [ ] Managers: Refresh on the Alerts card works once a minute; Staff do not see it
+- [ ] Settings → Email (Gmail): in simulator mode Connect gives a labelled demo account; Send via Gmail on a reminder or a contact opens the compose dialog; the send appears under Recently sent as "Simulated" and in `storage/logs/mail.log` without the body
+- [ ] Without a connection, "Send via Gmail" on reminders still opens the browser compose window, and the Relations button is hidden
+- [ ] A subject or address with a line break is refused; the 11th send in a minute is refused
+- [ ] Password resets, invitations, leave and notifications still go through the normal mailer, never Gmail

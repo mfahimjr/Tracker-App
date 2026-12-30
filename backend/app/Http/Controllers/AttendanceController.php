@@ -8,6 +8,7 @@ use App\Enums\NotificationCategory;
 use App\Enums\WorkPlace;
 use App\Http\Requests\ClockInRequest;
 use App\Http\Resources\AttendanceRecordResource;
+use App\Jobs\GeocodeAttendance;
 use App\Jobs\SendTrackerNotification;
 use App\Models\AttendanceRecord;
 use App\Models\LeaveRequest;
@@ -73,6 +74,11 @@ class AttendanceController extends Controller
                 'verification' => $check['verification'],
             ]);
         });
+
+        // tracker-2-phase4-integrations 2.1: the address is looked up in the background, after the commit.
+        if ($record->latitude !== null || $record->map_link !== null) {
+            GeocodeAttendance::dispatch($record->id)->afterCommit();
+        }
 
         // Spec 13.5: a clock-in that needs review notifies the Managers. Identifiers only, no coordinates.
         if ($record->verification !== LocationVerification::Verified) {
@@ -171,18 +177,30 @@ class AttendanceController extends Controller
                 $r->verification->value,
                 $r->reviewed_at ? 'Reviewed' : ($r->verification === LocationVerification::Verified ? '' : 'Open'),
                 $r->map_link,
+                $r->address,
+                $r->state,
+                $r->district,
             ]);
 
         return Csv::download('attendance.csv', [
             'Employee', 'Date', 'Clock in', 'Clock out', 'Hours', 'Place', 'Site',
-            'GPS accuracy (m)', 'Distance (m)', 'Verification', 'Exception', 'Map link',
+            'GPS accuracy (m)', 'Distance (m)', 'Verification', 'Exception', 'Map link', 'Address', 'State', 'District',
         ], $rows);
+    }
+
+    /** tracker-2-phase4-integrations 2.6: a Manager asks for the address again. */
+    public function geocode(AttendanceRecord $record): JsonResponse
+    {
+        $this->authorize('review', $record);
+        GeocodeAttendance::dispatch($record->id);
+
+        return response()->json(['data' => (new AttendanceRecordResource($record->refresh()->load(['user', 'workLocation', 'reviewer'])))->resolve()], Response::HTTP_ACCEPTED);
     }
 
     public function locations(): JsonResponse
     {
         $rows = WorkLocation::query()->where('is_active', true)->orderByDesc('is_office')->orderBy('name')
-            ->get(['id', 'name', 'address', 'latitude', 'longitude', 'radius_m', 'is_office']);
+            ->get(['id', 'name', 'address', 'latitude', 'longitude', 'radius_m', 'is_office', 'state', 'district']);
 
         return response()->json(['data' => $rows]);
     }

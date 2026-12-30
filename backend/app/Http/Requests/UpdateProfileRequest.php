@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Support\MalaysianStates;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
@@ -37,6 +38,8 @@ class UpdateProfileRequest extends FormRequest
             'name' => ['sometimes', 'required', 'string', 'max:255'],
             'email' => ['sometimes', 'required', 'string', 'email', 'max:255', Rule::unique('users', 'email')->ignore($this->user()->id)],
             'phone' => ['sometimes', 'nullable', 'string', 'max:30', 'regex:/^[0-9 +()\-]*$/'],
+            // tracker-2-phase4-integrations 4.2: the state used to match weather and flood alerts.
+            'state' => ['sometimes', 'nullable', Rule::in(MalaysianStates::ALL)],
             'current_password' => ['nullable', 'string'],
         ];
     }

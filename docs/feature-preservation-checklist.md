@@ -186,7 +186,7 @@ New in this slice: debounced search, table and card views, detail slide-over wit
 | Notification settings and remind-me lead time | `frontend/src/features/profile/NotificationPreferences.tsx` | Improved | Saved to the account: In-app and Email channels, one switch per category, lead time |
 | Inbox of reminders and overdue invoice alerts | `frontend/src/pages/ProfilePage.tsx` | Improved | Five newest notifications from the API; demo overdue invoices for Managers only, labelled Demo |
 | Set, edit, delete reminders | `frontend/src/pages/ProfilePage.tsx`, `ReminderController` | Improved | Stored on the server and delivered by the scheduler, in the app and by email to the simulated outbox |
-| Send reminder through Gmail and Compose Gmail | `frontend/src/pages/ProfilePage.tsx`, `Tracker.html` (`gm()`) | Improved | Send via Gmail addresses the real recipient and no longer marks the reminder sent |
+| Send reminder through Gmail and Compose Gmail | `frontend/src/pages/ProfilePage.tsx`, `Tracker.html` (`gm()`) | Improved | Send via Gmail addresses the real recipient and no longer marks the reminder sent. With Gmail connected in Settings it sends from Tracker through the user's own Gmail (tracker-2-phase4-integrations); otherwise it keeps opening the browser compose window |
 | Theme switch on the Profile page | `frontend/src/pages/ProfilePage.tsx` | Improved | Saved to the account, so it follows the user to every device |
 | Log out and signed-in email | `frontend/src/pages/ProfilePage.tsx` | Preserved | Also on the Settings page, Security tab |
 

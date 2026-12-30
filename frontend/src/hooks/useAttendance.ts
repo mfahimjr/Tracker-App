@@ -25,3 +25,7 @@ export const useReviewAttendance = () =>
     success: 'Marked as reviewed',
     form: true,
   })
+
+// The lookup runs in the queue, so the address appears on the next refresh of the list.
+export const useRetryGeocode = () =>
+  useApiMutation((id: number) => attendanceApi.geocode(id), { invalidate: INVALIDATE, success: 'Looking up the address again' })

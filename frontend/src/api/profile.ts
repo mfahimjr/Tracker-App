@@ -5,6 +5,8 @@ export interface ProfileInput {
   name?: string
   email?: string
   phone?: string | null
+  // tracker-2-phase4-integrations 4.2: the state used to match weather and flood alerts.
+  state?: string | null
   current_password?: string
 }
 

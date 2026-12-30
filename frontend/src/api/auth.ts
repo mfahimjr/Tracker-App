@@ -29,6 +29,7 @@ export interface User {
   phone: string | null
   role: Role
   photo_url: string | null
+  state?: string | null
   preferences?: Preferences
   // False until a theme is first saved to the account.
   theme_saved?: boolean

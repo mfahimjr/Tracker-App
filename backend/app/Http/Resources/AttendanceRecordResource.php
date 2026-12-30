@@ -37,6 +37,12 @@ class AttendanceRecordResource extends JsonResource
             'radius_m' => $this->workLocation?->radius_m,
             'map_link' => $this->map_link,
             'verification' => $this->verification->value,
+            // tracker-2-phase4-integrations 2.4, 2.5: informational only. The list already limits records to
+            // their owner and Managers; state and district are for Managers.
+            'address' => $this->address,
+            'geocode_source' => $this->geocode_source,
+            'state' => $this->when($request->user()?->hasAnyRole(['CEO', 'Admin']) ?? false, $this->state),
+            'district' => $this->when($request->user()?->hasAnyRole(['CEO', 'Admin']) ?? false, $this->district),
             'review' => $this->reviewed_at ? [
                 'by' => $this->reviewer?->name,
                 'at' => $this->reviewed_at->toIso8601ZuluString(),

@@ -9,7 +9,7 @@ class WorkLocation extends Model
 {
     public const DEFAULT_RADIUS_M = 200;
 
-    protected $fillable = ['name', 'address', 'latitude', 'longitude', 'radius_m', 'is_office', 'is_active'];
+    protected $fillable = ['name', 'address', 'latitude', 'longitude', 'radius_m', 'is_office', 'is_active', 'state', 'district'];
 
     protected function casts(): array
     {
