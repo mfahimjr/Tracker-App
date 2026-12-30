@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { ApiError } from '../api/client'
 import { Button, Modal } from './ui'
 
 export type FormValue = string | number | boolean | number[] | File | null
@@ -7,8 +8,10 @@ export type FormValues = Record<string, FormValue>
 export interface FieldDef {
   key: string
   label: string
-  type?: 'text' | 'email' | 'date' | 'number' | 'datetime' | 'area' | 'select' | 'check' | 'file' | 'stages'
+  type?: 'text' | 'email' | 'password' | 'date' | 'number' | 'datetime' | 'area' | 'select' | 'check' | 'file' | 'stages'
   options?: readonly string[]
+  // Select choices with a value different from the label (for example user ids).
+  choices?: readonly { value: string; label: string }[]
   // Stage options for type "stages": index into the status list.
   stageOptions?: readonly string[]
 }
@@ -19,14 +22,14 @@ interface Props {
   initial?: Partial<FormValues>
   submitLabel?: string
   // Return an error message to keep the dialog open, or nothing to let the caller close it.
-  onSubmit: (values: FormValues) => string | void
+  onSubmit: (values: FormValues) => string | void | Promise<string | void>
   onClose: () => void
 }
 
 function defaultFor(f: FieldDef): FormValue {
   if (f.type === 'check') return false
   if (f.type === 'stages') return Array.from({ length: f.stageOptions?.length ?? 0 }, () => 4)
-  if (f.type === 'select') return f.options?.[0] ?? ''
+  if (f.type === 'select') return f.choices?.[0]?.value ?? f.options?.[0] ?? ''
   if (f.type === 'file') return null
   if (f.type === 'number') return 0
   return ''
@@ -39,31 +42,52 @@ export function FormDialog({ title, fields, initial = {}, submitLabel = 'Save', 
     return v
   })
   const [error, setError] = useState<string | null>(null)
+  // Laravel 422 messages keyed by field (spec 10.9). Nested keys such as stages.3 map to their parent field.
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({})
+  const [busy, setBusy] = useState(false)
 
   function set(key: string, value: FormValue) {
     setValues((v) => ({ ...v, [key]: value }))
   }
 
-  function submit(e: FormEvent) {
+  async function submit(e: FormEvent) {
     e.preventDefault()
-    const message = onSubmit(values)
-    if (message) setError(message)
+    setError(null)
+    setFieldErrors({})
+    setBusy(true)
+    try {
+      const message = await onSubmit(values)
+      if (message) setError(message)
+    } catch (err) {
+      if (err instanceof ApiError) {
+        setFieldErrors(err.errors)
+        if (Object.keys(err.errors).length === 0) setError(err.message)
+      } else {
+        setError('Something went wrong. Try again.')
+      }
+    } finally {
+      setBusy(false)
+    }
   }
 
+  const errorsFor = (key: string) =>
+    Object.entries(fieldErrors)
+      .filter(([k]) => k === key || k.startsWith(key + '.'))
+      .flatMap(([, msgs]) => msgs)
   return (
     <Modal title={title} onClose={onClose}>
       <form onSubmit={submit} className="flex flex-col gap-3">
         {fields.map((f) => (
-          <Field key={f.key} field={f} value={values[f.key]} onChange={(v) => set(f.key, v)} />
+          <Field key={f.key} field={f} value={values[f.key]} errors={errorsFor(f.key)} onChange={(v) => set(f.key, v)} />
         ))}
         {error && (
-          <p role="alert" className="text-sm text-s2">
+          <p role="alert" className="rounded-lg bg-danger/10 px-3 py-2 text-sm text-danger">
             {error}
           </p>
         )}
         <div className="mt-1 flex justify-end gap-2">
           <Button onClick={onClose}>Cancel</Button>
-          <Button type="submit" variant="primary">
+          <Button type="submit" variant="primary" disabled={busy}>
             {submitLabel}
           </Button>
         </div>
@@ -72,9 +96,27 @@ export function FormDialog({ title, fields, initial = {}, submitLabel = 'Save', 
   )
 }
 
-const CONTROL = 'mt-1 w-full rounded-md border border-bd bg-card px-2.5 py-2 text-tx'
+interface FieldProps {
+  field: FieldDef
+  value: FormValue | undefined
+  errors: string[]
+  onChange: (v: FormValue) => void
+}
 
-function Field({
+const CONTROL = 'mt-1 w-full rounded-lg border border-bd bg-card px-3 py-2 text-tx transition focus:border-ac focus:outline-2 focus:outline-offset-1 focus:outline-ac/40'
+
+function Field(props: FieldProps) {
+  return (
+    <div>
+      <FieldControl {...props} />
+      {props.errors.map((m) => (
+        <p key={m} role="alert" className="mt-1 text-xs text-danger">{m}</p>
+      ))}
+    </div>
+  )
+}
+
+function FieldControl({
   field,
   value,
   onChange,
@@ -130,9 +172,8 @@ function Field({
       <div>
         {label}
         <select id={id} value={String(value ?? '')} onChange={(e) => onChange(e.target.value)} className={CONTROL}>
-          {(field.options ?? []).map((o) => (
-            <option key={o} value={o}>{o}</option>
-          ))}
+          {field.choices?.map((c) => <option key={c.value} value={c.value}>{c.label}</option>) ??
+            (field.options ?? []).map((o) => <option key={o} value={o}>{o}</option>)}
         </select>
       </div>
     )

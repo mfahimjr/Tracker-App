@@ -112,6 +112,9 @@ return [
     |
     */
 
+    // Hours an invitation link stays valid (spec 23.8).
+    'invitation_expire_hours' => (int) env('INVITATION_EXPIRE_HOURS', 72),
+
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
 
 ];

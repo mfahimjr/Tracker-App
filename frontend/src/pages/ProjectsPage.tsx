@@ -1,211 +1,137 @@
 import { useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
-import { FormDialog, type FieldDef, type FormValues } from '../components/FormDialog'
-import { Button, Card, Tag, TableScroll, td, th } from '../components/ui'
+import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { parseParams, serializeParams, type ProjectParams } from '../api/projects'
+import { useAuth } from '../auth/useAuth'
+import { TabPanel, TabSwitcher } from '../components/TabSwitcher'
+import { Button, EmptyState, ErrorState, Skeleton } from '../components/ui'
 import { ProjectDialog } from '../features/projects/ProjectDialog'
-import { currentStageIndex, deadlineInfo, stageName, stageStatusName } from '../features/projects/deadline'
-import { TEAM } from '../lib/constants'
-import { daysTo, fmtDate } from '../lib/format'
-import { newId } from '../store/demo'
-import { useData } from '../store/useData'
-import type { Project, Task } from '../store/types'
+import { ProjectFilterBar } from '../features/projects/ProjectFilterBar'
+import { SavedViewsMenu } from '../features/projects/SavedViewsMenu'
+import { BoardView } from '../features/projects/views/BoardView'
+import { ListView } from '../features/projects/views/ListView'
+import { TimelineView } from '../features/projects/views/TimelineView'
+import { PROJECT_VIEWS, useProjectView, type ProjectViewKey } from '../features/projects/views/useProjectView'
 import { useFeedback } from '../feedback/useFeedback'
+import { useDeleteProject, useProjects } from '../hooks/useProjects'
+import type { Project } from '../store/types'
 
-const STATUS_COLOR = ['var(--s0)', 'var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)']
+const VIEW_TABS = PROJECT_VIEWS.map((key) => ({ key, label: key[0].toUpperCase() + key.slice(1) }))
 
-const TASK_FIELDS: FieldDef[] = [
-  { key: 'text', label: 'Action item' },
-  { key: 'owner', label: 'Owner', type: 'select', options: TEAM },
-  { key: 'due', label: 'Due date', type: 'date' },
-  { key: 'done', label: 'Completed', type: 'check' },
-]
+// Board and Timeline show every project on one page, within the API page limit.
+const WIDE_PAGE = 100
 
 export default function ProjectsPage() {
-  // The dashboard calendar links here with the project to open (see CalendarPanel).
   const location = useLocation()
-  const [openId, setOpenId] = useState<string | null>(
-    (location.state as { openProjectId?: string } | null)?.openProjectId ?? null,
-  )
+  const navigate = useNavigate()
+  // Filters live in the URL so dashboard links such as ?status=overdue work (spec 10.5, phase 2 extras 2.3).
+  const [searchParams, setSearchParams] = useSearchParams()
   const [editing, setEditing] = useState<Project | 'new' | null>(null)
-  const { data } = useData()
+  const { user } = useAuth()
+  const canManage = user?.role !== 'Staff'
+  const { confirm } = useFeedback()
+  const del = useDeleteProject()
+  const [view, setView] = useProjectView()
 
-  const open = data.projects.find((p) => p.id === openId)
-  if (open) return <ProjectDetail project={open} onBack={() => setOpenId(null)} />
+  const params = parseParams(searchParams)
+  const apiParams: ProjectParams = view === 'list' ? params : { ...params, page: undefined, per_page: WIDE_PAGE }
+  const query = useProjects(apiParams)
+
+  // Old links: ?open=<id> and the router state used by earlier calendar links (spec 3.1).
+  const legacyId = searchParams.get('open') ?? (location.state as { openProjectId?: string } | null)?.openProjectId
+  if (legacyId) return <Navigate to={`/projects/${encodeURIComponent(legacyId)}`} replace />
+
+  // Writes the filters to the URL and keeps ?view=.
+  function replaceParams(next: ProjectParams, nextView: ProjectViewKey = view) {
+    const q = new URLSearchParams(serializeParams(next))
+    q.set('view', nextView)
+    setSearchParams(q, { replace: true })
+  }
+
+  function setFilters(change: Partial<ProjectParams>, keepPage = false) {
+    const next = { ...parseParams(searchParams), ...change }
+    if (!keepPage) delete next.page
+    replaceParams(next)
+  }
+
+  const projects = query.data?.projects ?? []
+  const meta = query.data?.meta
+  const filtered = Boolean(
+    params.search || params.status || params.stage !== undefined || params.owner !== undefined || params.client || params.deadline_from || params.deadline_to,
+  )
+
+  async function remove(p: Project) {
+    if (!(await confirm(`Delete the project "${p.name}" and all its action items?`))) return
+    await del.mutateAsync(p.id).catch(() => undefined)
+  }
 
   return (
     <>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <p className="text-mu">
-          Track what needs doing for every project. Start dates, deadlines and action item due dates appear on the dashboard calendar.
+          Track what needs doing for every project. Start dates, deadlines and action item due dates appear on the calendar.
         </p>
-        <Button variant="primary" onClick={() => setEditing('new')}>
-          + New project
-        </Button>
+        {canManage && (
+          <Button variant="primary" onClick={() => setEditing('new')}>
+            + New project
+          </Button>
+        )}
       </div>
 
-      <Card>
-        <TableScroll>
-          <table className="w-full min-w-250 border-collapse">
-            <thead>
-              <tr>
-                {['Project', 'Client', 'Start', 'Deadline', 'Time left', 'Now at', 'Status', 'Action items', ''].map((h) => (
-                  <th key={h} className={th}>{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {data.projects.map((p) => {
-                const k = currentStageIndex(p)
-                const dl = deadlineInfo(p)
-                const done = p.tasks.filter((t) => t.done).length
-                return (
-                  <tr key={p.id}>
-                    <td className={td}><b>{p.name}</b></td>
-                    <td className={td}>{p.client}</td>
-                    <td className={td}>{fmtDate(p.start)}</td>
-                    <td className={td}>{fmtDate(p.deadline)}</td>
-                    <td className={td}><Tag color={dl.color}>{dl.text}</Tag></td>
-                    <td className={td}>{stageName(k)}</td>
-                    <td className={td}><Tag color={STATUS_COLOR[p.stages[k]]}>{stageStatusName(p.stages[k])}</Tag></td>
-                    <td className={td}>
-                      <Button variant="ghost" onClick={() => setOpenId(p.id)}>{done}/{p.tasks.length} done</Button>
-                    </td>
-                    <td className={td + ' whitespace-nowrap'}>
-                      <Button variant="ghost" onClick={() => setEditing(p)}>Edit</Button>
-                      <CalendarLink projectId={p.id} />
-                    </td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        </TableScroll>
-      </Card>
+      <TabSwitcher
+        id="projects-views"
+        label="Project views"
+        tabs={VIEW_TABS}
+        selected={view}
+        onSelect={(v) => setView(v)}
+        actions={<SavedViewsMenu params={params} view={view} onApply={(p, v) => replaceParams(p, v)} />}
+      />
 
-      {editing && (
-        <ProjectDialog project={editing === 'new' ? undefined : editing} onClose={() => setEditing(null)} />
-      )}
-    </>
-  )
-}
+      <ProjectFilterBar params={params} onChange={(change) => setFilters(change)} />
 
-function CalendarLink({ projectId }: { projectId: string }) {
-  const navigate = useNavigate()
-  return (
-    <Button variant="ghost" onClick={() => navigate('/', { state: { focusProjectId: projectId } })}>
-      Calendar
-    </Button>
-  )
-}
+      <TabPanel tabsId="projects-views" tabKey={view}>
+        {query.isPending && (
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3" aria-busy="true">
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <Skeleton key={i} className="h-48" />
+            ))}
+          </div>
+        )}
 
-function ProjectDetail({ project, onBack }: { project: Project; onBack: () => void }) {
-  const { update } = useData()
-  const { confirm } = useFeedback()
-  const [taskDialog, setTaskDialog] = useState<{ task?: Task } | null>(null)
-  const done = project.tasks.filter((t) => t.done).length
-  const pct = project.tasks.length ? (done / project.tasks.length) * 100 : 0
+        {query.isError && <ErrorState title="Could not load projects" message="Check your connection and try again." onRetry={() => void query.refetch()} />}
 
-  function replaceTasks(tasks: Task[]) {
-    update((d) => ({ ...d, projects: d.projects.map((p) => (p.id === project.id ? { ...p, tasks } : p)) }))
-  }
-
-  async function remove(task: Task) {
-    if (!(await confirm(`Delete the action item "${task.text}"?`))) return
-    replaceTasks(project.tasks.filter((t) => t.id !== task.id))
-  }
-
-  return (
-    <>
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <Button variant="ghost" onClick={onBack}>← Projects</Button>{' '}
-          <b>{project.name}</b> <span className="text-mu">· {done}/{project.tasks.length} done</span>
-        </div>
-        <Button variant="primary" onClick={() => setTaskDialog({})}>+ Action item</Button>
-      </div>
-
-      <div className="mb-3 h-3.5 overflow-hidden rounded-sm bg-s4">
-        <div className="h-full bg-s0" style={{ width: `${pct}%` }} />
-      </div>
-
-      <Card>
-        <TableScroll>
-          <table className="w-full min-w-160 border-collapse">
-            <thead>
-              <tr>
-                {['', 'Action item', 'Owner', 'Due', 'Status', ''].map((h, i) => (
-                  <th key={i} className={th}>{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {project.tasks.length === 0 && (
-                <tr><td colSpan={6} className="py-3 text-mu">No action items yet. Add the first one.</td></tr>
-              )}
-              {project.tasks.map((t) => {
-                const status = t.done
-                  ? { text: 'Done', color: 'var(--s0)' }
-                  : t.due && daysTo(t.due) < 0
-                    ? { text: 'Overdue', color: 'var(--s2)' }
-                    : { text: 'Open', color: 'var(--s3)' }
-                return (
-                  <tr key={t.id}>
-                    <td className={td}>
-                      <input
-                        type="checkbox"
-                        aria-label="Mark done"
-                        checked={t.done}
-                        className="size-4.5"
-                        onChange={(e) =>
-                          replaceTasks(project.tasks.map((x) => (x.id === t.id ? { ...x, done: e.target.checked } : x)))
-                        }
-                      />
-                    </td>
-                    <td className={td}>{t.text}</td>
-                    <td className={td}>{t.owner}</td>
-                    <td className={td}>{fmtDate(t.due)}</td>
-                    <td className={td}><Tag color={status.color}>{status.text}</Tag></td>
-                    <td className={td + ' whitespace-nowrap'}>
-                      <Button variant="ghost" onClick={() => setTaskDialog({ task: t })}>Edit</Button>
-                      <Button variant="danger" onClick={() => void remove(t)}>Delete</Button>
-                    </td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        </TableScroll>
-      </Card>
-
-      {taskDialog && (
-        <FormDialog
-          title={taskDialog.task ? 'Edit action item' : 'New action item'}
-          fields={TASK_FIELDS}
-          initial={
-            taskDialog.task
-              ? { text: taskDialog.task.text, owner: taskDialog.task.owner, due: taskDialog.task.due ?? '', done: taskDialog.task.done }
-              : { owner: TEAM[0], due: '', done: false }
-          }
-          onClose={() => setTaskDialog(null)}
-          onSubmit={(values: FormValues) => {
-            const text = String(values.text).trim()
-            if (!text) return 'Enter the action item.'
-            const task: Task = {
-              id: taskDialog.task?.id ?? newId(),
-              text,
-              owner: String(values.owner),
-              due: String(values.due) || null,
-              done: Boolean(values.done),
+        {query.isSuccess && projects.length === 0 && (
+          <EmptyState
+            title={filtered ? 'No projects match these filters' : 'No projects yet'}
+            message={filtered ? 'Try a different search or clear the filters.' : undefined}
+            action={
+              filtered ? (
+                <Button onClick={() => replaceParams({})}>Clear filters</Button>
+              ) : canManage ? (
+                <Button variant="primary" onClick={() => setEditing('new')}>+ New project</Button>
+              ) : undefined
             }
-            replaceTasks(
-              taskDialog.task
-                ? project.tasks.map((t) => (t.id === task.id ? task : t))
-                : [...project.tasks, task],
-            )
-            setTaskDialog(null)
-          }}
-        />
-      )}
+          />
+        )}
+
+        {query.isSuccess && projects.length > 0 && view === 'list' && (
+          <ListView projects={projects} canManage={canManage} onOpen={(p) => navigate(`/projects/${p.id}`)} onEdit={setEditing} onDelete={(p) => void remove(p)} />
+        )}
+        {query.isSuccess && projects.length > 0 && view === 'board' && <BoardView projects={projects} />}
+        {query.isSuccess && projects.length > 0 && view === 'timeline' && <TimelineView projects={projects} />}
+
+        {view === 'list' && meta && meta.last_page > 1 && (
+          <div className="mt-4 flex items-center justify-center gap-3 text-sm">
+            <Button disabled={meta.current_page <= 1} onClick={() => setFilters({ page: meta.current_page - 1 }, true)}>Previous</Button>
+            <span className="text-mu">Page {meta.current_page} of {meta.last_page}</span>
+            <Button disabled={meta.current_page >= meta.last_page} onClick={() => setFilters({ page: meta.current_page + 1 }, true)}>Next</Button>
+          </div>
+        )}
+        {view !== 'list' && meta && meta.last_page > 1 && (
+          <p className="mt-3 text-center text-sm text-mu">Showing the first {WIDE_PAGE} of {meta.total} projects. Narrow the filters to see the rest.</p>
+        )}
+      </TabPanel>
+
+      {editing && <ProjectDialog project={editing === 'new' ? undefined : editing} onClose={() => setEditing(null)} />}
     </>
   )
 }

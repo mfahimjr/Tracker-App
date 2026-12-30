@@ -1,0 +1,22 @@
+[
+  {
+    "warning_issue": {"issued": "2030-03-04T08:00:00", "title_bm": "Amaran Hujan Berterusan (Kategori Kedua)", "title_en": "Continuous Rain Warning (Second Category)"},
+    "valid_from": "2030-03-04T08:00:00",
+    "valid_to": "2030-03-06T08:00:00",
+    "heading_en": "Continuous rain",
+    "text_en": "Continuous rain is expected in Kelantan and Terengganu. <b>Stay alert</b> &amp; avoid rivers.",
+    "instruction_en": "Follow instructions from the authorities.",
+    "heading_bm": "Hujan berterusan",
+    "text_bm": "Hujan berterusan dijangka di Kelantan dan Terengganu.",
+    "instruction_bm": ""
+  },
+  {
+    "warning_issue": {"issued": "2030-03-04T09:00:00", "title_bm": "Amaran Angin Kencang (Kategori Pertama)", "title_en": "Strong Wind Warning (First Category)"},
+    "valid_from": "2030-03-04T09:00:00",
+    "valid_to": "2030-03-05T09:00:00",
+    "heading_en": "Strong winds and rough seas",
+    "text_en": "Strong winds of 40-50 kmph over the waters of Sabah and Labuan.",
+    "instruction_en": "",
+    "heading_bm": "", "text_bm": "", "instruction_bm": ""
+  }
+]

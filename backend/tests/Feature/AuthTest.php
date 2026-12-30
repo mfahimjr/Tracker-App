@@ -42,6 +42,17 @@ class AuthTest extends TestCase
         $this->assertAuthenticated();
     }
 
+    public function test_login_with_remember_me_signs_the_user_in(): void
+    {
+        $this->makeUser();
+
+        $this->postJson('/api/login', ['email' => 'aina@pepper.my', 'password' => 'demo1234', 'remember' => true])
+            ->assertOk()
+            ->assertJsonPath('data.email', 'aina@pepper.my');
+
+        $this->assertAuthenticated();
+    }
+
     public function test_login_with_wrong_password_returns_422(): void
     {
         $this->makeUser();

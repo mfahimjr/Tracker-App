@@ -8,25 +8,28 @@ use Illuminate\Database\Seeder;
 class DatabaseSeeder extends Seeder
 {
     /**
-     * Local development data only. Demo accounts match the prototype's login screen.
+     * Roles always. Synthetic demo data never in production (spec 13.9).
      */
     public function run(): void
     {
         $this->call(RoleSeeder::class);
 
-        $demo = [
-            ['Aina Rahman', 'aina@pepper.my', 'Admin'],
-            ['Daniel Lee', 'daniel@pepper.my', 'Staff'],
-            ['Siti Noor', 'siti@cloudco.my', 'Staff'],
-            ['Fahim', 'fahim@pepper.my', 'Admin'],
-        ];
-
-        foreach ($demo as [$name, $email, $role]) {
-            $user = User::firstOrCreate(
-                ['email' => $email],
-                ['name' => $name, 'password' => 'demo1234', 'notification_settings' => []],
-            );
-            $user->syncRoles([$role]);
+        if (app()->environment('production')) {
+            return;
         }
+
+        // Drop the old prototype accounts (spec 13.8).
+        User::where('email', 'like', '%@pepper.my')
+            ->orWhere('email', 'siti@cloudco.my')
+            ->get()
+            ->each->delete();
+
+        $this->call(DemoSeeder::class);
+        // Separate seeder, so a database seeded before these modules existed still gets their data.
+        $this->call(OperationsSeeder::class);
+        $this->call(DemoAttachmentSeeder::class);
+        $this->call(EngagementSeeder::class);
+        $this->call(FinanceSeeder::class);
+        $this->call(DirectoryFolderSeeder::class);
     }
 }

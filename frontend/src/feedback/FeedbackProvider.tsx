@@ -37,9 +37,9 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
   return (
     <FeedbackContext.Provider value={{ toast, confirm }}>
       {children}
-      <div className="fixed bottom-4 left-4 z-50 flex flex-col gap-2" aria-live="polite">
+      <div className="fixed right-4 bottom-4 left-4 z-50 flex flex-col gap-2 sm:right-auto" aria-live="polite">
         {toasts.map((t) => (
-          <div key={t.id} className="rounded-md bg-nav px-4 py-2.5 text-sm text-white shadow-lg">
+          <div key={t.id} className="rounded-xl border border-white/10 border-l-4 border-l-ac bg-nav px-4 py-3 text-sm text-white shadow-pop">
             {t.message}
           </div>
         ))}
